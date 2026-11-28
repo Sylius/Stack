@@ -22,7 +22,7 @@
                 <input type="hidden" name="_method" value="PUT"/>
             {% endif %}
             {{ form_errors(form) }}
-            {{ form_widget(form._token) }}
+            {% if form._token is defined %}{{ form_widget(form._token) }}{% endif %}
 
             {% hook 'form' with { form, resource } %}
         </div>
