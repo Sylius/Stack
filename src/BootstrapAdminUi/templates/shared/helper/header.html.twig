@@ -1,12 +1,22 @@
-{% macro default(level, header, icon, subheader) %}
+{% macro default(level, header, icon, subheader, after_header = null) %}
     <div class="d-flex gap-3 align-items-center">
         {% if icon %}
             <div {{ sylius_test_html_attribute('icon', icon) }}>{{ ux_icon(icon, {'class': 'icon icon-md text-primary'}) }}</div>
         {% endif %}
         <div class="d-flex flex-column gap-2">
-            <h{{ level }} class="page-title" {{ sylius_test_html_attribute('page-title') }}>
-                {{ header }}
-            </h{{ level }}>
+            {% set title %}
+                <h{{ level }} class="page-title" {{ sylius_test_html_attribute('page-title') }}>
+                    {{ header }}
+                </h{{ level }}>
+            {% endset %}
+            {% if after_header %}
+                <div class="d-flex gap-2 align-items-center">
+                    {{ title }}
+                    {{ after_header }}
+                </div>
+            {% else %}
+                {{ title }}
+            {% endif %}
             {% if subheader %}
                 <div {{ sylius_test_html_attribute('subheader') }}>{{ subheader }}</div>
             {% endif %}
@@ -14,6 +24,6 @@
     </div>
 {% endmacro %}
 
-{% macro h1(header, icon, subheader) %}
-    {{ _self.default(1, header, icon, subheader) }}
+{% macro h1(header, icon, subheader, after_header = null) %}
+    {{ _self.default(1, header, icon, subheader, after_header) }}
 {% endmacro %}
