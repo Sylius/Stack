@@ -3,7 +3,7 @@
 {% endif %}
 
 {% if resource is not defined %}
-    {% set resource = hookable_metadata.context.resource|default(null) %}
+    {% set resource = hookable_metadata.context.resource ?? null %}
 {% endif %}
 
 {% if form is not null %}
