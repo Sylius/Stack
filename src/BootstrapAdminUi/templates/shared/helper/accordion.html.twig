@@ -32,6 +32,10 @@
                             {% endif %}
                             {{ item.title|default('Title') }}
                         </span>
+
+                        <span class="accordion-button-toggle">
+                            {{ ux_icon('tabler:chevron-down') }}
+                        </span>
                     </button>
                 </h2>
                 <div id="{{ item_id }}"
