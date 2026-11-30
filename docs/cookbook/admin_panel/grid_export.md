@@ -209,25 +209,7 @@ final class BookGrid extends AbstractGrid
 You can configure the template for the export action 
 
 {% tabs %}
-{% tab title="BootstrapAdminUi" %}
-{% code title="templates/shared/grid/action/export.html.twig" lineNumbers="true" %}
-```twig
-{% set path = options.link.url|default(path(options.link.route|default(grid.requestConfiguration.getRouteName('export')), options.link.parameters|default([]))) %}
-
-{% set message = action.label %}
-{% if message is empty %}
-    {% set message = 'app.ui.export' %}
-{% endif %}
-
-<a href="{{ path }}?{{ app.request.query.all()|url_encode }}" class="btn">
-    {{ ux_icon(action.icon|default('iwwa:csv'), {class: 'icon dropdown-item-icon'}) }}
-    {{ message|trans }}
-</a>
-```
-{% endcode %}
-{% endtab %}
-
-{% tab title="ShadcnAdminUi" %}
+{% tab title="Shadcn Admin UI" %}
 {% code title="templates/shared/grid/action/export.html.twig" lineNumbers="true" %}
 ```twig
 {% set path = options.link.url|default(path(options.link.route|default(grid.requestConfiguration.getRouteName('export')), options.link.parameters|default([]))) %}
@@ -241,6 +223,24 @@ You can configure the template for the export action
     <twig:ux:icon name="{{ action.icon|default('lucide:file-spreadsheet') }}" data-icon="inline-start" />
     {{ message|trans }}
 </twig:shadcn:Button>
+```
+{% endcode %}
+{% endtab %}
+
+{% tab title="Bootstrap Admin UI" %}
+{% code title="templates/shared/grid/action/export.html.twig" lineNumbers="true" %}
+```twig
+{% set path = options.link.url|default(path(options.link.route|default(grid.requestConfiguration.getRouteName('export')), options.link.parameters|default([]))) %}
+
+{% set message = action.label %}
+{% if message is empty %}
+    {% set message = 'app.ui.export' %}
+{% endif %}
+
+<a href="{{ path }}?{{ app.request.query.all()|url_encode }}" class="btn">
+    {{ ux_icon(action.icon|default('iwwa:csv'), {class: 'icon dropdown-item-icon'}) }}
+    {{ message|trans }}
+</a>
 ```
 {% endcode %}
 {% endtab %}

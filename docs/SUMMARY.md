@@ -8,7 +8,6 @@
 * [How to customize your admin panel](cookbook/admin_panel.md)
   * [Basic operations](cookbook/admin_panel/basic_operations.md)
   * [Customizing your grids](cookbook/admin_panel/grids.md)
-  * [Customizing the logo](cookbook/admin_panel/logo.md)
   * [Customizing the menu](cookbook/admin_panel/menu.md)
   * [Configuring the security access](cookbook/admin_panel/security.md)
   * [Customizing the page titles](cookbook/admin_panel/page_titles.md)
@@ -61,27 +60,30 @@
   * [Advanced configuration](grid/advanced_configuration.md)
   * [Configuration Reference](grid/configuration.md)
 
-## 📊 Admin UI
-
-* [Getting started](admin-ui/getting-started.md)
-
-## 🎨 Bootstrap Admin UI
-
-* [Getting started](bootstrap-admin-ui/getting-started.md)
-* [Assets](bootstrap-admin-ui/assets.md)
-* Components
-  * [Copy to clipboard](bootstrap-admin-ui/components/copy-to-clipboard.md)
-  * [Tooltips](bootstrap-admin-ui/components/tooltips.md)
-
 ## 🌑 Shadcn Admin UI
 
 * [Getting started](shadcn-admin-ui/getting-started.md)
 * [Configuration](shadcn-admin-ui/configuration.md)
 * [Theming](shadcn-admin-ui/theming.md)
-* [Grids](shadcn-admin-ui/grids.md)
 * [Menu](shadcn-admin-ui/menu.md)
+* [Grids](shadcn-admin-ui/grids.md)
 * [Components](shadcn-admin-ui/components.md)
 * [Migrating from Bootstrap Admin UI](shadcn-admin-ui/migration.md)
+* [Updating the shadcn recipes](shadcn-admin-ui/updating-recipes.md)
+
+## 🎨 Bootstrap Admin UI
+
+* [Getting started](bootstrap-admin-ui/getting-started.md)
+* [Assets and AssetMapper](bootstrap-admin-ui/assets.md)
+* [Branding](bootstrap-admin-ui/branding.md)
+* [Menu](bootstrap-admin-ui/menu.md)
+* Components
+  * [Copy to clipboard](bootstrap-admin-ui/components/copy-to-clipboard.md)
+  * [Tooltips](bootstrap-admin-ui/components/tooltips.md)
+
+## 📊 Admin UI
+
+* [Getting started](admin-ui/getting-started.md)
 
 ## 🍀 Twig Extra
 

@@ -71,7 +71,7 @@ final class AdminSupplierGrid extends AbstractGrid
             ->withFields(
                 StringField::create('name')
                     ->setLabel('app.ui.name'),
-                TwigField::create('enabled', '@SyliusBootstrapAdminUi/shared/grid/field/boolean.html.twig')
+                TwigField::create('enabled', '@SyliusShadcnAdminUi/shared/grid/field/boolean.html.twig')
                     ->setLabel('app.ui.enabled'),
             )
          ;
@@ -97,7 +97,7 @@ return static function (GridConfig $grid) {
         ->withFields(
             StringField::create('name')
                 ->setLabel('app.ui.name'),
-            TwigField::create('enabled', '@SyliusBootstrapAdminUi/shared/grid/field/boolean.html.twig')
+            TwigField::create('enabled', '@SyliusShadcnAdminUi/shared/grid/field/boolean.html.twig')
                 ->setLabel('app.ui.enabled'),    
         )
     )
@@ -124,7 +124,7 @@ sylius_grid:
                     type: twig
                     label: app.ui.enabled
                     options:
-                        template: '@SyliusBootstrapAdminUi/shared/grid/field/boolean.html.twig' # This will be a checkbox field
+                        template: '@SyliusShadcnAdminUi/shared/grid/field/boolean.html.twig' # This will be a checkbox field
 ```
 {% endcode %}
 {% endtab %}

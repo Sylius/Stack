@@ -927,7 +927,7 @@ use Sylius\Component\Grid\Filtering\FilterInterface;
   
 #[AsFilter(
     formType: SuppliersStatisticsFilterType::class,  // (custom) Symfony FormType
-    template: '@SyliusBootstrapAdminUi/shared/grid/filter/select.html.twig',  // or you can use your own Twig template
+    template: '@SyliusShadcnAdminUi/shared/grid/filter/select.html.twig',  // or you can use your own Twig template
     type: 'suppliers_statistics',  // optional - FQCN by default
 )]
 class SuppliersStatisticsFilter implements FilterInterface

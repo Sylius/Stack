@@ -193,9 +193,9 @@ sylius_grid:
 ```
 
 {% hint style="info" %}
-The BootstrapAdminUi package will configure that for you automatically.
-
-[BootstrapAdminUi configuration files](https://github.com/Sylius/Stack/blob/main/src/BootstrapAdminUi/config/app/grid/templates.php)
+The admin panel themes configure that for you automatically: see the configuration files of
+[ShadcnAdminUi](https://github.com/Sylius/Stack/blob/main/src/ShadcnAdminUi/config/app/grid/templates.php) and
+[BootstrapAdminUi](https://github.com/Sylius/Stack/blob/main/src/BootstrapAdminUi/config/app/grid/templates.php).
 {% endhint %}
 
 ## Creating a custom Action

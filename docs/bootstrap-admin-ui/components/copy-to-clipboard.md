@@ -132,12 +132,12 @@ Register the controller **once in the application's existing Stimulus applicatio
 
 ### AssetMapper
 
-Follow the [AssetMapper setup](../../getting-started.md#using-assetmapper) to replace the package's `symfony_ux` entrypoint with your own Stimulus application (the `importmap_entrypoint` option).
+Follow the [AssetMapper setup](../assets.md#using-your-own-stimulus-application-assetmapper) to replace the package's `symfony_ux` entrypoint with your own Stimulus application (the `importmap_entrypoint` option).
 
 The package registers its controllers in the Stimulus application started by StimulusBundle, with the `copy-to-clipboard` identifier: nothing else to configure.
 If you registered it yourself by following a previous version of this page (`app.register('copy-to-clipboard', ...)`, a local importmap entry, an `asset_mapper` path), remove that code.
 
-See the [Assets](../assets.md#stimulus-controllers) page for the other controllers of the package. The application's importmap must also provide `@hotwired/stimulus`, as in a normal Symfony Stimulus installation.
+See the [Assets and AssetMapper](../assets.md#stimulus-controllers) page for the other controllers of the package. The application's importmap must also provide `@hotwired/stimulus`, as in a normal Symfony Stimulus installation.
 
 ### Webpack Encore / an existing Sylius Stimulus application
 

@@ -24,7 +24,7 @@ composer require sylius/admin-ui
 
 All these following templates are kind of "empty".
 
-You can install the optional [BootstrapAdminUi package](../bootstrap-admin-ui/getting-started.md) to configure their contents automatically.
+Install a theme to fill their contents automatically: [Shadcn Admin UI](../shadcn-admin-ui/getting-started.md) (recommended) or [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md).
 
 ### Crud templates
 

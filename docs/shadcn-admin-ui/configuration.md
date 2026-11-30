@@ -9,6 +9,7 @@ Full default configuration of the bundle:
 sylius_shadcn_admin_ui:
     sidebar:
         variant: sidebar            # sidebar | floating | inset
+    themes: []                      # e.g. [zinc, blue], see Theming
 ```
 {% endcode %}
 

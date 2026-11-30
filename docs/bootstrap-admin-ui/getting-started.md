@@ -5,7 +5,11 @@ description: >-
 
 # Getting started
 
-This package lets you set up the content of the [AdminUi package](../admin-ui/getting-started.md) templates.
+This package fills the [AdminUi package](../admin-ui/getting-started.md) templates with Bootstrap 5 and Tabler.
+
+{% hint style="info" %}
+Starting a new admin panel? [Shadcn Admin UI](../shadcn-admin-ui/getting-started.md) is the recommended theme. It keeps the same hooks, hookables and macro APIs: see [Migrating from Bootstrap Admin UI](../shadcn-admin-ui/migration.md).
+{% endhint %}
 
 ## Installation
 
@@ -15,7 +19,33 @@ Install the package using Composer and Symfony Flex:
 composer require sylius/bootstrap-admin-ui
 ```
 
-The package works out of the box with its prebuilt assets. If your application starts its own Stimulus application (for instance with AssetMapper), read the [Assets](assets.md) page.
+<div data-full-width="false">
+
+<figure><img src="../.gitbook/assets/recipes.png" alt="Flex recipes"></figure>
+
+</div>
+
+Type "a" or "p" to configure the packages via Symfony Flex: the recipe imports the theme configuration.
+
+The package works out of the box with its prebuilt assets: no frontend build is needed. If your application starts its own Stimulus application (for instance with AssetMapper), read [Assets and AssetMapper](assets.md).
+
+<div data-full-width="false">
+
+<figure><img src="../.gitbook/assets/admin-dashboard.png" alt="Admin dashboard overview"></figure>
+
+</div>
+
+## Going further
+
+| Page                                        | Content                                                    |
+|---------------------------------------------|------------------------------------------------------------|
+| [Assets and AssetMapper](assets.md)         | Prebuilt assets, your own Stimulus application             |
+| [Branding](branding.md)                     | Sidebar and login page logos                               |
+| [Menu](menu.md)                             | How the menu items are rendered, `always_open`             |
+| [Copy to clipboard](components/copy-to-clipboard.md) | Copy buttons                                      |
+| [Tooltips](components/tooltips.md)          | Bootstrap tooltips, inside Live Components too             |
+
+The [cookbook](../cookbook/admin_panel.md) applies to both themes: replace the `@SyliusShadcnAdminUi` namespace of its examples with `@SyliusBootstrapAdminUi`.
 
 ## Configuring the CRUD templates
 

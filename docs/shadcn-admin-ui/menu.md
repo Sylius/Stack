@@ -2,7 +2,7 @@
 
 ## Adding items
 
-Unchanged from BootstrapAdminUi: decorate `sylius_admin_ui.knp.menu_builder`.
+Decorate `sylius_admin_ui.knp.menu_builder`, as explained in [Customizing the menu](../cookbook/admin_panel/menu.md). The same builder works with both themes.
 
 ```php
 use Knp\Menu\ItemInterface;
