@@ -24,7 +24,7 @@ We're going to reuse this hook and its template in our config file and add a `he
 
 {% tabs %}
 {% tab title="YAML" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.yaml" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
 ```yaml
 # ...
 sylius_twig_hooks:
@@ -32,7 +32,7 @@ sylius_twig_hooks:
         # ...
         'sylius_admin.speaker.index.content.header.title_block': # The speaker index title block
             title:
-                template: '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
+                template: '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
                 configuration:
                     title: app.ui.browsing_speakers # here is our title override
 ```
@@ -40,7 +40,7 @@ sylius_twig_hooks:
 {% endtab %}
 
 {% tab title="PHP" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.php" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.php" lineNumbers="true" %}
 ```php
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -51,7 +51,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             // The speaker index title block
             'sylius_admin.speaker.index.content.header.title_block' => [
                 'title' => [
-                    'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
                     'configuration' => [
                         'title' => 'app.ui.browsing_speakers' // here is our title override 
                     ],
@@ -75,7 +75,7 @@ Note that you can also use [Symfony Expression Language](https://symfony.com/doc
 
 {% tabs %}
 {% tab title="YAML" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.yaml" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
 ```yaml
 # ...
 sylius_twig_hooks:
@@ -83,7 +83,7 @@ sylius_twig_hooks:
         # ...
         'sylius_admin.book.show.content.header.title_block': # The show page title block
             title:
-                template: '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
+                template: '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
                 configuration:
                     title: '@=_context.book.getTitle()' # Use the current book title
 ```
@@ -91,7 +91,7 @@ sylius_twig_hooks:
 {% endtab %}
 
 {% tab title="PHP" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.php" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.php" lineNumbers="true" %}
 ```php
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -102,7 +102,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             // The show page title block
             'sylius_admin.book.show.content.header.title_block' => [
                 'title' => [
-                    'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
                     'configuration' => [
                         'title' => '@=_context.book.getTitle()' // Use the current book title
                     ],
@@ -141,7 +141,7 @@ Here's an example to define a "users" icon on a speaker list.
 
 {% tabs %}
 {% tab title="YAML" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.yaml" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
 ```yaml
 # ...
 sylius_twig_hooks:
@@ -150,15 +150,15 @@ sylius_twig_hooks:
         'sylius_admin.speaker.index.content.header.title_block':
             title:
                 # We need to reuse the same template as 'sylius_admin.common.index.content.header.title_block'
-                template: '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
+                template: '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
                 configuration:
-                    icon: tabler:users # You can use any icon from Symfony UX icons.
+                    icon: lucide:users # You can use any icon from Symfony UX icons.
 ```
 {% endcode %}
 {% endtab %}
 
 {% tab title="PHP" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.php" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.php" lineNumbers="true" %}
 ```php
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -169,9 +169,9 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             'sylius_admin.speaker.index.content.header.title_block' => [
                 'title' => [
                     // # We need to reuse the same template as 'sylius_admin.common.index.content.header.title_block'
-                    'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
                     'configuration' => [
-                        'icon' => 'tabler:users' // You can use any icon from Symfony UX icons.
+                        'icon' => 'lucide:users' // You can use any icon from Symfony UX icons.
                     ],
                 ],
             ],
@@ -193,7 +193,7 @@ You can also define a default icon for every "index" pages.
 
 {% tabs %}
 {% tab title="YAML" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.yaml" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
 ```yaml
 # ...
 sylius_twig_hooks:
@@ -202,13 +202,13 @@ sylius_twig_hooks:
         'sylius_admin.common.index.content.header.title_block':
             title:
                 configuration:
-                    icon: tabler:list-details
+                    icon: lucide:list
 ```
 {% endcode %}
 {% endtab %}
 
 {% tab title="PHP" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.php" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.php" lineNumbers="true" %}
 ```php
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -247,7 +247,7 @@ Here's an example to define a subheader on a speaker list.
 
 {% tabs %}
 {% tab title="YAML" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.yaml" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
 ```yaml
 # ...
 sylius_twig_hooks:
@@ -256,7 +256,7 @@ sylius_twig_hooks:
         'sylius_admin.speaker.index.content.header.title_block':
             title:
                 # We need to reuse the same template as 'sylius_admin.common.index.content.header.title_block'
-                template: '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
+                template: '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
                 configuration:
                     subheader: app.ui.managing_your_speakers # You also need to add this key to your translations.
 ```
@@ -264,7 +264,7 @@ sylius_twig_hooks:
 {% endtab %}
 
 {% tab title="PHP" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.php" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.php" lineNumbers="true" %}
 ```php
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -275,7 +275,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             'sylius_admin.speaker.index.content.header.title_block' => [
                 'title' => [
                     // We need to reuse the same template as 'sylius_admin.common.index.content.header.title_block'
-                    'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig',
                     'configuration' => [
                         'subheader' => 'app.ui.managing_your_speakers' // You also need to add this key to your translations.
                     ],

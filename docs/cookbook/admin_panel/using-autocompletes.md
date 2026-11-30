@@ -1,6 +1,12 @@
 # Using autocompletes
 
-The [SyliusBootstrapAdminUi](../../bootstrap-admin-ui/getting-started.md) package uses[ Symfony UX ](https://ux.symfony.com/)under the hood. Thus, [UX autocomplete](https://symfony.com/bundles/ux-autocomplete/current/index.html) is already setup and configured in your admin panel.  This means that any simple `ChoiceType` filter form can be turned into an autocomplete simply by setting `autocomplete` to `true` in form options.
+The admin panel themes use [Symfony UX](https://ux.symfony.com/) under the hood, and style [UX Autocomplete](https://symfony.com/bundles/ux-autocomplete/current/index.html) fields out of the box.
+
+{% hint style="info" %}
+With [Shadcn Admin UI](../../shadcn-admin-ui/getting-started.md#optional-symfony-ux-autocomplete), install `symfony/ux-autocomplete` and disable the Tom Select stylesheets first. [Bootstrap Admin UI](../../bootstrap-admin-ui/getting-started.md) loads it with its prebuilt assets.
+{% endhint %}
+
+This means that any simple `ChoiceType` filter form can be turned into an autocomplete simply by setting `autocomplete` to `true` in form options.
 
 ```php
 public function configureOptions(OptionsResolver $resolver): void
@@ -121,7 +127,7 @@ use Sylius\Component\Grid\Filtering\FilterInterface;
 
 #[AsFilter(
     formType: SpeakerAutocompleteType::class,
-    template: '@SyliusBootstrapAdminUi/shared/grid/filter/select.html.twig', // optional
+    template: '@SyliusShadcnAdminUi/shared/grid/filter/select.html.twig', // optional
 )]
 final class SpeakerFilter implements FilterInterface
 {
@@ -200,7 +206,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->extension('sylius_grid', [
         'templates' => [
             'filter' => [
-               SpeakerFilter::class => '@SyliusBootstrapAdminUi/shared/grid/filter/select.html.twig',
+               SpeakerFilter::class => '@SyliusShadcnAdminUi/shared/grid/filter/select.html.twig',
             ],
         ],
     ]);
@@ -216,7 +222,7 @@ sylius_grid:
     # ...
     templates:
         filter:
-            'App\Grid\Filter\SpeakerFilter': '@SyliusBootstrapAdminUi/shared/grid/filter/entity.html.twig'
+            'App\Grid\Filter\SpeakerFilter': '@SyliusShadcnAdminUi/shared/grid/filter/entity.html.twig'
 ```
 {% endcode %}
 {% endtab %}

@@ -2,12 +2,12 @@
 
 ## Adding metatags
 
-To add new `<head>` meta tags, you can use the `sylius_admin#metatags` hook. This is useful for adding a favicon or SEO meta tags, for example.
+To add new `<head>` meta tags, you can use the `sylius_admin.base#metatags` hook, shared by both themes. This is useful for adding a favicon or SEO meta tags, for example.
 You can register your own Twig template for meta tags via YAML or PHP.
 
 {% tabs %}
 {% tab title="YAML" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.yaml" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
 ```yaml
 # ...
 sylius_twig_hooks:
@@ -23,7 +23,7 @@ sylius_twig_hooks:
 {% endtab %}
 
 {% tab title="PHP" %}
-{% code title="config/packages/sylius_bootstrap_admin_ui.php" lineNumbers="true" %}
+{% code title="config/packages/sylius_twig_hooks.php" lineNumbers="true" %}
 ```php
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 

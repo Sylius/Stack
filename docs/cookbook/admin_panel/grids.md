@@ -174,11 +174,19 @@ final class TalkGrid extends AbstractGrid
 }
 ```
 
-{% code title="templates/talk/grid/speaker_avatar.html.twig" lineNumbers="true" %}
-```php
-{{ avatar.default(avatar_path, 'img-thumbnail') }}
+{% code title="templates/talk/grid/field/speaker_avatar.html.twig" lineNumbers="true" %}
+```twig
+{% import '@SyliusShadcnAdminUi/shared/helper/avatar.html.twig' as avatar %}
+
+{% set avatar_path = data.speaker.avatar.path is defined ? vich_uploader_asset(data.speaker.avatar) : null %}
+
+{{ avatar.default(avatar_path) }}
 ```
 {% endcode %}
+
+{% hint style="info" %}
+With Bootstrap Admin UI, import `@SyliusBootstrapAdminUi/shared/helper/avatar.html.twig` and pass a Bootstrap class such as `img-thumbnail` as second argument.
+{% endhint %}
 
 ## Filters
 
@@ -242,7 +250,7 @@ use Sylius\Component\Grid\Filtering\FilterInterface;
 
 #[AsFilter(
     formType: SpeakerAutocompleteType::class,
-    template: '@SyliusBootstrapAdminUi/shared/grid/filter/select.html.twig',
+    template: '@SyliusShadcnAdminUi/shared/grid/filter/select.html.twig',
 )]
 final class SpeakerFilter implements FilterInterface
 {

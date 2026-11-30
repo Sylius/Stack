@@ -5,9 +5,9 @@ description: >-
 
 # Getting started
 
-This package is an alternative to [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md). It sets up the content of the [AdminUi package](../admin-ui/getting-started.md) templates with Tailwind CSS v4 and shadcn/ui, and keeps the same hooks, hookables and macros.
+This package fills the [AdminUi package](../admin-ui/getting-started.md) templates with Tailwind CSS v4 and shadcn/ui. It is the recommended theme of the Sylius Stack.
 
-* **Same hooks and macros:** your `sylius_twig_hooks` customisations keep working, only the template namespace changes.
+* **Same hooks and macros as [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md):** your `sylius_twig_hooks` customisations keep working, only the template namespace changes (see [Migrating from Bootstrap Admin UI](migration.md)).
 * **shadcn sidebar:** collapsible to icons, <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>B</kbd>, state kept in a cookie, drawer on mobile, 3 variants.
 * **Grids:** sorting, filters, pagination, selection and bulk delete, card layout on mobile.
 * **shadcn tokens:** paste a theme from [ui.shadcn.com/themes](https://ui.shadcn.com/themes) or [tweakcn](https://tweakcn.com). Dark mode included.
@@ -21,7 +21,7 @@ This package is an alternative to [Bootstrap Admin UI](../bootstrap-admin-ui/get
 |-----------------------------------------------------------------|------------------------------------|
 | PHP                                                             | 8.1+                               |
 | Symfony                                                         | 6.4, 7.4 or 8.x                    |
-| Sylius Stack (`sylius/admin-ui`, `twig-hooks`, `twig-extra`)    | 0.14                               |
+| Sylius Stack (`sylius/admin-ui`, `twig-hooks`, `twig-extra`)    | 0.15                               |
 | Symfony UX (`ux-twig-component`, `stimulus-bundle`, `ux-icons`) | 2.36+ or 3.5+                      |
 | `symfonycasts/tailwind-bundle`                                  | 0.13+ or 1.x, with Tailwind CSS v4 |
 
@@ -110,6 +110,19 @@ Build it:
 php bin/console tailwind:build assets/styles/admin.css --watch   # in dev
 php bin/console tailwind:build assets/styles/admin.css --minify  # in prod, before asset-map:compile
 ```
+
+{% hint style="info" %}
+Add `tailwind:build` to the `auto-scripts` of your `composer.json`: the stylesheet is then built on `composer install`, and a fresh clone of the project never renders the admin panel without styles.
+
+```json
+"auto-scripts": {
+    "cache:clear": "symfony-cmd",
+    "assets:install %PUBLIC_DIR%": "symfony-cmd",
+    "importmap:install": "symfony-cmd",
+    "tailwind:build": "symfony-cmd"
+}
+```
+{% endhint %}
 
 {% hint style="info" %}
 `theme.css` declares an `@source` on the bundle templates (Tailwind ignores `vendor/` by default). Your own

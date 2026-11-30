@@ -1,23 +1,15 @@
 # Customizing the menu
 
-## How to customize the sidebar menu
+## Decorate the menu builder
 
-### Decorate the sidebar menu
+The sidebar menu is built by the `sylius_admin_ui.knp.menu_builder` service, a [KnpMenu](https://github.com/KnpLabs/KnpMenu) builder shared by both themes. To add your items, decorate it:
 
-<div data-full-width="false">
-
-<figure><img src="../../.gitbook/assets/sidebar_menu.png" alt="Sidebar menu"></figure>
-
-</div>
-
-To customize the admin menu, you need to decorate the `sylius_admin_ui.knp.menu_builder` service.
-
+{% code title="src/Menu/MenuBuilder.php" lineNumbers="true" %}
 ```php
 declare(strict_types=1);
 
 namespace App\Menu;
 
-use Knp\Menu\FactoryInterface;
 use Knp\Menu\ItemInterface;
 use Sylius\AdminUi\Knp\Menu\MenuBuilderInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
@@ -26,7 +18,7 @@ use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 final readonly class MenuBuilder implements MenuBuilderInterface
 {
     public function __construct(
-        private readonly MenuBuilderInterface $menuBuilder,
+        private MenuBuilderInterface $menuBuilder,
     ) {
     }
 
@@ -39,23 +31,20 @@ final readonly class MenuBuilder implements MenuBuilderInterface
                 'route' => 'sylius_admin_ui_dashboard',
             ])
             ->setLabel('sylius.ui.dashboard')
-            ->setLabelAttribute('icon', 'tabler:dashboard')
+            ->setLabelAttribute('icon', 'lucide:layout-dashboard')
         ;
 
         return $menu;
     }
 }
 ```
+{% endcode %}
 
-### Add submenu items
+Labels are translation keys. Icons are [Symfony UX Icons](https://symfony.com/bundles/ux-icons/current/index.html) names: any icon set works, the themes use `lucide:*` (Shadcn Admin UI) and `tabler:*` (Bootstrap Admin UI).
 
-<div data-full-width="false">
+## Add submenu items
 
-<figure><img src="../../.gitbook/assets/submenu_items.png" alt="Submenu items"></figure>
-
-</div>
-
-Now you can add submenu items:
+A top-level item with children becomes a collapsible group:
 
 ```php
 // ...
@@ -63,7 +52,7 @@ Now you can add submenu items:
 final readonly class MenuBuilder implements MenuBuilderInterface
 {
     // ...
-    
+
     public function createMenu(array $options): ItemInterface
     {
         $menu = $this->menuBuilder->createMenu($options);
@@ -72,35 +61,44 @@ final readonly class MenuBuilder implements MenuBuilderInterface
 
         return $menu;
     }
-    
+
     private function addLibrarySubMenu(ItemInterface $menu): void
     {
         $library = $menu
             ->addChild('library')
             ->setLabel('app.ui.library')
-            ->setLabelAttribute('icon', 'tabler:books')
+            ->setLabelAttribute('icon', 'lucide:library')
         ;
 
         $library->addChild('books', ['route' => 'app_admin_book_index'])
             ->setLabel('app.ui.books')
-            ->setLabelAttribute('icon', 'book')
         ;
     }
 }
 ```
 
-{% hint style="success" %}
-**🧠 Collapse your custom menu by default**
-
-It's possible to expand your parent menu category on page load by default. For that, you have to set the `setExtra` attribute like this:
+It opens by itself when one of its children is the current page. Set the `always_open` extra on the parent item to expand it on every page:
 
 ```php
 $library = $menu
     ->addChild('library')
     ->setLabel('app.ui.library')
-    ->setLabelAttribute('icon', 'tabler:books')
-    ->setExtra('always_open', true);
+    ->setLabelAttribute('icon', 'lucide:library')
+    ->setExtra('always_open', true)
+;
 ```
 
-However, ensure that you set the attribute in the parent menu, not in one of the child menu items.
+## Theme specifics
+
+Each theme renders the items its own way:
+
+* [Shadcn Admin UI](../../shadcn-admin-ui/menu.md): sections, headers, external links, menu search, sidebar collapsed to icons;
+* [Bootstrap Admin UI](../../bootstrap-admin-ui/menu.md): dropdowns and external links.
+
+{% hint style="info" %}
+Lock the icons you use before deploying, otherwise they are fetched from the Iconify API at runtime:
+
+```bash
+php bin/console ux:icons:lock
+```
 {% endhint %}
