@@ -4,6 +4,10 @@ The Sylius stack is a set of tools for your Symfony projects. It comes with a bu
 
 <div data-full-width="false"><figure><img src=".gitbook/assets/shadcn-admin-ui-dashboard.png" alt="Overview of an admin dashboard built with Shadcn Admin UI"><figcaption></figcaption></figure></div>
 
+{% hint style="success" %}
+**Try it in your browser:** the [online demo](https://sylius.github.io/Stack/) runs the demo application with Shadcn Admin UI, with PHP compiled to WebAssembly. Nothing to install: the test credentials are on the login page, and your changes stay in your browser.
+{% endhint %}
+
 ## ⚙️ Installation
 
 * [Getting started](getting-started.md)
