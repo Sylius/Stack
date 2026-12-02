@@ -5,6 +5,7 @@ These recipes apply to both admin panel themes: they share the same hooks, hooka
 The examples use [Shadcn Admin UI](../shadcn-admin-ui/getting-started.md). With [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md), replace the `@SyliusShadcnAdminUi` template namespace with `@SyliusBootstrapAdminUi`. When the markup differs, the examples have a tab per theme. The screenshots use the `rose` [color theme](../shadcn-admin-ui/theming.md#color-themes).
 
 * [Basic operations](admin_panel/basic_operations.md)
+* [Custom admin pages without hooks](admin_panel/custom_pages.md)
 * [Customizing your grids](admin_panel/grids.md)
 * [Customizing the menu](admin_panel/menu.md)
 * [Configuring the security access](admin_panel/security.md)

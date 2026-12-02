@@ -10,6 +10,7 @@ app:
         biz: Biz
         book: Livre
         books: Livres
+        books_in_the_library: 'Livres dans la bibliothèque : %count%'
         browsing_speakers: Parcourir les Conférencier-e-s
         cancel: Annuler
         category: Catégorie
@@ -24,6 +25,7 @@ app:
         hold: Mettre sur liste d'attente
         last_name: Nom de famille
         library: Bibliothèque
+        library_statistics: Statistiques de la bibliothèque
         managing_your_conferences: Gérer vos conférences
         managing_your_speakers: Gérer vos conférencier-e-s
         name: Nom

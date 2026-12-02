@@ -1,0 +1,50 @@
+{% extends '@SyliusAdminUi/layout.html.twig' %}
+
+{% from '@SyliusBootstrapAdminUi/shared/helper/breadcrumbs.html.twig' import breadcrumbs %}
+
+{% block page_title %}{{ 'app.ui.library_statistics'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {{ breadcrumbs([
+        {name: 'sylius.ui.dashboard', url: path('sylius_admin_ui_dashboard')},
+        {name: 'app.ui.library', url: path('app_admin_book_index')},
+        {name: 'app.ui.library_statistics', active: true},
+    ]) }}
+{% endblock %}
+
+{% block actions %}
+    <a href="{{ path('app_admin_book_index') }}" class="btn" {{ sylius_test_html_attribute('show-books') }}>
+        {{ ux_icon('tabler:books', {class: 'icon'}) }}
+        {{ 'app.ui.books'|trans }}
+    </a>
+{% endblock %}
+
+{% block content %}
+    <div class="card" {{ sylius_test_html_attribute('library-statistics') }}>
+        <div class="card-header">
+            <h3 class="card-title">
+                {{ 'app.ui.books_in_the_library'|trans({'%count%': books_count}) }}
+            </h3>
+        </div>
+        <table class="table card-table table-vcenter">
+            <thead>
+            <tr>
+                <th>{{ 'app.ui.category'|trans }}</th>
+                <th class="w-1">{{ 'app.ui.books'|trans }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for category, count in books_count_by_category %}
+                <tr {{ sylius_test_html_attribute('category', category) }}>
+                    <td>{{ category }}</td>
+                    <td class="text-end">{{ count }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2" class="text-secondary">{{ 'sylius.ui.no_results'|trans }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

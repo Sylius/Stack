@@ -10,6 +10,7 @@ app:
         biz: Biz
         book: Book
         books: Books
+        books_in_the_library: 'Books in the library: %count%'
         browsing_speakers: Browsing speakers
         cancel: Cancel
         category: Category
@@ -24,6 +25,7 @@ app:
         hold: Place on waiting list
         last_name: Last name
         library: Library
+        library_statistics: Library statistics
         managing_your_conferences: Managing your conferences
         managing_your_speakers: Managing your speakers
         name: Name

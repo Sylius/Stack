@@ -1,0 +1,36 @@
+{#
+    Admin layout for custom pages: extend it from any controller template to get
+    the sidebar, the navbar, the flashes and the page header, then fill these blocks:
+
+    - page_title:  the page heading, also used in the <title> tag and in the default breadcrumbs
+    - breadcrumbs: replaces the default breadcrumbs ("Dashboard > page title"), define it empty to hide them
+    - actions:     buttons displayed next to the page heading
+    - content:     the page content
+
+    The admin chrome is rendered through the "sylius_admin.layout" hook, so it can still be
+    extended with Twig Hooks. Set "hook_prefixes" to give the page its own hooks, e.g.
+    {% set hook_prefixes = ['app.admin.report'] %}, they take precedence over "sylius_admin.layout".
+#}
+{% extends '@SyliusAdminUi/base.html.twig' %}
+
+{% set hook_prefixes = hook_prefixes is defined ? (hook_prefixes is iterable ? hook_prefixes : [hook_prefixes]) : [] %}
+{% set hook_prefixes = hook_prefixes|merge(['sylius_admin.layout']) %}
+
+{% block title %}
+    {% apply striptags %}
+        {% if block('page_title') is defined %}{{ block('page_title') }} | {% endif %}{{ parent() }}
+    {% endapply %}
+{% endblock %}
+
+{% block body %}
+    {% set blocks = {} %}
+
+    {% for block_name in ['page_title', 'breadcrumbs', 'actions', 'content'] %}
+        {% if block(block_name) is defined %}
+            {% set rendered_block %}{{ block(block_name) }}{% endset %}
+            {% set blocks = blocks|merge({(block_name): rendered_block}) %}
+        {% endif %}
+    {% endfor %}
+
+    {% hook hook_prefixes with { blocks } %}
+{% endblock %}

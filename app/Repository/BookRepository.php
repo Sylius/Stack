@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Book;
+use App\Enum\BookCategory;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Sylius\Bundle\ResourceBundle\Doctrine\ORM\ResourceRepositoryTrait;
@@ -34,5 +35,32 @@ class BookRepository extends ServiceEntityRepository implements RepositoryInterf
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Book::class);
+    }
+
+    /**
+     * @return array<string, int> the number of books, indexed by category
+     */
+    public function countByCategory(): array
+    {
+        /** @var list<array{category: BookCategory|null, books_count: int|string}> $rows */
+        $rows = $this->createQueryBuilder('o')
+            ->select('o.category AS category', 'COUNT(o.id) AS books_count')
+            ->andWhere('o.category IS NOT NULL')
+            ->groupBy('o.category')
+            ->orderBy('books_count', 'DESC')
+            ->getQuery()
+            ->getResult()
+        ;
+
+        $counts = [];
+        foreach ($rows as $row) {
+            if (null === $row['category']) {
+                continue;
+            }
+
+            $counts[$row['category']->value] = (int) $row['books_count'];
+        }
+
+        return $counts;
     }
 }

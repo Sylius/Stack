@@ -125,6 +125,21 @@ final class DemoApplicationTest extends WebTestCase
         self::assertNotNull($this->findBookId('Ubik'));
     }
 
+    public function testACustomPageRendersTheAdminLayoutFromTwigBlocks(): void
+    {
+        $this->logIn();
+        $this->client->request('GET', '/admin/about');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-slot="admin-navbar"]');
+        self::assertSelectorExists('[data-slot="admin-content"]');
+        self::assertSelectorTextContains('title', 'À propos | ');
+        self::assertSelectorTextSame('[data-test-page-title]', 'À propos');
+        self::assertSelectorTextContains('[data-slot="breadcrumb"]', 'Tableau de bord');
+        self::assertSelectorExists('[data-test-show-books][href="/admin/books"]');
+        self::assertSelectorTextSame('[data-test-page-content] [data-test-about]', 'Une page personnalisée rendue sans aucune configuration de hook.');
+    }
+
     private function logIn(): void
     {
         $this->client->loginUser(new InMemoryUser('admin', 'admin', ['ROLE_ADMIN']));

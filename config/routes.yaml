@@ -27,3 +27,7 @@ basic_show:
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
     defaults:
         template: basic/show.html.twig
+
+app_controllers:
+    resource: ../app/Controller/
+    type: attribute

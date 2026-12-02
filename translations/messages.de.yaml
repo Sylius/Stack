@@ -9,6 +9,7 @@ app:
         biz: Unternehmen
         book: Buch
         books: Bücher
+        books_in_the_library: 'Bücher in der Bibliothek: %count%'
         browsing_speakers: Referenten durchsuchen
         category: Kategorie
         company_name: Firmenname
@@ -20,6 +21,7 @@ app:
         first_name: Vorname
         last_name: Nachname
         library: Bibliothek
+        library_statistics: Bibliotheksstatistiken
         managing_your_conferences: Ihre Konferenzen verwalten
         managing_your_speakers: Ihre Referenten verwalten
         name: Name
