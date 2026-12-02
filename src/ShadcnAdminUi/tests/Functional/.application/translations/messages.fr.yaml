@@ -1,6 +1,7 @@
 app:
     ui:
         about: À propos
+        about_footer: Merci de votre lecture.
         about_text: Une page personnalisée rendue sans aucune configuration de hook.
         book: Livre
         books: Livres

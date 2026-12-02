@@ -13,3 +13,9 @@
 {% block content %}
     <p {{ sylius_test_html_attribute('about') }}>{{ 'app.ui.about_text'|trans }}</p>
 {% endblock %}
+
+{% block footer %}
+    <footer class="py-4 text-center text-sm text-muted-foreground" {{ sylius_test_html_attribute('about-footer') }}>
+        {{ 'app.ui.about_footer'|trans }}
+    </footer>
+{% endblock %}

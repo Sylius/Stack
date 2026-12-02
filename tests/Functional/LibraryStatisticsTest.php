@@ -50,11 +50,33 @@ final class LibraryStatisticsTest extends WebTestCase
         self::assertSelectorTextContains('.breadcrumb', 'Library');
         self::assertSelectorTextContains('.breadcrumb-item.active', 'Library statistics');
         self::assertSelectorExists('.page-header [data-test-show-books][href="/admin/books"]');
+        self::assertSelectorExists('.page-header [data-test-print-version][href="/admin/library/statistics/print"]');
 
         // Page content
         self::assertSelectorTextContains('[data-test-page-content] .card-title', 'Books in the library: 3');
         self::assertSelectorTextContains('[data-test-category="horror"]', '2');
         self::assertSelectorTextContains('[data-test-category="fantasy"]', '1');
+    }
+
+    public function testItReplacesTheLayoutZonesWithBlocks(): void
+    {
+        BookFactory::new()->withCategory(BookCategory::HORROR)->create();
+
+        $this->client->request('GET', '/admin/library/statistics/print');
+
+        self::assertResponseIsSuccessful();
+
+        // Zones removed with empty blocks
+        self::assertSelectorNotExists('#admin-sidebar');
+        self::assertSelectorNotExists('footer.footer');
+        self::assertSelectorNotExists('.breadcrumb');
+
+        // Other zones are still rendered
+        self::assertSelectorExists('header.navbar');
+        self::assertSelectorTextSame('[data-test-page-title]', 'Library statistics');
+        self::assertSelectorExists('.page-header [data-test-print]');
+        self::assertSelectorNotExists('[data-test-show-books]');
+        self::assertSelectorTextContains('[data-test-page-content] .card-title', 'Books in the library: 1');
     }
 
     public function testItRendersTheFlashesOnACustomPage(): void

@@ -29,11 +29,25 @@ final class LibraryStatisticsController extends AbstractController
     }
 
     #[Route('/admin/library/statistics', name: 'app_admin_library_statistics', methods: ['GET'])]
-    public function __invoke(): Response
+    public function index(): Response
     {
-        return $this->render('library/statistics.html.twig', [
+        return $this->render('library/statistics.html.twig', $this->getStatistics());
+    }
+
+    #[Route('/admin/library/statistics/print', name: 'app_admin_library_statistics_print', methods: ['GET'])]
+    public function print(): Response
+    {
+        return $this->render('library/statistics/print.html.twig', $this->getStatistics());
+    }
+
+    /**
+     * @return array{books_count: int, books_count_by_category: array<string, int>}
+     */
+    private function getStatistics(): array
+    {
+        return [
             'books_count' => $this->bookRepository->count([]),
             'books_count_by_category' => $this->bookRepository->countByCategory(),
-        ]);
+        ];
     }
 }

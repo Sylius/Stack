@@ -1,0 +1,12 @@
+{#
+    Renders a zone of "@SyliusAdminUi/layout.html.twig" (sidebar, navbar, footer):
+    the block of the same name when the page defines it, the configured template otherwise.
+#}
+{% set block_name = hookable_metadata.configuration.block %}
+{% set blocks = hookable_metadata.context.blocks|default({}) %}
+
+{% if blocks[block_name] is defined %}
+    {{ blocks[block_name] }}
+{% else %}
+    {% include hookable_metadata.configuration.template %}
+{% endif %}

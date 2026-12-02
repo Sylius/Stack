@@ -139,6 +139,8 @@ final class DemoApplicationTest extends WebTestCase
         self::assertSelectorTextContains('[data-slot="breadcrumb"]', 'Tableau de bord');
         self::assertSelectorExists('[data-test-show-books][href="/admin/books"]');
         self::assertSelectorTextSame('[data-test-page-content] [data-test-about]', 'Une page personnalisée rendue sans aucune configuration de hook.');
+        self::assertSelectorTextSame('[data-slot="admin-content"] footer[data-test-about-footer]', 'Merci de votre lecture.');
+        self::assertSelectorCount(1, 'footer');
     }
 
     private function logIn(): void

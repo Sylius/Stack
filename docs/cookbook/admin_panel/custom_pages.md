@@ -66,6 +66,9 @@ That's it: the page is rendered with the sidebar, the navbar, the flash messages
 | `breadcrumbs` | Replaces the default breadcrumbs (`Dashboard > page title`). Define it empty to hide the breadcrumbs.                             |
 | `actions`     | Buttons displayed next to the page heading.                                                                                       |
 | `content`     | The page content.                                                                                                                 |
+| `sidebar`     | Replaces the whole sidebar. Define it empty to remove the sidebar.                                                                |
+| `navbar`      | Replaces the whole navbar. Define it empty to remove the navbar.                                                                  |
+| `footer`      | Replaces the whole footer. Define it empty to remove the footer.                                                                  |
 
 Every block is optional. The blocks of `@SyliusAdminUi/base.html.twig` (`title`, `stylesheets`, `javascripts`...) are still available.
 
@@ -111,6 +114,30 @@ Use the `breadcrumbs` macro of your admin theme. It takes a list of items with a
 {% endtab %}
 {% endtabs %}
 
+### Replacing the sidebar, the navbar or the footer
+
+These blocks replace a whole zone of the layout, so their markup depends on your admin theme. An empty block removes the zone, which is handy for a print-friendly or a "focus" page:
+
+{% code title="templates/library/statistics/print.html.twig" lineNumbers="true" %}
+```twig
+{% extends 'library/statistics.html.twig' %}
+
+{% block sidebar %}{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block actions %}
+    <button type="button" class="btn btn-primary" onclick="window.print()">{{ 'app.ui.print'|trans }}</button>
+{% endblock %}
+```
+{% endcode %}
+
+{% hint style="info" %}
+To keep the default zone and add something to it, use Twig Hooks instead (see below): the sidebar and the navbar render the `sylius_admin.common.component.sidebar` and `sylius_admin.common.component.navbar` hooks.
+{% endhint %}
+
 ## Going further with Twig Hooks
 
 Blocks are the simple path; hooks are the composition path. The layout renders its zones through the `sylius_admin.layout` hook, so the same page can still be extended by a bundle or a plugin:
@@ -145,7 +172,20 @@ sylius_twig_hooks:
 ```
 {% endcode %}
 
-The content of the blocks is available in the hookables through `hookable_metadata.context.blocks` (`page_title`, `breadcrumbs`, `actions` and `content`, when defined).
+The content of the blocks is available in the hookables through `hookable_metadata.context.blocks`, when they are defined.
+
+The `sidebar`, `navbar` and `footer` hookables use the `@SyliusAdminUi/layout/zone.html.twig` template: it renders the block of the same name when the page defines it, and the template set in its `template` configuration otherwise. To change the default template of a zone, override this configuration:
+
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
+```yaml
+sylius_twig_hooks:
+    hooks:
+        'sylius_admin.layout.content':
+            footer:
+                configuration:
+                    template: 'admin/footer.html.twig'
+```
+{% endcode %}
 
 {% hint style="info" %}
 The admin dashboard is built on this layout too: it uses `{% raw %}{% set hook_prefixes = ['sylius_admin.dashboard.index', 'sylius_admin.common.index'] %}{% endraw %}`, so all the `sylius_admin.dashboard.index.*` hooks keep working.

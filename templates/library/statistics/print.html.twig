@@ -1,0 +1,15 @@
+{% extends 'library/statistics.html.twig' %}
+
+{# A print-friendly version: the zones of the admin layout can be replaced or removed with blocks too. #}
+{% block sidebar %}{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block actions %}
+    <button type="button" class="btn btn-primary" onclick="window.print()" {{ sylius_test_html_attribute('print') }}>
+        {{ ux_icon('tabler:printer', {class: 'icon'}) }}
+        {{ 'app.ui.print'|trans }}
+    </button>
+{% endblock %}

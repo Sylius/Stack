@@ -19,10 +19,18 @@ return static function (ContainerConfigurator $container): void {
         'hooks' => [
             'sylius_admin.layout' => [
                 'sidebar' => [
-                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/sidebar.html.twig',
+                    'template' => '@SyliusAdminUi/layout/zone.html.twig',
+                    'configuration' => [
+                        'block' => 'sidebar',
+                        'template' => '@SyliusShadcnAdminUi/shared/crud/common/sidebar.html.twig',
+                    ],
                 ],
                 'navbar' => [
-                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/navbar.html.twig',
+                    'template' => '@SyliusAdminUi/layout/zone.html.twig',
+                    'configuration' => [
+                        'block' => 'navbar',
+                        'template' => '@SyliusShadcnAdminUi/shared/crud/common/navbar.html.twig',
+                    ],
                 ],
                 'content' => [
                     'template' => '@SyliusShadcnAdminUi/shared/crud/common/content.html.twig',
@@ -40,7 +48,11 @@ return static function (ContainerConfigurator $container): void {
                     'template' => '@SyliusShadcnAdminUi/shared/layout/content/main.html.twig',
                 ],
                 'footer' => [
-                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/content/footer.html.twig',
+                    'template' => '@SyliusAdminUi/layout/zone.html.twig',
+                    'configuration' => [
+                        'block' => 'footer',
+                        'template' => '@SyliusShadcnAdminUi/shared/crud/common/content/footer.html.twig',
+                    ],
                     'priority' => -100,
                 ],
             ],

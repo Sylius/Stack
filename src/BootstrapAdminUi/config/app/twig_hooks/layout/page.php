@@ -19,10 +19,18 @@ return static function (ContainerConfigurator $container): void {
         'hooks' => [
             'sylius_admin.layout' => [
                 'sidebar' => [
-                    'template' => '@SyliusBootstrapAdminUi/shared/crud/common/sidebar.html.twig',
+                    'template' => '@SyliusAdminUi/layout/zone.html.twig',
+                    'configuration' => [
+                        'block' => 'sidebar',
+                        'template' => '@SyliusBootstrapAdminUi/shared/crud/common/sidebar.html.twig',
+                    ],
                 ],
                 'navbar' => [
-                    'template' => '@SyliusBootstrapAdminUi/shared/crud/common/navbar.html.twig',
+                    'template' => '@SyliusAdminUi/layout/zone.html.twig',
+                    'configuration' => [
+                        'block' => 'navbar',
+                        'template' => '@SyliusBootstrapAdminUi/shared/crud/common/navbar.html.twig',
+                    ],
                 ],
                 'content' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content.html.twig',
@@ -40,7 +48,11 @@ return static function (ContainerConfigurator $container): void {
                     'template' => '@SyliusBootstrapAdminUi/shared/layout/content/main.html.twig',
                 ],
                 'footer' => [
-                    'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content/footer.html.twig',
+                    'template' => '@SyliusAdminUi/layout/zone.html.twig',
+                    'configuration' => [
+                        'block' => 'footer',
+                        'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content/footer.html.twig',
+                    ],
                     'priority' => -100,
                 ],
             ],
