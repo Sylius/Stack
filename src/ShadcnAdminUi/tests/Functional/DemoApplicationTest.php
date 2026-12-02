@@ -133,6 +133,7 @@ final class DemoApplicationTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('[data-slot="admin-navbar"]');
         self::assertSelectorExists('[data-slot="admin-content"]');
+        self::assertSelectorExists('[data-slot="sidebar"][data-variant="floating"]', 'The "sidebar.variant" option applies to the layout.');
         self::assertSelectorTextContains('title', 'À propos | ');
         self::assertSelectorTextSame('[data-test-page-title]', 'À propos');
         self::assertSelectorTextContains('[data-slot="breadcrumb"]', 'Tableau de bord');

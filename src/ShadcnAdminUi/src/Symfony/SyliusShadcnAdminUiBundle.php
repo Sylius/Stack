@@ -39,6 +39,7 @@ final class SyliusShadcnAdminUiBundle extends AbstractBundle
         'sylius_admin.common.create',
         'sylius_admin.common.update',
         'sylius_admin.dashboard.index',
+        'sylius_admin.layout',
     ];
 
     /** Color themes shipped in assets/styles/themes/: base colors first, then accents. */
