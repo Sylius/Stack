@@ -131,12 +131,22 @@ trait HookableLiveComponentTrait
             }
 
             $value = $hookableContext[$key];
-            if (!self::isDehydratableHookableContextValue($value)) {
+            $jsonException = null;
+
+            try {
+                // INF, NAN and invalid UTF-8 strings pass the type check but break the JSON payload
+                $isDehydratable = self::isDehydratableHookableContextValue($value) &&
+                    false !== json_encode($value, \JSON_THROW_ON_ERROR);
+            } catch (\JsonException $jsonException) {
+                $isDehydratable = false;
+            }
+
+            if (!$isDehydratable) {
                 throw new \LogicException(sprintf(
-                    'The "%s" hookable context value of the "%s" component cannot be dehydrated, only scalars, nulls and arrays of them can. Provide it with "provideHookableContext()" instead.',
+                    'The "%s" hookable context value of the "%s" component cannot be dehydrated, only JSON encodable scalars, nulls and arrays of them can. Provide it with "provideHookableContext()" instead.',
                     $key,
                     static::class,
-                ));
+                ), previous: $jsonException);
             }
 
             $context[$key] = $value;

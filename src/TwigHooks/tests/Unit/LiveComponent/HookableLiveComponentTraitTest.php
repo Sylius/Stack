@@ -76,6 +76,37 @@ final class HookableLiveComponentTraitTest extends TestCase
         $component->dehydrateHookableMetadata($this->createMetadata(['objects' => [new \stdClass()]]));
     }
 
+    /**
+     * @dataProvider getNonJsonEncodableValues
+     */
+    public function testItThrowsAnExceptionWhenAListedContextValueCannotBeEncodedToJson(mixed $value): void
+    {
+        $component = new class() {
+            use HookableLiveComponentTrait;
+
+            protected function getDehydratedHookableContextKeys(): array
+            {
+                return ['value'];
+            }
+        };
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage('The "value" hookable context value');
+
+        $component->dehydrateHookableMetadata($this->createMetadata(['value' => $value]));
+    }
+
+    /**
+     * @return iterable<string, array{mixed}>
+     */
+    public static function getNonJsonEncodableValues(): iterable
+    {
+        yield 'infinite float' => [\INF];
+        yield 'not a number' => [\NAN];
+        yield 'invalid UTF-8 string' => ["\xB1\x31"];
+        yield 'nested invalid value' => [['nested' => [1, \NAN]]];
+    }
+
     public function testItHydratesTheDehydratedContext(): void
     {
         $component = new class() {
