@@ -1,0 +1,6 @@
+<div {{ attributes }}>
+    flag: {{ hookable_metadata.context.flag ? 'yes' : 'no' }}
+    product: {{ hookable_metadata.context.product.name }}
+    not_listed: {{ hookable_metadata.context.not_listed ?? 'none' }}
+    {% hook 'nested' %}
+</div>
