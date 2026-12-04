@@ -1,0 +1,12 @@
+{% from '@SyliusBootstrapAdminUi/shared/helper/breadcrumbs.html.twig' import breadcrumbs %}
+
+{% set blocks = hookable_metadata.context.blocks|default({}) %}
+
+{% if blocks.breadcrumbs is defined %}
+    {{ blocks.breadcrumbs }}
+{% elseif blocks.page_title|default('')|trim is not empty %}
+    {{ breadcrumbs([
+        {name: 'sylius.ui.dashboard', url: path('sylius_admin_ui_dashboard'), active: false},
+        {name: blocks.page_title|striptags|trim, active: true},
+    ]) }}
+{% endif %}

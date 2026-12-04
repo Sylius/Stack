@@ -1,0 +1,12 @@
+{% import '@SyliusShadcnAdminUi/shared/helper/header.html.twig' as header %}
+
+{% set page_title = hookable_metadata.context.blocks.page_title|default(null) %}
+
+{% if page_title|default('')|trim is not empty %}
+    {% set icon = hookable_metadata.configuration.icon|default(null) %}
+    {% set subheader = hookable_metadata.configuration.subheader|default(null) %}
+
+    <div class="min-w-0 flex-1">
+        {{ header.h1(page_title, icon, subheader|trans) }}
+    </div>
+{% endif %}

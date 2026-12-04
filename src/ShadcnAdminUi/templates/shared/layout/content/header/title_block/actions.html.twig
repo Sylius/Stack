@@ -1,0 +1,4 @@
+<div class="flex shrink-0 flex-wrap items-center gap-2 print:hidden">
+    {% hook 'actions' %}
+    {{ hookable_metadata.context.blocks.actions|default('') }}
+</div>

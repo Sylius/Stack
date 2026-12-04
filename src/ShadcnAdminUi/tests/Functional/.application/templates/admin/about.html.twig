@@ -1,0 +1,15 @@
+{% extends '@SyliusAdminUi/layout.html.twig' %}
+
+{% from '@SyliusShadcnAdminUi/shared/helper/ui.html.twig' import button_class %}
+
+{% block page_title %}{{ 'app.ui.about'|trans }}{% endblock %}
+
+{% block actions %}
+    <a href="{{ path('app_admin_book_index') }}" class="{{ button_class('outline') }}" {{ sylius_test_html_attribute('show-books') }}>
+        {{ 'app.ui.books'|trans }}
+    </a>
+{% endblock %}
+
+{% block content %}
+    <p {{ sylius_test_html_attribute('about') }}>{{ 'app.ui.about_text'|trans }}</p>
+{% endblock %}

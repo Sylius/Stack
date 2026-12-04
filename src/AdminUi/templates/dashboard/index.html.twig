@@ -1,9 +1,5 @@
-{% extends '@SyliusAdminUi/base.html.twig' %}
+{% extends '@SyliusAdminUi/layout.html.twig' %}
 
-{% block title %}
-{{ 'sylius.ui.dashboard'|trans }} {{ parent() }}
-{% endblock %}
+{% set hook_prefixes = ['sylius_admin.dashboard.index', 'sylius_admin.common.index'] %}
 
-{% block body %}
-{% hook ['sylius_admin.dashboard.index', 'sylius_admin.common.index'] %}
-{% endblock %}
+{% block page_title %}{{ 'sylius.ui.dashboard'|trans }}{% endblock %}

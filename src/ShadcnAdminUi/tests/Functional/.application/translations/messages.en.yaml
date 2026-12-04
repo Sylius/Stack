@@ -1,5 +1,7 @@
 app:
     ui:
+        about: About
+        about_text: A custom page rendered without any hook configuration.
         book: Book
         books: Books
         new_book: New book

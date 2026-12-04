@@ -33,5 +33,10 @@ final class DashboardTest extends WebTestCase
         $this->assertResponseIsSuccessful();
 
         $this->assertSelectorTextContains('[data-test-page-title]', 'Dashboard');
+        $this->assertSelectorTextContains('title', 'Dashboard | Sylius');
+        $this->assertSelectorExists('[data-test-dashboard-header]');
+        $this->assertSelectorExists('aside#admin-sidebar');
+        $this->assertSelectorNotExists('.page-header .breadcrumb');
+        $this->assertSelectorNotExists('[data-test-page-content]');
     }
 }

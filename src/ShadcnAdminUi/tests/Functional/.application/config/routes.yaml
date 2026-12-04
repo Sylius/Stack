@@ -5,3 +5,10 @@ home:
     defaults:
         route: sylius_admin_ui_dashboard
         permanent: false
+
+# A custom page rendered by a plain template extending "@SyliusAdminUi/layout.html.twig".
+app_admin_about:
+    path: /admin/about
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults:
+        template: admin/about.html.twig

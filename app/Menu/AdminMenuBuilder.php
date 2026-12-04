@@ -54,6 +54,11 @@ final class AdminMenuBuilder implements MenuBuilderInterface
             ->setLabel('app.ui.books')
             ->setLabelAttribute('icon', 'book')
         ;
+
+        $library->addChild('library_statistics', ['route' => 'app_admin_library_statistics'])
+            ->setLabel('app.ui.library_statistics')
+            ->setLabelAttribute('icon', 'tabler:chart-bar')
+        ;
     }
 
     private function addConfigurationSubMenu(ItemInterface $menu): void

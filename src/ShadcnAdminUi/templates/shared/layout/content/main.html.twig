@@ -1,0 +1,7 @@
+{% set blocks = hookable_metadata.context.blocks|default({}) %}
+
+{% if blocks.content is defined %}
+    <div class="flex flex-col gap-4" {{ sylius_test_html_attribute('page-content') }}>
+        {{ blocks.content }}
+    </div>
+{% endif %}

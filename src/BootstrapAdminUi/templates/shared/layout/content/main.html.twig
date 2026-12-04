@@ -1,0 +1,9 @@
+{% set blocks = hookable_metadata.context.blocks|default({}) %}
+
+{% if blocks.content is defined %}
+    <div class="page-body" {{ sylius_test_html_attribute('page-content') }}>
+        <div class="container-xl">
+            {{ blocks.content }}
+        </div>
+    </div>
+{% endif %}
