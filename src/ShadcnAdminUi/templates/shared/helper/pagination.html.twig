@@ -1,5 +1,6 @@
-{% macro simple(paginator, options = {}) %}
-    {{ pagerfanta(paginator, 'twig', {template: '@SyliusShadcnAdminUi/shared/pagerfanta.html.twig'}|merge(options)) }}
+{% macro simple(paginator, options = {}, live = false) %}
+    {% set template = live ? '@SyliusShadcnAdminUi/shared/pagerfanta_live.html.twig' : '@SyliusShadcnAdminUi/shared/pagerfanta.html.twig' %}
+    {{ pagerfanta(paginator, 'twig', {template: template}|merge(options)) }}
 {% endmacro %}
 
 {% macro results_count(paginator) %}
@@ -10,7 +11,7 @@
     {{ 'sylius.ui.pagination.number_of_results'|trans({'%from%': from, '%to%': to, '%total%': paginator.nbResults, '%count%': paginator.nbResults}) }}
 {% endmacro %}
 
-{% macro number_of_results_selector(paginator, pagination_limits) %}
+{% macro number_of_results_selector(paginator, pagination_limits, live = false) %}
     {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
     {% from '@SyliusShadcnAdminUi/shared/helper/ui.html.twig' import button_class %}
 
@@ -19,12 +20,15 @@
     {% if other_pagination_limits is not empty %}
         {% set content %}
             {% for limit in pagination_limits %}
-                {% set path = path(app.request.attributes.get('_route'), app.request.attributes.all('_route_params')|merge(app.request.query.all)|merge({limit: limit, page: 1})) %}
                 {% set label %}
                     <span class="flex-1">{{ limit }}</span>
                     {% if limit == paginator.maxPerPage %}{{ ux_icon('lucide:check', {'aria-hidden': 'true'}) }}{% endif %}
                 {% endset %}
-                {{ dropdown.item({href: path}, label) }}
+                {% if live %}
+                    {{ dropdown.item({type: 'button', 'data-action': 'live#action', 'data-live-action-param': 'changeLimit', 'data-live-limit-param': limit}, label) }}
+                {% else %}
+                    {{ dropdown.item({href: path(app.request.attributes.get('_route'), app.request.attributes.all('_route_params')|merge(app.request.query.all)|merge({limit: limit, page: 1}))}, label) }}
+                {% endif %}
             {% endfor %}
         {% endset %}
 
