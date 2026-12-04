@@ -1,0 +1,22 @@
+{#- Pagerfanta view for live grids: navigation dispatches component actions instead of following links. -#}
+{%- extends '@SyliusBootstrapAdminUi/shared/pagerfanta.html.twig' -%}
+
+{%- block page_link -%}
+    <li class="page-item"><button type="button" class="page-link" data-action="live#action:prevent" data-live-action-param="changePage" data-live-page-param="{{ page }}" {{ sylius_test_html_attribute('page', page) }}>{{- page -}}</button></li>
+{%- endblock page_link -%}
+
+{%- block previous_page_link -%}
+    <li class="page-item">
+        <button type="button" class="page-link" data-action="live#action:prevent" data-live-action-param="previousPage" rel="prev">
+            {{ ux_icon('tabler:chevron-left') }} {{- block('previous_page_message') -}}
+        </button>
+    </li>
+{%- endblock previous_page_link -%}
+
+{%- block next_page_link -%}
+    <li class="page-item">
+        <button type="button" class="page-link" data-action="live#action:prevent" data-live-action-param="nextPage" rel="next">
+            {{- block('next_page_message') -}} {{ ux_icon('tabler:chevron-right') }}
+        </button>
+    </li>
+{%- endblock next_page_link -%}

@@ -1,0 +1,51 @@
+{% set data = grid.data %}
+{% set definition = grid.definition %}
+
+<div {{ attributes }}>
+    {% if filters is not empty %}
+        {% include '@SyliusBootstrapAdminUi/shared/components/grid/filters.html.twig' with {grid: grid, filters: filters, active: this.hasActiveCriteria} only %}
+    {% endif %}
+
+    {% if data|length > 0 %}
+        {% import '@SyliusBootstrapAdminUi/shared/helper/table.html.twig' as table %}
+        {% import '@SyliusBootstrapAdminUi/shared/helper/pagination.html.twig' as pagination %}
+
+        <div class="card" data-loading="addClass(opacity-50)">
+            <div class="card-body border-bottom py-3">
+                <div class="d-flex">
+                    <div class="ms-auto">
+                        {{ pagination.number_of_results_selector(data, definition.limits, true) }}
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table card-table table-vcenter datatable" {{ sylius_test_html_attribute('grid-table') }}>
+                    <thead>
+                    <tr>
+                        {{ table.headers(grid, definition, app.request.attributes, true) }}
+                    </tr>
+                    </thead>
+                    <tbody {{ sylius_test_html_attribute('grid-table-body') }}>
+                    {% for row in data %}
+                        {{ table.row(grid, definition, row) }}
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer d-flex align-items-center gap-2 flex-wrap">
+                <div class="text-muted">
+                    {{ pagination.results_count(data) }}
+                </div>
+                <div class="ms-auto">
+                    {{ pagination.simple(data, {}, true) }}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="card">
+            <div class="empty">
+                <p class="empty-title">{{ 'sylius.ui.no_results'|trans }}</p>
+            </div>
+        </div>
+    {% endif %}
+</div>

@@ -104,3 +104,7 @@ final class BookGridComponent
 
 The `live` argument of the `pagination.simple`, `pagination.number_of_results_selector` and `table.headers` macros
 renders the same live controls in your own templates.
+
+The `create`, `show`, `update` and `delete` actions guess their routes from the grid context of SyliusResourceBundle
+(`grid.gridContext`) when the grid view has one, as the request of the page is not available anymore during the live
+re-renders. Otherwise, set the `link` option of the action.
