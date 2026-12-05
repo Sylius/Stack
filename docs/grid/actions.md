@@ -38,8 +38,8 @@ namespace App\Grid;
 
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: Speaker::class,
@@ -73,8 +73,8 @@ namespace App\Grid;
 
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: Speaker::class,
@@ -108,8 +108,8 @@ namespace App\Grid;
 
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: Speaker::class,
@@ -150,8 +150,8 @@ namespace App\Grid;
 
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: Speaker::class,
@@ -270,8 +270,8 @@ sylius_grid:
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid): void {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -306,8 +306,8 @@ namespace App\Grid;
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
@@ -412,9 +412,9 @@ sylius_grid:
 
 use App\Entity\Product;
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Builder\Field\Field;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_product', Product::class)
@@ -449,8 +449,8 @@ namespace App\Grid;
 
 use App\Entity\Product;
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_product',
