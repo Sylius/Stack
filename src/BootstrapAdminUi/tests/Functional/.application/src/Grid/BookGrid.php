@@ -18,20 +18,18 @@ use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\ActionGroup\ItemActionGroup;
 use Sylius\Bundle\GridBundle\Builder\ActionGroup\MainActionGroup;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
+use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 use TestApplication\Sylius\BootstrapAdminUi\Grid\Provider\BookGridProvider;
 use TestApplication\Sylius\BootstrapAdminUi\Resource\BookResource;
 
-final class BookGrid extends AbstractGrid implements ResourceAwareGridInterface
+#[AsGrid(
+    name: 'app_book',
+    resourceClass: BookResource::class,
+)]
+final class BookGrid
 {
-    public static function getName(): string
-    {
-        return 'app_book';
-    }
-
-    public function buildGrid(GridBuilderInterface $gridBuilder): void
+    public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $gridBuilder
             ->setProvider(BookGridProvider::class)
@@ -50,10 +48,5 @@ final class BookGrid extends AbstractGrid implements ResourceAwareGridInterface
                 ),
             )
         ;
-    }
-
-    public function getResourceClass(): string
-    {
-        return BookResource::class;
     }
 }
