@@ -288,6 +288,7 @@ final class ApplicationGrid
                     ->setLabel('app.ui.updated_at')
                     ->setSortable(true),
             )
+        ;
     }
 }
 ```

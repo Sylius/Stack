@@ -329,7 +329,7 @@ final class AdminSupplierGrid
                             ],
                         ],
                     ]),
-            ])
+            )
         ;    
     }
 }

@@ -113,7 +113,7 @@ final class TalkGrid
             ->withMainActions(
                 CreateAction::create(),
             )
-            ->withItemActions()
+            ->withItemActions(
                 // ShowAction::create(),
                 UpdateAction::create(),
                 DeleteAction::create(),
