@@ -122,9 +122,9 @@ use App\Enum\ApplicationStatus;
 use App\Grid\ApplicationGrid;
 use App\Repository\ApplicationRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Sylius\Component\Resource\Model\ResourceInterface;
 use Sylius\Resource\Metadata\AsResource;
 use Sylius\Resource\Metadata\Index;
+use Sylius\Resource\Model\ResourceInterface;
 
 #[ORM\Entity(repositoryClass: ApplicationRepository::class)]
 #[AsResource(
@@ -320,10 +320,10 @@ use App\Enum\ApplicationStatus;
 use App\Grid\ApplicationGrid;
 use App\Repository\ApplicationRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Sylius\Component\Resource\Model\ResourceInterface;
 use Sylius\Resource\Metadata\ApplyStateMachineTransition;
 use Sylius\Resource\Metadata\AsResource;
 use Sylius\Resource\Metadata\Index;
+use Sylius\Resource\Model\ResourceInterface;
 
 #[ORM\Entity(repositoryClass: ApplicationRepository::class)]
 #[AsResource(

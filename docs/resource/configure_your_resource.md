@@ -15,7 +15,7 @@ you will need to configure a couple of things.
 
 ## Implement the Resource interface
 
-First, to declare your resource as a Sylius Resource, implement the ```Sylius\Component\Resource\Model\ResourceInterface```,
+First, to declare your resource as a Sylius Resource, implement the ```Sylius\Resource\Model\ResourceInterface```,
 which requires defining a getId() method to uniquely identify the resource.
 
 {% code title="src/Entity/Book.php" lineNumbers="true" %}

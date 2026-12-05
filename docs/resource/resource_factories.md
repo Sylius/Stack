@@ -16,7 +16,7 @@ Resource factories are used on Create operations to instantiate your resource.
 
 ## Default factory for your resource
 
-By default, a resource factory is defined to your resource `Sylius\Component\Resource\Factory\Factory`.
+By default, a resource factory is defined to your resource `Sylius\Resource\Factory\Factory`.
 
 It has a `createNew` method with no arguments.
 
