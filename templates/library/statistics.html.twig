@@ -17,6 +17,10 @@
         {{ ux_icon('tabler:books', {class: 'icon'}) }}
         {{ 'app.ui.books'|trans }}
     </a>
+    <a href="{{ path('app_admin_library_statistics_print') }}" class="btn" {{ sylius_test_html_attribute('print-version') }}>
+        {{ ux_icon('tabler:printer', {class: 'icon'}) }}
+        {{ 'app.ui.print_version'|trans }}
+    </a>
 {% endblock %}
 
 {% block content %}
