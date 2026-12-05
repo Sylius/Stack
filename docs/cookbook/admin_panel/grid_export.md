@@ -177,16 +177,14 @@ declare(strict_types=1);
 namespace App\Grid;
 
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     // ...
 )]
-final class BookGrid extends AbstractGrid
+final class BookGrid
 {
-    #[\Override]
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $gridBuilder

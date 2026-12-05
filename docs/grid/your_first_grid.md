@@ -41,6 +41,12 @@ This command will generate a grid with a field entry for each of your PHP class 
 
 Now we can configure our first grid:
 
+{% hint style="info" %}
+Since SyliusGridBundle 1.16, a PHP grid only needs the `#[AsGrid]` attribute and an `__invoke()` method: extending
+`Sylius\Bundle\GridBundle\Grid\AbstractGrid` is deprecated. See the
+[upgrade guide](https://github.com/Sylius/SyliusGridBundle/blob/1.16/UPGRADE.md) to migrate existing grids.
+{% endhint %}
+
 {% tabs %}
 {% tab title="PHP (recommended)" %}
 {% code title="/src/Grid/AdminSupplierGrid.php" lineNumbers="true" %}
@@ -54,15 +60,14 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
 
     public function __invoke(GridBuilderInterface $gridBuilder): void
@@ -87,10 +92,10 @@ final class AdminSupplierGrid extends AbstractGrid
 <?php 
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -203,14 +208,14 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
+use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -234,10 +239,10 @@ final class AdminSupplierGrid extends AbstractGrid
 <?php
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -300,14 +305,14 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
+use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -324,10 +329,10 @@ final class AdminSupplierGrid extends AbstractGrid
 <?php
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -483,16 +488,15 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use App\Grid\Provider\SupplierGridProvider;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     provider: SupplierGridProvider::class, // only needed if you used a custom provider
     resourceClass: Supplier::class, // only needed if you did NOT use a provider
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -516,9 +520,9 @@ final class AdminSupplierGrid extends AbstractGrid
 <?php
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -568,16 +572,14 @@ declare(strict_types=1);
 namespace App\Grid;
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -596,8 +598,8 @@ final class AdminSupplierGrid extends AbstractGrid
 <?php
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -637,15 +639,14 @@ namespace App\Grid;
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -670,8 +671,8 @@ final class AdminSupplierGrid extends AbstractGrid
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -718,15 +719,14 @@ namespace App\Grid;
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -751,8 +751,8 @@ final class AdminSupplierGrid extends AbstractGrid
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)
@@ -809,15 +809,14 @@ declare(strict_types=1);
 namespace App\Grid;
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -848,8 +847,8 @@ sylius_grid:
 <?php
 
 use App\Entity\Supplier;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(
@@ -931,15 +930,14 @@ use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -967,8 +965,8 @@ use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
-use Sylius\Bundle\GridBundle\Builder\GridBuilder;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\GridBuilder;
 
 return static function (GridConfig $grid) {
     $grid->addGrid(GridBuilder::create('app_admin_supplier', Supplier::class)

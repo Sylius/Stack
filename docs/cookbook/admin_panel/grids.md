@@ -21,15 +21,14 @@ use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\Field\DateTimeField;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     public function __construct()
     {
@@ -92,15 +91,14 @@ use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\Field\DateTimeField;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -115,7 +113,7 @@ final class TalkGrid extends AbstractGrid
             ->withMainActions(
                 CreateAction::create(),
             )
-            ->withItemActions()
+            ->withItemActions(
                 // ShowAction::create(),
                 UpdateAction::create(),
                 DeleteAction::create(),
@@ -145,16 +143,15 @@ Now, let's add the speaker avatar into our talk grid.
 namespace App\Grid;
 
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 // ...
 
 #[AsGrid(
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     // ...
 
@@ -280,17 +277,15 @@ namespace App\Grid;
 
 use App\Grid\Filter\SpeakerFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 // ...
 
 #[AsGrid(
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     // ...
 
