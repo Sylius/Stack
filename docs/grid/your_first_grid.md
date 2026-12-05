@@ -55,14 +55,13 @@ use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
 
     public function __invoke(GridBuilderInterface $gridBuilder): void
@@ -204,13 +203,13 @@ use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
+use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -301,13 +300,13 @@ use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
+use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -484,7 +483,6 @@ use App\Entity\Supplier;
 use App\Grid\Provider\SupplierGridProvider;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
@@ -492,7 +490,7 @@ use Sylius\Component\Grid\Attribute\AsGrid;
     provider: SupplierGridProvider::class, // only needed if you used a custom provider
     resourceClass: Supplier::class, // only needed if you did NOT use a provider
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -569,15 +567,13 @@ namespace App\Grid;
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -638,14 +634,13 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -719,14 +714,13 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -810,14 +804,13 @@ namespace App\Grid;
 
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -932,14 +925,13 @@ use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_admin_supplier',
     resourceClass: Supplier::class,
 )]
-final class AdminSupplierGrid extends AbstractGrid
+final class AdminSupplierGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {

@@ -39,14 +39,13 @@ namespace App\Grid;
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: Speaker::class,
     name: 'app_speaker',
 )]
-final class SpeakerGrid extends AbstractGrid
+final class SpeakerGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -75,14 +74,13 @@ namespace App\Grid;
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: Speaker::class,
     name: 'app_speaker',
 )]
-final class SpeakerGrid extends AbstractGrid
+final class SpeakerGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -111,14 +109,13 @@ namespace App\Grid;
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: Speaker::class,
     name: 'app_speaker',
 )]
-final class SpeakerGrid extends AbstractGrid
+final class SpeakerGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -154,14 +151,13 @@ namespace App\Grid;
 use App\Entity\Speaker;
 use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: Speaker::class,
     name: 'app_speaker',
 )]
-final class SpeakerGrid extends AbstractGrid
+final class SpeakerGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -311,17 +307,15 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
+use Sylius\Component\Grid\Attribute\AsGrid;
 
-final class AdminSupplierGrid extends AbstractGrid implements ResourceAwareGridInterface
+#[AsGrid(
+    name: 'app_admin_supplier',
+    resourceClass: Supplier::class,
+)]
+final class AdminSupplierGrid
 {
-    public static function getName(): string
-    {
-           return 'app_admin_supplier';
-    }
-
-    public function buildGrid(GridBuilderInterface $gridBuilder): void
+    public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $gridBuilder
             ->withItemActions(
@@ -337,11 +331,6 @@ final class AdminSupplierGrid extends AbstractGrid implements ResourceAwareGridI
                     ]),
             ])
         ;    
-    }
-    
-    public function getResourceClass(): string
-    {
-        return Supplier::class;
     }
 }
 ```
@@ -461,17 +450,15 @@ namespace App\Grid;
 use App\Entity\Product;
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
+use Sylius\Component\Grid\Attribute\AsGrid;
 
-final class AdminProductGrid extends AbstractGrid implements ResourceAwareGridInterface
+#[AsGrid(
+    name: 'app_admin_product',
+    resourceClass: Product::class,
+)]
+final class AdminProductGrid
 {
-    public static function getName(): string
-    {
-           return 'app_admin_product';
-    }
-
-    public function buildGrid(GridBuilderInterface $gridBuilder): void
+    public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $gridBuilder
             ->withBulkActions(
@@ -487,11 +474,6 @@ final class AdminProductGrid extends AbstractGrid implements ResourceAwareGridIn
                     ]),
             )
         ;    
-    }
-    
-    public function getResourceClass(): string
-    {
-        return Product::class;
     }
 }
 ```

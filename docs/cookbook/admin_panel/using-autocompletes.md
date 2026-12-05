@@ -241,12 +241,10 @@ namespace App\Grid;
 use App\Grid\Filter\SpeakerFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(resourceClass: Talk::class)]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     // ...
 

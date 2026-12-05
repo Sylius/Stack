@@ -208,17 +208,15 @@ use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
+use Sylius\Component\Grid\Attribute\AsGrid;
 
-final class BookGrid extends AbstractGrid implements ResourceAwareGridInterface
+#[AsGrid(
+    name: BookGrid::class,
+    resourceClass: BookResource::class,
+)]
+final class BookGrid
 {
-    public static function getName(): string
-    {
-        return self::class;
-    }
-
-    public function buildGrid(GridBuilderInterface $gridBuilder): void
+    public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $gridBuilder
             ->setProvider(BookGridProvider::class) // The Grid provider we have just created
@@ -237,11 +235,6 @@ final class BookGrid extends AbstractGrid implements ResourceAwareGridInterface
                 DeleteAction::create(),
             )
         ;
-    }
-
-    public function getResourceClass(): string
-    {
-        return BookResource::class;
     }
 }
 ```

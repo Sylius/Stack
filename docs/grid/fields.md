@@ -43,14 +43,13 @@ namespace App\Grid;
 use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_user',
     resourceClass: User::class
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -129,14 +128,13 @@ namespace App\Grid;
 use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Field\DateTimeField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_user',
     resourceClass: User::class
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -221,14 +219,13 @@ namespace App\Grid;
 use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_user',
     resourceClass: User::class
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -307,14 +304,13 @@ namespace App\Grid;
 use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_user',
     resourceClass: User::class
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -491,17 +487,15 @@ namespace App\Grid;
 use App\Entity\Supplier;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
+use Sylius\Component\Grid\Attribute\AsGrid;
 
-final class AdminSupplierGrid extends AbstractGrid implements ResourceAwareGridInterface
+#[AsGrid(
+    name: 'app_admin_supplier',
+    resourceClass: Supplier::class,
+)]
+final class AdminSupplierGrid
 {
-    public static function getName(): string
-    {
-           return 'app_admin_supplier';
-    }
-
-    public function buildGrid(GridBuilderInterface $gridBuilder): void
+    public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $gridBuilder
             ->withFields(
@@ -509,11 +503,6 @@ final class AdminSupplierGrid extends AbstractGrid implements ResourceAwareGridI
                     ->setLabel('sylius.ui.name')
             )
         ;
-    }
-
-    public function getResourceClass(): string
-    {
-        return Supplier::class;
     }
 }
 ```

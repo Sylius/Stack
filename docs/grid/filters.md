@@ -26,14 +26,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -129,14 +128,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -235,14 +233,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -330,14 +327,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -418,14 +414,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\DateFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -510,14 +505,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\EntityFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -619,14 +613,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\MoneyFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -725,14 +718,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\ExistsFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -815,14 +807,13 @@ use App\Entity\User;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     resourceClass: User::class,
     name: 'app_user',
 )]
-final class UserGrid extends AbstractGrid
+final class UserGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -1126,13 +1117,13 @@ namespace App\Grid;
 
 use App\Entity\Tournament;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
+use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
      name: 'app_tournament',
      resourceClass: Tournament::class,
 )]
-final class TournamentGrid extends AbstractGrid
+final class TournamentGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {

@@ -22,14 +22,13 @@ use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\Field\DateTimeField;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     public function __construct()
     {
@@ -93,14 +92,13 @@ use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
 use Sylius\Bundle\GridBundle\Builder\Field\DateTimeField;
 use Sylius\Bundle\GridBundle\Builder\Field\StringField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     public function __invoke(GridBuilderInterface $gridBuilder): void
     {
@@ -146,7 +144,6 @@ namespace App\Grid;
 
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
 // ...
 
@@ -154,7 +151,7 @@ use Sylius\Component\Grid\Attribute\AsGrid;
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     // ...
 
@@ -281,8 +278,6 @@ namespace App\Grid;
 use App\Grid\Filter\SpeakerFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
 // ...
 
@@ -290,7 +285,7 @@ use Sylius\Component\Grid\Attribute\AsGrid;
     name: 'app_talk',
     resourceClass: Talk::class,
 )]
-final class TalkGrid extends AbstractGrid
+final class TalkGrid
 {
     // ...
 

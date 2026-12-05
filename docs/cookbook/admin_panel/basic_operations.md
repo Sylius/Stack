@@ -22,19 +22,18 @@ bin/console cache:clear # To refresh grid's cache
 Magic! Here is the generated grid.
 
 ```php
-final class BookGrid extends AbstractGrid implements ResourceAwareGridInterface
+#[AsGrid(
+    name: 'app_book',
+    resourceClass: Book::class,
+)]
+final class BookGrid
 {
     public function __construct()
     {
         // TODO inject services if required
     }
 
-    public static function getName(): string
-    {
-        return 'app_book';
-    }
-
-    public function buildGrid(GridBuilderInterface $gridBuilder): void
+    public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $gridBuilder
             // see https://github.com/Sylius/SyliusGridBundle/blob/master/docs/field_types.md
@@ -59,11 +58,7 @@ final class BookGrid extends AbstractGrid implements ResourceAwareGridInterface
             )
         ;
     }
-
-    public function getResourceClass(): string
-    {
-        return Book::class;
-    }
+}
 ```
 
 Configure the `index` operation in your resource.
