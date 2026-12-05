@@ -10,7 +10,23 @@ Documentation is available at [stack.sylius.com](https://stack.sylius.com).
 🛠️ Contributing
 ---------------
 
-The repository ships a demo application to try the packages:
+The repository ships a demo application to try the packages. It needs Docker and the
+[Symfony CLI](https://symfony.com/download):
+
+```bash
+make up      # installs the dependencies, starts the database (created with the fixtures on the first run) and the server
+make down    # stops the server and the database, the data is kept
+make reset   # recreates the database and loads the fixtures again
+make test    # runs the tests of the demo application and of the AdminUi, TwigExtra, TwigHooks and UiTranslations packages
+```
+
+`make test` expects the demo application to use BootstrapAdminUi (run `bin/switch-admin-ui bootstrap` after trying ShadcnAdminUi)
+and its database to be running (`make up`).
+
+The admin panel is available at `/admin` (login: `admin@example.com` / `admin`).
+
+<details>
+<summary>Without make</summary>
 
 ```bash
 composer install
@@ -18,9 +34,12 @@ docker compose up -d
 symfony console doctrine:schema:create
 symfony console doctrine:fixtures:load -n
 symfony serve -d
-```
 
-The admin panel is available at `/admin` (login: `admin@example.com` / `admin`).
+# tests
+symfony run vendor/bin/phpunit
+APP_LOCALE=fr symfony run vendor/bin/phpunit --testsuite=TranslationsTestSuite
+```
+</details>
 
 ### Switching the admin UI
 
