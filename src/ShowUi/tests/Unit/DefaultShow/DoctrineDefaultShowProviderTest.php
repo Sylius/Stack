@@ -76,6 +76,10 @@ final class DoctrineDefaultShowProviderTest extends TestCase
 
         if (\PHP_VERSION_ID >= 80400 && method_exists($config, 'enableNativeLazyObjects')) {
             $config->enableNativeLazyObjects(true);
+        } else {
+            // Before PHP 8.4, the entity manager generates proxy classes: it needs a directory, even if no proxy is used.
+            $config->setProxyDir(sys_get_temp_dir() . '/sylius_show_ui_proxies');
+            $config->setProxyNamespace('Tests\Sylius\ShowUi\Proxies');
         }
 
         $manager = new EntityManager(DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true], $config), $config);
