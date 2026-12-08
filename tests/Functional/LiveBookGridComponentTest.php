@@ -87,7 +87,23 @@ final class LiveBookGridComponentTest extends WebTestCase
         self::assertSame(['Misery', 'It', 'Carrie'], $this->titles($component->render()->crawler()));
     }
 
-    private function createBookGrid(): TestLiveComponent
+    public function testNoFieldIsRenderedWhenAllOfThemAreHidden(): void
+    {
+        $component = $this->createBookGrid(['title', 'authorName', 'category']);
+
+        $crawler = $component->render()->crawler();
+        // Only the actions column is left
+        $headers = $crawler->filter('[data-test-grid-table] thead th');
+        self::assertCount(1, $headers);
+        self::assertStringContainsString('sylius-table-column-actions', (string) $headers->attr('class'));
+        self::assertCount(3, $crawler->filter('[data-test-grid-table-body] tr.item'));
+        self::assertCount(0, $crawler->filter('[data-test-grid-table-body] td:contains("Misery")'));
+    }
+
+    /**
+     * @param list<string> $hiddenFields
+     */
+    private function createBookGrid(array $hiddenFields = ['authorName']): TestLiveComponent
     {
         $book = BookFactory::new()->withTitle('The Shining')->withAuthorName('Stephen King')->create();
         foreach (['Misery', 'Carrie', 'It'] as $title) {
@@ -98,7 +114,7 @@ final class LiveBookGridComponentTest extends WebTestCase
         return $this->createLiveComponent('live_book_grid', [
             'gridVariables' => ['bookId' => $book->getId()],
             'fixedCriteria' => ['author' => ['type' => 'equal', 'value' => 'Stephen King']],
-            'hiddenFields' => ['authorName'],
+            'hiddenFields' => $hiddenFields,
             'sorting' => ['title' => 'asc'],
         ], $this->client);
     }
