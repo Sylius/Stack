@@ -49,7 +49,7 @@ class UrlField extends AbstractField
     }
 
     /**
-     * The value as link target, null when it is not a safe URL (javascript:, data:, vbscript:).
+     * The value as link target, null when it is not a safe URL (see Value::isSafeUrl()).
      */
     public function getHref(mixed $value): ?string
     {

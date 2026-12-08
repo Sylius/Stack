@@ -2,15 +2,16 @@
 
 ## Functions
 
-| Function                                                 | Description                                                                                    |
-|----------------------------------------------------------|------------------------------------------------------------------------------------------------|
-| `sylius_show_ui(resource, name = null, options = {})`    | Builds and renders the show of a resource. Throws `ShowNotFoundException` if none supports it. |
-| `sylius_show_ui_exists(resource, name = null)`           | Whether a show exists for the resource (or with this name). Returns `false` for non-objects.   |
-| `sylius_show_ui_render(element, resource, options = {})` | Renders an element. Option `render_label: false` renders a field without its label row.        |
-| `sylius_show_ui_value(resource, path)`                   | Null-safe property access (`.` returns the resource).                                          |
-| `sylius_show_ui_label(element)`                          | The label or generated translation key of an element (`''` when the label is `false`).         |
-| `sylius_show_ui_attributes(element, defaults = {})`      | Renders escaped HTML attributes; `class` values are merged with the defaults.                  |
-| `sylius_show_ui_template(type)`                          | The template configured for a type in the current theme (e.g. `twig_hooks`, `field_row`).      |
+| Function                                                 | Description                                                                                                                                  |
+|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| `sylius_show_ui(resource, name = null, options = {})`    | Builds and renders the show of a resource. Throws `ShowNotFoundException` if none supports it.                                               |
+| `sylius_show_ui_exists(resource, name = null)`           | Whether a show exists for the resource (or with this name). Returns `false` for non-objects.                                                 |
+| `sylius_show_ui_render(element, resource, options = {})` | Renders an element. Option `render_label: false` renders a field without its label row.                                                      |
+| `sylius_show_ui_value(resource, path)`                   | Null-safe property access (`.` returns the resource).                                                                                        |
+| `sylius_show_ui_label(element)`                          | The label of an element: explicit, generated translation key or humanized name (`''` when `false`).                                          |
+| `sylius_show_ui_attributes(element, defaults = {})`      | Renders escaped HTML attributes; `class` values are merged with the defaults.                                                                |
+| `sylius_show_ui_template(type)`                          | The template configured for a type in the current theme (e.g. `twig_hooks`, `field_row`).                                                    |
+| `sylius_show_ui_association_href(field, item)`           | The link to an associated object, from the route of the `AssociationField` (null without route or object). Throws without `symfony/routing`. |
 
 ## Filters
 

@@ -30,6 +30,7 @@ final class ShowExtension extends AbstractExtension
             new TwigFunction('sylius_show_ui_label', [ShowRuntime::class, 'getLabel']),
             new TwigFunction('sylius_show_ui_attributes', [ShowRuntime::class, 'renderAttributes'], ['is_safe' => ['html']]),
             new TwigFunction('sylius_show_ui_template', [ShowRuntime::class, 'getTemplate']),
+            new TwigFunction('sylius_show_ui_association_href', [ShowRuntime::class, 'getAssociationHref']),
         ];
     }
 

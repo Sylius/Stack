@@ -37,14 +37,14 @@ theme's `empty` template renders the translated `getEmptyValue()`.
 | `BooleanField`     | `boolean`     | `setBadge(bool)` — green/red badge (default) or plain "Yes"/"No" (`sylius.ui.yes` / `sylius.ui.no`).                                                                                                                                                                                                     |
 | `DateTimeField`    | `datetime`    | `setFormat(string)` (default `Y-m-d H:i:s`), `setTimezone(?string)`.                                                                                                                                                                                                                                     |
 | `EnumField`        | `enum`        | `setChoices([value => label])`, `setTranslatable()`, `setBadge(bool\|[value => color])`.                                                                                                                                                                                                                 |
-| `AssociationField` | `association` | `setDisplayMode(link\|list\|inline\|badge)`, `setLabelProperty(path)`, `setRoute(name, [param => path])`, `setBadgeColor()`.                                                                                                                                                                             |
+| `AssociationField` | `association` | `setDisplayMode(link\|list\|inline\|badge)`, `setLabelProperty(path)`, `setRoute(name, [param => path])` (needs `symfony/routing`), `setBadgeColor()`.                                                                                                                                                   |
 | `CollectionField`  | `collection`  | `withFields(FieldInterface\|string ...)` — renders a table, each column being a field resolved against every item. Fields given by name are guessed from the item class (`setItemClass()`, or the PHP type of the collection property). `setEmptyValue()` defaults to `sylius.ui.no_results_to_display`. |
 | `BadgeField`       | `badge`       | `setColorMapping([value => color])`, `setDefaultColor()`, `setOutline()`, `setPill()`. Iterable values render one badge per item.                                                                                                                                                                        |
 | `StatusField`      | `status`      | `setColorMapping([value => color])`, `setDefaultColor()` (default `secondary`), `setAnimated()`.                                                                                                                                                                                                         |
 | `ProgressField`    | `progress`    | `setMax(int\|float)` (default 100), `setColor(?Color)`.                                                                                                                                                                                                                                                  |
-| `ImageField`       | `image`       | `setShape(square\|rounded\|circle)`, `setSize(xs\|sm\|md\|lg\|xl)`, `setLightbox()`, `setBasePath(?string)`.                                                                                                                                                                                             |
-| `IconField`        | `icon`        | Renders `<i class="{value}">`. `setSvgAllowed()` outputs raw `<svg>` values (**not escaped**: trusted data only).                                                                                                                                                                                        |
-| `UrlField`         | `url`         | `setNewTab()`, `setLabelProperty(path)`. `javascript:`/`data:`/`vbscript:` URLs are rendered as text.                                                                                                                                                                                                    |
+| `ImageField`       | `image`       | `setShape(square\|rounded\|circle)`, `setSize(xs\|sm\|md\|lg\|xl)`, `setLightbox()`, `setBasePath(?string)`. Unsafe sources are rendered as text; `data:image/…` is shown but never linked.                                                                                                              |
+| `IconField`        | `icon`        | Renders `<i class="{value}">`. `setSvgAllowed()` renders `<svg>` values inline, sanitized: scripts, event handlers, links, styles, images and external references are removed.                                                                                                                           |
+| `UrlField`         | `url`         | `setNewTab()`, `setLabelProperty(path)`. Only `http`, `https`, `mailto`, `tel` and relative URLs are linked; others are rendered as text.                                                                                                                                                                |
 | `FileField`        | `file`        | Same as `UrlField`, rendered as a download button.                                                                                                                                                                                                                                                       |
 | `SensitiveField`   | `sensitive`   | `setBlurred(radius = '5px')` (revealed on hover/focus, default) or `setMasked(maskCharacter = '*', visibleCharacters = 0)`. Blurring only hides the value from onlookers: it is in the HTML. Use `setMasked()` when it must not reach the browser.                                                       |
 | `TwigField`        | `twig`        | Renders the value with your template (required): `TwigField::create('stock')->setTemplate('admin/stock.html.twig')`.                                                                                                                                                                                     |
@@ -69,7 +69,7 @@ AssociationField::create('taxons')
     ->setLabelProperty('name');
 
 CollectionField::create('items')->withFields(
-    StringField::create('productName')->setLabel('sylius.ui.product'),
+    StringField::create('productName')->setLabel('app.ui.product'),
     NumberField::create('quantity'),
     NumberField::create('total')->setDecimals(2)->setSuffix(' €'),
 );
@@ -85,9 +85,10 @@ SensitiveField::create('iban')->setMasked('•', 4);
 What a value looks like is decided by the field, in PHP, so every theme renders the same thing and the rules can be
 unit-tested: `StringField::format()` (truncation), `SensitiveField::format()` (masking), `ProgressField::getPercent()`,
 `EnumField::getChoiceLabel()` / `getBadgeColor()`, `BadgeField` / `StatusField::getColorFor()`,
-`UrlField::getHref()` (null for `javascript:`, `data:` and `vbscript:` URLs), `FileField::getFileName()`,
-`ImageField::getSource()` / `getLightboxHref()`, `IconField::isSvg()`. Templates only turn their results into markup:
-call them when overriding a field template, e.g. `{{ field.format(value) }}`.
+`UrlField::getHref()` (null unless `Value::isSafeUrl()`: `http`, `https`, `mailto`, `tel` or relative), `FileField::getFileName()`,
+`ImageField::getSource()` / `getLightboxHref()`, `IconField::isSvg()` / `getSvg()`, and `sylius_show_ui_association_href(field, item)`
+for the link of an `AssociationField`. Templates only turn their results into markup: call them when overriding a field
+template, e.g. `{{ field.format(value) }}`.
 
 ## Custom value template
 

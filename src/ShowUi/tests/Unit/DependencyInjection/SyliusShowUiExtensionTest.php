@@ -36,12 +36,12 @@ final class SyliusShowUiExtensionTest extends AbstractExtensionTestCase
         $this->assertContainerBuilderHasService('sylius_show_ui.renderer');
         $this->assertContainerBuilderHasService('sylius_show_ui.field_guesser.doctrine');
         $this->assertContainerBuilderHasParameter('sylius_show_ui.templates', Configuration::getThemeTemplates('@SyliusShowUi/bootstrap'));
-        $this->assertContainerBuilderHasParameter('sylius_show_ui.label_prefix', 'sylius.ui.');
+        $this->assertContainerBuilderHasParameter('sylius_show_ui.label_prefix', 'app.ui.');
     }
 
     public function testTemplatesCanBeOverridden(): void
     {
-        $this->load(['templates' => ['card' => 'app/card.html.twig', 'money' => 'app/money.html.twig'], 'label_prefix' => 'app.ui.']);
+        $this->load(['templates' => ['card' => 'app/card.html.twig', 'money' => 'app/money.html.twig'], 'label_prefix' => 'acme.ui.']);
 
         /** @var array<string, string> $templates */
         $templates = $this->container->getParameter('sylius_show_ui.templates');
@@ -49,7 +49,7 @@ final class SyliusShowUiExtensionTest extends AbstractExtensionTestCase
         self::assertSame('app/card.html.twig', $templates['card']);
         self::assertSame('app/money.html.twig', $templates['money']);
         self::assertSame('@SyliusShowUi/bootstrap/field/string.html.twig', $templates['string']);
-        $this->assertContainerBuilderHasParameter('sylius_show_ui.label_prefix', 'app.ui.');
+        $this->assertContainerBuilderHasParameter('sylius_show_ui.label_prefix', 'acme.ui.');
     }
 
     /**

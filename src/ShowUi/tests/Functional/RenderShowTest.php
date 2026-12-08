@@ -64,8 +64,12 @@ final class RenderShowTest extends KernelTestCase
         self::assertStringContainsString('clean, craft', $html);
         self::assertStringContainsString('<img src="https://example.com/cover.png"', $html);
         self::assertStringContainsString('role="tablist"', $html);
-        self::assertStringContainsString('sylius.ui.published_at', $html);
-        self::assertStringNotContainsString('card-title">sylius.ui.meta', $html);
+        // Generated labels: the "app.ui.<field>" key when it is translated, else the humanized field name
+        self::assertStringContainsString('Page count', $html);
+        self::assertStringContainsString('Published at', $html);
+        self::assertStringNotContainsString('app.ui.', $html);
+        self::assertStringNotContainsString('sylius.ui.published_at', $html);
+        self::assertStringNotContainsString('card-title">Meta', $html);
     }
 
     public function testColumnClassesDependOnWidthAndBreakpoint(): void

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Sylius\ShowUi\Functional;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Tests\Sylius\ShowUi\Functional\Application\Model\Author;
 use Twig\Environment;
@@ -59,13 +60,48 @@ final class KitchenSinkTest extends KernelTestCase
         self::assertStringContainsString('<p class="custom-template">Hello Jane (custom_template)</p>', $html);
     }
 
-    public function testUnsafeUrlsAreNotLinked(): void
+    #[DataProvider('provideUnsafeUrls')]
+    public function testUnsafeUrlsAreNotLinked(string $url): void
     {
         $twig = self::getContainer()->get('twig');
         \assert($twig instanceof Environment);
 
-        $html = $twig->createTemplate('{{ sylius_show_ui(author, "kitchen_sink") }}')->render(['author' => new Author(1, 'javascript:alert(1)')]);
+        $html = $twig->createTemplate('{{ sylius_show_ui(author, "kitchen_sink") }}')->render(['author' => new Author(1, $url)]);
 
-        self::assertStringNotContainsString('href="javascript:', $html);
+        self::assertDoesNotMatchRegularExpression('/(href|src)="[^"]*script/i', $html);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideUnsafeUrls(): iterable
+    {
+        yield 'javascript' => ['javascript:alert(1)'];
+        yield 'javascript with a tab' => ["java\tscript:alert(1)"];
+        yield 'javascript with a line feed' => ["java\nscript:alert(1)"];
+    }
+
+    public function testSafeUrlsAreLinked(): void
+    {
+        $twig = self::getContainer()->get('twig');
+        \assert($twig instanceof Environment);
+
+        $html = $twig->createTemplate('{{ sylius_show_ui(author, "kitchen_sink") }}')->render(['author' => new Author(1, 'https://example.com/a.png')]);
+
+        self::assertStringContainsString('<a href="https://example.com/a.png" target="_blank" rel="noopener noreferrer">', $html);
+        self::assertStringContainsString('<img src="https://example.com/a.png"', $html);
+    }
+
+    public function testInlineSvgIconsAreSanitized(): void
+    {
+        $twig = self::getContainer()->get('twig');
+        \assert($twig instanceof Environment);
+
+        $svg = '<svg viewBox="0 0 24 24" onload="alert(1)"><script>alert(2)</script><path d="M0 0"/></svg>';
+        $html = $twig->createTemplate('{{ sylius_show_ui(author, "kitchen_sink") }}')->render(['author' => new Author(1, $svg)]);
+
+        self::assertStringContainsString('<svg viewBox="0 0 24 24"><path d="M0 0"/></svg>', $html);
+        self::assertStringNotContainsString('onload="', $html);
+        self::assertStringNotContainsString('<script', $html);
     }
 }

@@ -113,13 +113,24 @@ sylius_show_ui:
 
 ## Labels & translations
 
-Elements without a label get a generated translation key: `<label_prefix><snake_case_name>`. With the default
-`sylius.ui.` prefix, `createdAt` becomes `sylius.ui.created_at`, which already exists in `sylius/ui-translations` for
-most common names.
+Elements without a label get the same label as in the default resource form: the `<label_prefix><snake_case_name>`
+translation key when it is translated, else the humanized name. With the default `app.ui.` prefix, `publishedAt` is
+labelled with `app.ui.published_at` when your translations define it, and "Published at" otherwise. Untranslated keys
+are never displayed, and nothing is looked up in the `sylius.*` namespace.
+
+```yaml
+# translations/messages.en.yaml
+app:
+    ui:
+        published_at: Publication date
+```
+
+The key is looked up in the element's translation domain (`messages` by default), in the current locale and its
+fallbacks. Change the prefix with the `label_prefix` option:
 
 ```yaml
 sylius_show_ui:
-    label_prefix: 'app.ui.'
+    label_prefix: 'acme.ui.'
 ```
 
 ```php

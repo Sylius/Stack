@@ -30,7 +30,10 @@ return static function (ContainerConfigurator $configurator): void {
     $services->alias(TemplateResolverInterface::class, 'sylius_show_ui.template_resolver');
 
     $services->set('sylius_show_ui.label_generator', LabelGenerator::class)
-        ->args([param('sylius_show_ui.label_prefix')])
+        ->args([
+            param('sylius_show_ui.label_prefix'),
+            service('translator')->nullOnInvalid(),
+        ])
     ;
 
     $services->set('sylius_show_ui.renderer', TwigShowRenderer::class)
@@ -53,6 +56,7 @@ return static function (ContainerConfigurator $configurator): void {
             service('sylius_show_ui.value_accessor'),
             service('sylius_show_ui.label_generator'),
             service('sylius_show_ui.template_resolver'),
+            service('router')->nullOnInvalid(),
         ])
         ->tag('twig.runtime')
     ;

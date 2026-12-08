@@ -48,6 +48,8 @@ final class DemoApplicationTest extends KernelTestCase
         self::assertStringContainsString('Resource title: Dune', $html);
         self::assertStringContainsString('<span class="badge bg-info-lt">Science fiction</span>', $html);
         self::assertStringContainsString('Published at', $html);
+        self::assertStringNotContainsString('app.ui.', $html);
+        self::assertStringContainsString('Category', $html);
         // fields of the "Texts, numbers & dates" item
         self::assertStringContainsString('Sur la planète désertique Arrakis, Paul Atréides découvre son destin.<br />', $html);
         self::assertStringContainsString('Sur la planète désertique Arra…', $html);

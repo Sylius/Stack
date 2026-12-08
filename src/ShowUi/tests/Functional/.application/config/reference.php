@@ -965,7 +965,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     }>>,
  * }
  * @psalm-type SyliusShowUiConfig = array{
- *     label_prefix?: scalar|Param|null, // Prefix of the translation keys generated for elements without an explicit label. // Default: "sylius.ui."
+ *     label_prefix?: scalar|Param|null, // Prefix of the translation keys looked up for elements without an explicit label. When the key is not translated, the humanized element name is used. // Default: "app.ui."
  *     theme?: scalar|Param|null, // Theme providing the default templates: "bootstrap" (sylius/bootstrap-admin-ui), "shadcn" (sylius/shadcn-admin-ui) or one of "themes". Defaults to "shadcn" when SyliusShadcnAdminUiBundle is enabled, "bootstrap" otherwise. // Default: null
  *     themes?: array<string, scalar|Param|null>,
  *     templates?: array<string, scalar|Param|null>,

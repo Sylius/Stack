@@ -73,13 +73,56 @@ final class ValueTest extends TestCase
         self::assertSame('1', Value::key(true));
     }
 
-    public function testIsSafeUrl(): void
+    #[DataProvider('provideSafeUrls')]
+    public function testSafeUrlsAreAccepted(string $url): void
     {
-        self::assertTrue(Value::isSafeUrl('https://example.com'));
-        self::assertTrue(Value::isSafeUrl('/media/a.png'));
-        self::assertFalse(Value::isSafeUrl('javascript:alert(1)'));
-        self::assertFalse(Value::isSafeUrl('  JavaScript:alert(1)'));
-        self::assertFalse(Value::isSafeUrl('data:text/html;base64,xx'));
-        self::assertFalse(Value::isSafeUrl('vbscript:x'));
+        self::assertTrue(Value::isSafeUrl($url));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideSafeUrls(): iterable
+    {
+        yield 'https' => ['https://example.com'];
+        yield 'http, mixed case' => ['HTTP://example.com/a?b=c#d'];
+        yield 'mailto' => ['mailto:contact@example.com'];
+        yield 'tel' => ['tel:+33123456789'];
+        yield 'absolute path' => ['/media/a.png'];
+        yield 'relative path' => ['media/a.png'];
+        yield 'dot relative path' => ['./a.png'];
+        yield 'protocol relative' => ['//cdn.example.com/a.png'];
+        yield 'query only' => ['?page=2'];
+        yield 'fragment only' => ['#top'];
+        yield 'colon after a slash' => ['/a:b'];
+        yield 'colon in the query' => ['?time=10:30'];
+        yield 'empty' => [''];
+    }
+
+    #[DataProvider('provideUnsafeUrls')]
+    public function testUnsafeUrlsAreRejected(string $url): void
+    {
+        self::assertFalse(Value::isSafeUrl($url));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideUnsafeUrls(): iterable
+    {
+        yield 'javascript' => ['javascript:alert(1)'];
+        yield 'javascript, leading spaces and mixed case' => ['  JavaScript:alert(1)'];
+        yield 'javascript, tab inside the scheme' => ["java\tscript:alert(1)"];
+        yield 'javascript, line feed inside the scheme' => ["java\nscript:alert(1)"];
+        yield 'javascript, carriage return inside the scheme' => ["java\rscript:alert(1)"];
+        yield 'javascript, leading control character' => ["\x00javascript:alert(1)"];
+        yield 'javascript, leading vertical tab' => ["\x0Bjavascript:alert(1)"];
+        yield 'javascript, tab before the colon' => ["javascript\t:alert(1)"];
+        yield 'data' => ['data:text/html;base64,xx'];
+        yield 'data image' => ['data:image/svg+xml;base64,xx'];
+        yield 'vbscript' => ['vbscript:x'];
+        yield 'file' => ['file:///etc/passwd'];
+        yield 'ftp' => ['ftp://example.com/a'];
+        yield 'unknown scheme' => ['foo:bar'];
     }
 }

@@ -103,6 +103,8 @@ final class FieldPresentationTest extends TestCase
         self::assertSame('https://example.com', UrlField::create('url')->getHref('https://example.com'));
         self::assertNull(UrlField::create('url')->getHref('javascript:alert(1)'));
         self::assertNull(FileField::create('file')->getHref(' data:text/html,x'));
+        self::assertNull(UrlField::create('url')->getHref("java\tscript:alert(1)"));
+        self::assertNull(FileField::create('file')->getHref("java\nscript:alert(1)"));
         self::assertSame('report.pdf', FileField::create('file')->getFileName('/media/2024/report.pdf'));
         self::assertSame('report.pdf', FileField::create('file')->getFileName('report.pdf'));
     }
@@ -115,6 +117,20 @@ final class FieldPresentationTest extends TestCase
         self::assertNull($image->getLightboxHref('a.png'), 'no lightbox by default');
         self::assertSame('/media/a.png', $image->setLightbox()->getLightboxHref('a.png'));
         self::assertNull(ImageField::create('picture')->setLightbox()->getLightboxHref('javascript:alert(1)'));
+        self::assertNull(ImageField::create('picture')->setLightbox()->getLightboxHref("java\tscript:alert(1)"));
+    }
+
+    public function testUnsafeImageSourcesAreNotRendered(): void
+    {
+        $image = ImageField::create('picture');
+
+        self::assertSame('https://cdn.example.com/a.png', $image->getSource('https://cdn.example.com/a.png'));
+        self::assertSame('data:image/png;base64,iVBORw0KGgo=', $image->getSource('data:image/png;base64,iVBORw0KGgo='));
+        self::assertNull($image->getSource('javascript:alert(1)'));
+        self::assertNull($image->getSource("java\tscript:alert(1)"));
+        self::assertNull($image->getSource('data:text/html,x'));
+        self::assertNull(ImageField::create('picture')->setBasePath('javascript:')->getSource('alert(1)'));
+        self::assertNull($image->setLightbox()->getLightboxHref('data:image/png;base64,iVBORw0KGgo='), 'data URLs are never links');
     }
 
     public function testRawSvgMustBeAllowed(): void
@@ -122,5 +138,14 @@ final class FieldPresentationTest extends TestCase
         self::assertFalse(IconField::create('icon')->isSvg('<svg></svg>'));
         self::assertTrue(IconField::create('icon')->setSvgAllowed()->isSvg('<svg></svg>'));
         self::assertFalse(IconField::create('icon')->setSvgAllowed()->isSvg('ti ti-star'));
+    }
+
+    public function testSvgIconsAreSanitized(): void
+    {
+        $icon = IconField::create('icon')->setSvgAllowed();
+
+        self::assertSame('<svg viewBox="0 0 24 24"><path d="M0 0"/></svg>', $icon->getSvg('<svg viewBox="0 0 24 24" onload="alert(1)"><script>alert(1)</script><path d="M0 0"/></svg>'));
+        self::assertSame('', $icon->getSvg('<svg><path></svg>'), 'invalid SVG renders nothing');
+        self::assertSame('', IconField::create('icon')->getSvg('<svg/>'), 'SVG not allowed');
     }
 }

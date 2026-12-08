@@ -16,11 +16,13 @@ namespace Tests\Sylius\ShowUi\Unit\Twig;
 use PHPUnit\Framework\TestCase;
 use Sylius\ShowUi\Accessor\ValueAccessor;
 use Sylius\ShowUi\Factory\ShowFactoryInterface;
+use Sylius\ShowUi\Model\Field\AssociationField;
 use Sylius\ShowUi\Model\Layout\Card;
 use Sylius\ShowUi\Renderer\LabelGenerator;
 use Sylius\ShowUi\Renderer\ShowRendererInterface;
 use Sylius\ShowUi\Renderer\TemplateResolver;
 use Sylius\ShowUi\Twig\Runtime\ShowRuntime;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * @internal
@@ -70,6 +72,52 @@ final class ShowRuntimeTest extends TestCase
     {
         self::assertFalse($this->runtime->hasShow(null));
         self::assertFalse($this->runtime->hasShow(['array']));
+    }
+
+    public function testAssociationHrefIsGeneratedFromTheRouteAndTheItem(): void
+    {
+        $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
+        $urlGenerator->expects(self::once())
+            ->method('generate')
+            ->with('app_author_show', ['id' => 7, 'slug' => 'robert'])
+            ->willReturn('/authors/7/robert')
+        ;
+        $runtime = $this->createRuntime($urlGenerator);
+        $field = AssociationField::create('author')->setRoute('app_author_show', ['id' => 'id', 'slug' => 'slug']);
+
+        self::assertSame('/authors/7/robert', $runtime->getAssociationHref($field, (object) ['id' => 7, 'slug' => 'robert']));
+    }
+
+    public function testAssociationHrefIsNullWithoutRouteOrItem(): void
+    {
+        $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
+        $urlGenerator->expects(self::never())->method('generate');
+        $runtime = $this->createRuntime($urlGenerator);
+
+        self::assertNull($runtime->getAssociationHref(AssociationField::create('author'), (object) ['id' => 7]));
+        self::assertNull($runtime->getAssociationHref(AssociationField::create('author')->setRoute('app_author_show'), null));
+    }
+
+    public function testAssociationHrefWithoutRouterNeedsARoute(): void
+    {
+        self::assertNull($this->runtime->getAssociationHref(AssociationField::create('author'), (object) ['id' => 7]), 'no router needed without route');
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage('symfony/routing');
+
+        $this->runtime->getAssociationHref(AssociationField::create('author')->setRoute('app_author_show'), (object) ['id' => 7]);
+    }
+
+    private function createRuntime(?UrlGeneratorInterface $urlGenerator): ShowRuntime
+    {
+        return new ShowRuntime(
+            $this->createStub(ShowFactoryInterface::class),
+            $this->createStub(ShowRendererInterface::class),
+            new ValueAccessor(),
+            new LabelGenerator(),
+            new TemplateResolver([]),
+            $urlGenerator,
+        );
     }
 }
 

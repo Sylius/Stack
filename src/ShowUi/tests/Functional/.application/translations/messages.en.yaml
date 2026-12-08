@@ -1,15 +1,5 @@
-app:
-    ui:
-        title: Title
-        summary: Summary
-        price: Price
-        status: Status
-        published_at: Published at
-        category: Category
-        available: Available
-        tags: Tags
-        editions: Editions
-        author: Author
+# Generated labels need no translation: "publishedAt" is rendered "Published at". Add an "app.ui.<field>" key only to
+# change one, e.g. "app.ui.published_at: Publication date".
 
 # Labels of the BooleanField, provided by sylius/ui-translations in a Sylius application.
 sylius:

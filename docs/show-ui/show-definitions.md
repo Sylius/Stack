@@ -69,18 +69,18 @@ Every layout element (and the `ShowBuilder` itself) is a *composite* exposing th
 
 Every element (layout or field) also shares:
 
-| Method                                        | Description                                                                                                                         |
-|-----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `::create(string $name, array $options = [])` | Named constructor. Names must be unique among siblings.                                                                             |
-| `setLabel(string\|false\|null)`               | Translation key or text; `false` hides the label; `null` generates `<label_prefix><snake_case_name>` (`sylius.ui.` by default).     |
-| `setTranslationDomain(?string)`               | Translation domain of the label.                                                                                                    |
-| `setTemplate(?string)`                        | Overrides the template of this element only.                                                                                        |
-| `setPriority(int)`                            | Higher priorities are rendered first (default `0`, insertion order is kept otherwise).                                              |
-| `setEnabled(bool)`                            | Disabled elements are not rendered.                                                                                                 |
-| `addClass(string ...)` / `removeClass()`      | Manages the HTML `class` attribute.                                                                                                 |
-| `setAttribute($name, $value)`                 | Adds an HTML attribute (`true` renders a boolean attribute, `false`/`null` skips it).                                               |
-| `withAttributes([])` / `setAttributes([])`    | Merges / replaces the HTML attributes. `removeAttribute($name)` removes one.                                                        |
-| `setOption($key, $value)` / `withOptions([])` | Free options, readable in templates with `element.option('key')`. `setOptions([])` replaces them, `removeOption($key)` removes one. |
+| Method                                        | Description                                                                                                                                                                                       |
+|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `::create(string $name, array $options = [])` | Named constructor. Names must be unique among siblings.                                                                                                                                           |
+| `setLabel(string\|false\|null)`               | Translation key or text; `false` hides the label; `null` uses the `<label_prefix><snake_case_name>` key when translated, else the humanized name (see [Labels & translations](customization.md)). |
+| `setTranslationDomain(?string)`               | Translation domain of the label.                                                                                                                                                                  |
+| `setTemplate(?string)`                        | Overrides the template of this element only.                                                                                                                                                      |
+| `setPriority(int)`                            | Higher priorities are rendered first (default `0`, insertion order is kept otherwise).                                                                                                            |
+| `setEnabled(bool)`                            | Disabled elements are not rendered.                                                                                                                                                               |
+| `addClass(string ...)` / `removeClass()`      | Manages the HTML `class` attribute.                                                                                                                                                               |
+| `setAttribute($name, $value)`                 | Adds an HTML attribute (`true` renders a boolean attribute, `false`/`null` skips it).                                                                                                             |
+| `withAttributes([])` / `setAttributes([])`    | Merges / replaces the HTML attributes. `removeAttribute($name)` removes one.                                                                                                                      |
+| `setOption($key, $value)` / `withOptions([])` | Free options, readable in templates with `element.option('key')`. `setOptions([])` replaces them, `removeOption($key)` removes one.                                                               |
 
 ## Adapting a show to the resource
 

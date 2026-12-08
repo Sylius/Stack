@@ -15,6 +15,10 @@ namespace Sylius\ShowUi\Guesser;
 
 use Sylius\ShowUi\Model\CompositeElementInterface;
 
+/**
+ * @experimental The guessers of Show UI, of the default grid and of the default resource form may share a common
+ *               contract: this API can change in a minor version until then.
+ */
 interface AutoFieldResolverInterface
 {
     /**

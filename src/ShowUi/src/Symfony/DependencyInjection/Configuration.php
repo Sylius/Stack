@@ -98,8 +98,8 @@ final class Configuration implements ConfigurationInterface
         $rootNode
             ->children()
             ->scalarNode('label_prefix')
-            ->info('Prefix of the translation keys generated for elements without an explicit label.')
-            ->defaultValue('sylius.ui.')
+            ->info('Prefix of the translation keys looked up for elements without an explicit label. When the key is not translated, the humanized element name is used.')
+            ->defaultValue('app.ui.')
             ->end()
             ->scalarNode('theme')
             ->info('Theme providing the default templates: "bootstrap" (sylius/bootstrap-admin-ui), "shadcn" (sylius/shadcn-admin-ui) or one of "themes". Defaults to "shadcn" when SyliusShadcnAdminUiBundle is enabled, "bootstrap" otherwise.')

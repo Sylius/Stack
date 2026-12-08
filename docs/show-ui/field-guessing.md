@@ -28,6 +28,12 @@ Anything that cannot be guessed, and nested paths (`customer.email`), fall back 
 
 ## Adding a guesser
 
+{% hint style="warning" %}
+`FieldGuesserInterface`, `FieldGuess` and `AutoFieldResolverInterface` are experimental: the guessers of Show UI, of
+the default grid and of the default resource form may share a common contract, so this API can change in a minor
+version.
+{% endhint %}
+
 Implement `FieldGuesserInterface`; with autoconfiguration the service is tagged `sylius_show_ui.field_guesser`
 automatically:
 

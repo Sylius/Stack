@@ -85,11 +85,14 @@ class ImageField extends AbstractField
     }
 
     /**
-     * The image URL: the base path followed by the value.
+     * The image URL: the base path followed by the value. Null when it is neither a safe URL nor an inline image
+     * (data:image/…).
      */
-    public function getSource(mixed $value): string
+    public function getSource(mixed $value): ?string
     {
-        return ($this->getBasePath() ?? '') . Value::toString($value);
+        $source = ($this->getBasePath() ?? '') . Value::toString($value);
+
+        return Value::isSafeImageSource($source) ? $source : null;
     }
 
     /**
@@ -99,6 +102,6 @@ class ImageField extends AbstractField
     {
         $source = $this->getSource($value);
 
-        return $this->hasLightbox() && Value::isSafeUrl($source) ? $source : null;
+        return $this->hasLightbox() && null !== $source && Value::isSafeUrl($source) ? $source : null;
     }
 }

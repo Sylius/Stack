@@ -21,6 +21,7 @@ use Sylius\ShowUi\Model\Field\BadgeField;
 use Sylius\ShowUi\Model\Field\CollectionField;
 use Sylius\ShowUi\Model\Field\FileField;
 use Sylius\ShowUi\Model\Field\IconField;
+use Sylius\ShowUi\Model\Field\ImageField;
 use Sylius\ShowUi\Model\Field\NumberField;
 use Sylius\ShowUi\Model\Field\ProgressField;
 use Sylius\ShowUi\Model\Field\SensitiveField;
@@ -54,8 +55,10 @@ final class KitchenSinkShow
                         StatusField::create('status')->setPath('name')->setLabel('Status')->setAnimated(),
                         ProgressField::create('progress')->setPath('id')->setLabel('Progress')->setMax(4),
                         IconField::create('icon')->setPath('name')->setLabel('Icon'),
+                        IconField::create('svg_icon')->setPath('name')->setLabel('Svg icon')->setSvgAllowed(),
                         UrlField::create('url')->setPath('name')->setLabel('Url')->setNewTab(),
                         FileField::create('file')->setPath('name')->setLabel('File'),
+                        ImageField::create('image')->setPath('name')->setLabel('Image')->setLightbox(),
                         SensitiveField::create('secret')->setPath('name')->setLabel('Secret')->setBlurred('3px'),
                         TwigField::create('custom')->setPath('name')->setLabel('Custom')->setTemplate('custom_field.html.twig'),
                         StringField::create('missing')->setPath('unknown?')->setLabel('Missing')->setEnabled(false),

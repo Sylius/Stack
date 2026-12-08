@@ -1,11 +1,16 @@
+{%- set source = field.getSource(value) -%}
+{%- if source is null -%}
+    {{ value }}
+{%- else -%}
 {%- set lightbox_href = field.getLightboxHref(value) -%}
 {%- set shape = {circle: ' rounded-full', rounded: ' rounded-md', square: ' rounded-none'}[field.shape] ?? ' rounded-md' -%}
 {%- set dimension = {xs: ' size-6', sm: ' size-8', md: ' size-12', lg: ' size-16', xl: ' size-24'}[field.size] ?? ' size-10' -%}
 {%- set image -%}
-    <img src="{{ field.getSource(value) }}" alt="{{ sylius_show_ui_label(field)|trans({}, field.translationDomain) }}" class="object-cover{{ dimension }}{{ shape }}" loading="lazy">
+    <img src="{{ source }}" alt="{{ sylius_show_ui_label(field)|trans({}, field.translationDomain) }}" class="object-cover{{ dimension }}{{ shape }}" loading="lazy">
 {%- endset -%}
 {%- if lightbox_href is not null -%}
     <a href="{{ lightbox_href }}" target="_blank" rel="noopener noreferrer" class="inline-block">{{ image }}</a>
 {%- else -%}
     {{ image }}
+{%- endif -%}
 {%- endif -%}

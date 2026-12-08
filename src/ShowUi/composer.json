@@ -15,6 +15,7 @@
     ],
     "require": {
         "php": "^8.1",
+        "ext-dom": "*",
         "psr/container": "^1.1 || ^2.0",
         "psr/event-dispatcher": "^1.0",
         "symfony/config": "^6.4 || ^7.4 || ^8.0",
@@ -22,7 +23,6 @@
         "symfony/http-kernel": "^6.4 || ^7.4 || ^8.0",
         "symfony/property-access": "^6.4 || ^7.4 || ^8.0",
         "symfony/property-info": "^6.4 || ^7.4 || ^8.0",
-        "symfony/routing": "^6.4 || ^7.4 || ^8.0",
         "symfony/translation": "^6.4 || ^7.4 || ^8.0",
         "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.0",
         "twig/twig": "^2.15 || ^3.0"
@@ -36,13 +36,15 @@
         "sylius/twig-hooks": "^0.15",
         "symfony/event-dispatcher": "^6.4 || ^7.4 || ^8.0",
         "symfony/framework-bundle": "^6.4 || ^7.4 || ^8.0",
+        "symfony/routing": "^6.4 || ^7.4 || ^8.0",
         "symfony/yaml": "^6.4 || ^7.4 || ^8.0"
     },
     "suggest": {
         "doctrine/doctrine-bundle": "Guesses fields from the Doctrine mapping (associations, column types, enums)",
         "sylius/bootstrap-admin-ui": "Tabler/Bootstrap admin theme matching the \"bootstrap\" templates",
         "sylius/shadcn-admin-ui": "Tailwind CSS and shadcn/ui admin theme matching the \"shadcn\" templates",
-        "sylius/twig-hooks": "Renders shows automatically on Sylius Admin UI show pages and enables the Hook element"
+        "sylius/twig-hooks": "Renders shows automatically on Sylius Admin UI show pages and enables the Hook element",
+        "symfony/routing": "Links associated objects with AssociationField::setRoute()"
     },
     "autoload": {
         "psr-4": {

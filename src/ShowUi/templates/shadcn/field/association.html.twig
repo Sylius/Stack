@@ -1,11 +1,8 @@
 {%- macro item(field, item) -%}
     {%- set label = field.labelProperty ? sylius_show_ui_value(item, field.labelProperty) : item -%}
-    {%- if field.route -%}
-        {%- set parameters = {} -%}
-        {%- for parameter, path in field.routeParameters -%}
-            {%- set parameters = parameters|merge({(parameter): sylius_show_ui_value(item, path)}) -%}
-        {%- endfor -%}
-        <a href="{{ path(field.route, parameters) }}" class="font-medium hover:underline">{{ label|sylius_show_ui_string }}</a>
+    {%- set href = sylius_show_ui_association_href(field, item) -%}
+    {%- if href is not null -%}
+        <a href="{{ href }}" class="font-medium hover:underline">{{ label|sylius_show_ui_string }}</a>
     {%- else -%}
         {{- label|sylius_show_ui_string -}}
     {%- endif -%}

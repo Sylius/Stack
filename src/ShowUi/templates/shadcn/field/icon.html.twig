@@ -1,5 +1,5 @@
 {%- if field.isSvg(value) -%}
-    {{ value|raw }}
+    {{ field.getSvg(value)|raw }}
 {%- elseif ':' in value -%}
     {{ ux_icon(value, {class: 'size-4', 'aria-hidden': 'true'}) }}
 {%- else -%}

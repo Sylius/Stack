@@ -14,10 +14,11 @@ declare(strict_types=1);
 namespace Sylius\ShowUi\Model\Field;
 
 use Sylius\ShowUi\Model\AbstractField;
+use Sylius\ShowUi\Model\Svg;
 use Sylius\ShowUi\Model\Value;
 
 /**
- * Renders a CSS icon class (e.g. "ti ti-star"). Raw SVG output must be explicitly allowed as it is not escaped.
+ * Renders a CSS icon class (e.g. "ti ti-star"). Inline SVG must be explicitly allowed; it is then sanitized.
  */
 class IconField extends AbstractField
 {
@@ -37,10 +38,19 @@ class IconField extends AbstractField
     }
 
     /**
-     * Whether the value is raw SVG to output unescaped: only when explicitly allowed.
+     * Whether the value is inline SVG to render with getSvg(): only when explicitly allowed.
      */
     public function isSvg(mixed $value): bool
     {
         return $this->isSvgAllowed() && str_contains(Value::toString($value), '<svg');
+    }
+
+    /**
+     * The inline SVG without scripts, event handlers, links, styles or external references, safe to output
+     * unescaped. Empty when SVG is not allowed or the value is not a well-formed SVG document.
+     */
+    public function getSvg(mixed $value): string
+    {
+        return $this->isSvg($value) ? Svg::sanitize(trim(Value::toString($value))) ?? '' : '';
     }
 }

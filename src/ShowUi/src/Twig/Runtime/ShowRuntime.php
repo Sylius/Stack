@@ -16,11 +16,13 @@ namespace Sylius\ShowUi\Twig\Runtime;
 use Sylius\ShowUi\Accessor\ValueAccessorInterface;
 use Sylius\ShowUi\Factory\ShowFactoryInterface;
 use Sylius\ShowUi\Model\ElementInterface;
+use Sylius\ShowUi\Model\Field\AssociationField;
 use Sylius\ShowUi\Model\Value;
 use Sylius\ShowUi\Renderer\HtmlAttributes;
 use Sylius\ShowUi\Renderer\LabelGenerator;
 use Sylius\ShowUi\Renderer\ShowRendererInterface;
 use Sylius\ShowUi\Renderer\TemplateResolverInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Extension\RuntimeExtensionInterface;
 
 final class ShowRuntime implements RuntimeExtensionInterface
@@ -31,6 +33,7 @@ final class ShowRuntime implements RuntimeExtensionInterface
         private readonly ValueAccessorInterface $valueAccessor,
         private readonly LabelGenerator $labelGenerator,
         private readonly TemplateResolverInterface $templateResolver,
+        private readonly ?UrlGeneratorInterface $urlGenerator = null,
     ) {
     }
 
@@ -65,6 +68,30 @@ final class ShowRuntime implements RuntimeExtensionInterface
     public function getLabel(ElementInterface $element): string
     {
         return $this->labelGenerator->generate($element);
+    }
+
+    /**
+     * Link to an associated object, generated from the route of the field: null without route or object.
+     * Only fields with a route need symfony/routing.
+     */
+    public function getAssociationHref(AssociationField $field, mixed $item): ?string
+    {
+        $route = $field->getRoute();
+
+        if (null === $route || !\is_object($item)) {
+            return null;
+        }
+
+        if (null === $this->urlGenerator) {
+            throw new \LogicException(sprintf('The association field "%s" links to the "%s" route: install symfony/routing (composer require symfony/routing) to generate it.', $field->getName(), $route));
+        }
+
+        $parameters = [];
+        foreach ($field->getRouteParameters() as $parameter => $path) {
+            $parameters[$parameter] = $this->valueAccessor->getValue($item, $path);
+        }
+
+        return $this->urlGenerator->generate($route, $parameters);
     }
 
     /**

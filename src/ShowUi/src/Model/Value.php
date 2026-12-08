@@ -66,11 +66,55 @@ final class Value
     }
 
     /**
-     * False for script-executing schemes (javascript:, data:, vbscript:), which must never end up in an href or a src.
+     * Schemes a link may use. Relative URLs (no scheme) are always allowed.
+     */
+    public const SAFE_URL_SCHEMES = ['http', 'https', 'mailto', 'tel'];
+
+    /**
+     * True for relative URLs and for the schemes of SAFE_URL_SCHEMES: anything else (javascript:, data:, vbscript:,
+     * file:…) must never end up in an href.
+     *
+     * Browsers ignore tabs and line breaks inside a URL and control characters around it, so they are removed
+     * before the scheme is read: "java\tscript:" is a javascript: URL.
      */
     public static function isSafeUrl(string $url): bool
     {
-        return 1 !== preg_match('/^\s*(javascript|data|vbscript):/i', $url);
+        $scheme = self::scheme($url);
+
+        return null === $scheme || \in_array($scheme, self::SAFE_URL_SCHEMES, true);
+    }
+
+    /**
+     * Like isSafeUrl(), plus inline images (data:image/…), which are safe in an <img src> but never as a link.
+     */
+    public static function isSafeImageSource(string $source): bool
+    {
+        if (self::isSafeUrl($source)) {
+            return true;
+        }
+
+        return 'data' === self::scheme($source) && str_starts_with(strtolower(self::normalizeUrl($source)), 'data:image/');
+    }
+
+    /**
+     * The lowercased scheme of the URL as a browser reads it, null for a relative URL.
+     */
+    private static function scheme(string $url): ?string
+    {
+        // A colon before the first "/", "?" or "#" ends a scheme; "/a:b" or "?t=10:30" are relative.
+        if (1 !== preg_match('~^([^/?#]*):~', self::normalizeUrl($url), $matches)) {
+            return null;
+        }
+
+        return strtolower($matches[1]);
+    }
+
+    /**
+     * Removes the characters browsers ignore when they parse a URL: ASCII control characters and spaces.
+     */
+    private static function normalizeUrl(string $url): string
+    {
+        return (string) preg_replace('/[\x00-\x20\x7F]+/', '', $url);
     }
 
     /**

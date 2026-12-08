@@ -3,8 +3,9 @@
 ```yaml
 # config/packages/sylius_show_ui.yaml
 sylius_show_ui:
-    # Prefix of the translation keys generated for elements without an explicit label.
-    label_prefix: 'sylius.ui.'
+    # Prefix of the translation keys looked up for elements without an explicit label.
+    # When the key is not translated, the humanized element name is used ("publishedAt" => "Published at").
+    label_prefix: 'app.ui.'
 
     # Theme providing the default templates (see the Twig reference): "bootstrap" (sylius/bootstrap-admin-ui),
     # "shadcn" (sylius/shadcn-admin-ui) or one of "themes".
