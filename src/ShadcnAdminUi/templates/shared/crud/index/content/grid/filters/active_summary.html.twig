@@ -1,0 +1,29 @@
+{# Active filters, each removable, below the trigger of the filters panel ("filters#summary" hook, "sylius_admin_ui.active_filters"): visible when the panel is collapsed. #}
+{% set active_filters = sylius_admin_ui_active_filters(hookable_metadata.context.resources.definition|default(null)) %}
+{% if active_filters %}
+    {% set title = 'sylius.ui.active_filters'|trans %}
+    <div data-test-active-filters role="group" aria-label="{{ title }}" class="flex flex-wrap items-center gap-2 border-t px-4 py-2.5">
+        <span class="inline-flex items-center gap-1 text-xs text-muted-foreground">
+            {{ ux_icon('lucide:filter', {class: 'size-3.5', 'aria-hidden': 'true'}) }}
+            {{ title }}
+        </span>
+        <ul class="contents">
+            {% for filter in active_filters.filters %}
+                {% set remove = 'sylius.ui.remove_filter'|trans({'%label%': filter.label, '%value%': filter.value}) %}
+                <li data-test-active-filter="{{ filter.name }}" class="inline-flex max-w-full items-center gap-1 rounded-md border bg-muted/50 py-0.5 ps-2 pe-0.5 text-xs">
+                    <span class="shrink-0 font-medium">{{ 'sylius.ui.active_filter_label'|trans({'%label%': filter.label}) }}</span>
+                    <span class="truncate" title="{{ filter.value }}">{{ filter.value }}</span>
+                    <a href="{{ filter.remove_url }}" title="{{ remove }}"
+                       class="inline-flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+                        {{ ux_icon('lucide:x', {class: 'size-3', 'aria-hidden': 'true'}) }}
+                        <span class="sr-only">{{ remove }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ active_filters.clear_url }}" class="ms-auto inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50" {{ sylius_test_html_attribute('clear-active-filters') }}>
+            {{ ux_icon('lucide:rotate-ccw', {class: 'size-3.5', 'aria-hidden': 'true'}) }}
+            {{ 'sylius.ui.clear_filters'|trans }}
+        </a>
+    </div>
+{% endif %}

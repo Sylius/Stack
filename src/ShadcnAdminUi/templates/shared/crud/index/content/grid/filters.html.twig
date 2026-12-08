@@ -1,7 +1,7 @@
 {#
  # Collapsible filters panel. Hookable configuration:
- #   open:      true / false, open on load when criteria are set by default
- #   indicator: false hides the dot of the trigger shown when criteria are set
+ #   open:      true / false, open on load when criteria are set by default, unless the active filters list them
+ #   indicator: false hides the dot of the trigger shown when criteria are set (replaced by the number of active filters)
  # Inner hooks: "filters#trigger" (inside the trigger, after its title) and "filters#summary" (between the trigger
  # and the form, visible when the panel is collapsed).
  #}
@@ -9,7 +9,9 @@
 {% set path = path(app.request.attributes.get('_route'), app.request.attributes.all('_route_params')) %}
 {% set criteria = app.request.query.all('criteria') %}
 {% set configuration = hookable_metadata.configuration|default({}) %}
-{% set open = configuration.open ?? (criteria is not empty) %}
+{# With "sylius_admin_ui.active_filters" enabled, the summary shows the criteria: the panel stays collapsed, and their number replaces the dot. #}
+{% set active_filters = sylius_admin_ui_active_filters(resources.definition|default(null)) %}
+{% set open = configuration.open ?? (criteria is not empty and active_filters is null) %}
 {% set enabled_filters = resources.definition.enabledFilters|default([])|filter(filter => filter.enabled) %}
 
 {% if enabled_filters is not empty %}
@@ -29,7 +31,7 @@
         >
             {{ ux_icon('lucide:sliders-horizontal', {class: 'size-4 text-muted-foreground', 'aria-hidden': 'true'}) }}
             <span>{{ 'sylius.ui.filters'|trans }}</span>
-            {% if criteria is not empty and (configuration.indicator ?? true) %}
+            {% if criteria is not empty and (configuration.indicator ?? active_filters is null) %}
                 <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
             {% endif %}
             {% hook 'filters#trigger' %}
