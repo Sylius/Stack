@@ -25,3 +25,7 @@ parameters:
         -
             identifier: function.impossibleType
             path: src/ShowUi/src/Guesser/PropertyType.php
+        # symfony/type-info's Type is generic since Symfony 8.2 only: spelling Type<mixed> would fail on older versions.
+        -
+            identifier: missingType.generics
+            path: src/ShowUi/src/Guesser/PropertyType.php
