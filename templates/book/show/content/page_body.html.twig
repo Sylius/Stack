@@ -33,6 +33,7 @@
         {{ component('live_book_grid', {
             gridVariables: {bookId: book.id},
             fixedCriteria: {author: {type: 'equal', value: book.authorName}},
+            hiddenFields: ['authorName'],
         }) }}
     </div>
 </div>

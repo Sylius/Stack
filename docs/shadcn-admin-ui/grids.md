@@ -130,11 +130,15 @@ final class BookGridComponent
 {{ component('app_book_grid', {
     gridVariables: {bookId: book.id},
     fixedCriteria: {author: {type: 'equal', value: book.authorName}},
+    hiddenFields: ['authorName'],
 }) }}
 ```
 
-`fixedCriteria` always apply and their filters are not rendered. `gridVariables` are available as `variables` in the
-expressions of the grid (e.g. `"@=variables['bookId']"`).
+`fixedCriteria` always apply and their filters are not rendered. `hiddenFields` are not rendered and the sorting on
+them is ignored (e.g. the author column of the author's books). Both are set by the page: the user cannot change them,
+and they are not part of the URL. `gridVariables` are available as `variables` in the expressions of the grid
+(e.g. `"@=variables['bookId']"`).
 
 The `live` argument of the `pagination.simple`, `pagination.number_of_results_selector` and `table.headers` macros
-renders the same live controls in your own templates.
+renders the same live controls in your own templates. Pass the `fields` variable of the component to the
+`table.headers` and `table.row` macros to leave the hidden fields out.

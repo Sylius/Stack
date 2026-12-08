@@ -1,5 +1,5 @@
 {# Same macro API as BootstrapAdminUi (headers / row), with the shadcn Table classes. #}
-{% macro headers(grid, definition, request_attributes, live = false) %}
+{% macro headers(grid, definition, request_attributes, live = false, fields = null) %}
     {% import '@SyliusShadcnAdminUi/shared/helper/sorting.html.twig' as sorting %}
 
     {% if definition.actionGroups.bulk is defined and definition.getEnabledActions('bulk')|length > 0 %}
@@ -14,13 +14,11 @@
         </th>
     {% endif %}
 
-    {% for field in definition.fields|sylius_sort_by('position') %}
-        {% if field.enabled %}
-            {% if field.isSortable %}
-                {{ sorting.table_header(grid, field, request_attributes, live) }}
-            {% else %}
-                <th data-slot="table-head" class="{{ ('h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-foreground sylius-table-column-' ~ field.name ~ ' ' ~ field.options.vars.th_class|default(''))|tailwind_classes }}">{{ field.label|trans }}</th>
-            {% endif %}
+    {% for field in (fields ?? definition.enabledFields)|sylius_sort_by('position') %}
+        {% if field.isSortable %}
+            {{ sorting.table_header(grid, field, request_attributes, live) }}
+        {% else %}
+            <th data-slot="table-head" class="{{ ('h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-foreground sylius-table-column-' ~ field.name ~ ' ' ~ field.options.vars.th_class|default(''))|tailwind_classes }}">{{ field.label|trans }}</th>
         {% endif %}
     {% endfor %}
 
@@ -31,7 +29,7 @@
     {% endif %}
 {% endmacro %}
 
-{% macro row(grid, definition, row) %}
+{% macro row(grid, definition, row, fields = null) %}
     {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
     {% from '@SyliusShadcnAdminUi/shared/helper/ui.html.twig' import button_class %}
 
@@ -56,7 +54,7 @@
             </td>
         {% endif %}
 
-        {% for field in definition.enabledFields|sylius_sort_by('position') %}
+        {% for field in (fields ?? definition.enabledFields)|sylius_sort_by('position') %}
             {# vars.wrap: let a long-text column wrap instead of widening the table #}
             {% set mobile_class = {
                 title: 'max-md:col-span-1 max-md:col-start-2 max-md:row-start-1 max-md:block max-md:text-start max-md:text-base max-md:font-medium max-md:before:content-none',
