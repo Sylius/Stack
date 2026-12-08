@@ -1,9 +1,9 @@
-{% macro table_header(grid, field, attributes) %}
+{% macro table_header(grid, field, attributes, live = false) %}
     {% set sorting_order = grid.getSortingOrder(field.name)|default('asc') %}
 
     {% if grid.isSortedBy(field.name) %}
         <th class="sortable sorted {{ sorting_order == 'desc' ? 'descending' : 'ascending' }} sylius-table-column-{{ field.name }} {{ field.options.vars.th_class|default('') }}">
-            <a class="link-reset" href="{{ _self.link(field.name, attributes, (sorting_order == 'desc' ? 'asc' : 'desc'), grid.parameters.all) }}">
+            <a class="link-reset" {{ _self.sorting_link_attributes(field.name, attributes, (sorting_order == 'desc' ? 'asc' : 'desc'), grid.parameters.all, live) }}>
                 {{ field.label|trans }}
                 {% if sorting_order == 'desc' %}
                     <svg style="transform: translateY(-1px)" xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
@@ -19,7 +19,7 @@
         </th>
     {% else %}
         <th class="sortable sylius-table-column-{{ field.name }} {{ field.options.vars.th_class|default('') }}">
-            <a class="link-reset" href="{{ _self.link(field.name, attributes, sorting_order, grid.parameters.all) }}">
+            <a class="link-reset" {{ _self.sorting_link_attributes(field.name, attributes, sorting_order, grid.parameters.all, live) }}>
                 {{ field.label|trans }}
                 <svg style="opacity: 0.7; transform: translateY(-1px)" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-chevron-expand" viewBox="0 0 16 16">
                     <path fill-rule="evenodd" d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708m0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708"/>
@@ -27,6 +27,14 @@
             </a>
         </th>
     {% endif %}
+{% endmacro %}
+
+{% macro sorting_link_attributes(field_name, attributes, sorting_order, parameters, live) %}
+    {%- if live -%}
+        href="#" data-action="live#action:prevent" data-live-action-param="changeSorting" data-live-sorting-param="{{ {(field_name): sorting_order}|json_encode }}"
+    {%- else -%}
+        href="{{ _self.link(field_name, attributes, sorting_order, parameters) }}"
+    {%- endif -%}
 {% endmacro %}
 
 {% macro link(field_name, attributes, sorting_order, parameters) %}

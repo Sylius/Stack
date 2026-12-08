@@ -1,0 +1,16 @@
+<div class="card mb-3">
+    {# Fields are bound to the "criteria" prop through their name, the criteria are applied while they are changed #}
+    <form novalidate data-model="norender|*" data-action="input->live#action change->live#action submit->live#action:prevent" data-live-action-param="debounce(400)|applyFilters" class="card-body" {{ sylius_test_html_attribute('filters-form') }}>
+        <div class="sylius-filters">
+            {% for filter in filters|filter(filter => filter.enabled)|sylius_sort_by('position') %}
+                <div class="sylius-filters__item">{{ sylius_grid_render_filter(grid, filter) }}</div>
+            {% endfor %}
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn" data-action="live#action" data-live-action-param="resetFilters" {{ sylius_test_html_attribute('reset') }}>
+                {{ 'sylius.ui.reset'|trans }}
+            </button>
+            {% if active %}<span class="text-secondary">{{ 'sylius.ui.filters'|trans }} {{ ux_icon('tabler:check', {class: 'icon text-primary'}) }}</span>{% endif %}
+        </div>
+    </form>
+</div>
