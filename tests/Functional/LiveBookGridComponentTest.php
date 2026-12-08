@@ -6,6 +6,7 @@ namespace MainTests\Sylius\Functional;
 
 use App\Factory\BookFactory;
 use App\Factory\UserFactory;
+use App\Twig\Component\LiveBookGridComponent;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
@@ -62,6 +63,30 @@ final class LiveBookGridComponentTest extends WebTestCase
         self::assertCount(3, $links);
     }
 
+    public function testTheAuthorColumnIsHiddenAndCannotBeSorted(): void
+    {
+        $component = $this->createBookGrid();
+
+        $crawler = $component->render()->crawler();
+        self::assertCount(0, $crawler->filter('th.sylius-table-column-authorName'));
+        self::assertCount(1, $crawler->filter('th.sylius-table-column-title'));
+        self::assertCount(0, $crawler->filter('[data-test-grid-table-body] td:contains("Stephen King")'));
+
+        $component->call('changeSorting', ['sorting' => ['authorName' => 'desc']]);
+
+        // The sorting on the hidden field is ignored
+        /** @var LiveBookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+        self::assertFalse($bookGrid->getGridView()->getParameters()->has('sorting'));
+
+        $component->call('changeSorting', ['sorting' => ['authorName' => 'asc', 'title' => 'desc']]);
+
+        /** @var LiveBookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+        self::assertSame(['title' => 'desc'], $bookGrid->getGridView()->getParameters()->get('sorting'));
+        self::assertSame(['Misery', 'It', 'Carrie'], $this->titles($component->render()->crawler()));
+    }
+
     private function createBookGrid(): TestLiveComponent
     {
         $book = BookFactory::new()->withTitle('The Shining')->withAuthorName('Stephen King')->create();
@@ -73,6 +98,7 @@ final class LiveBookGridComponentTest extends WebTestCase
         return $this->createLiveComponent('live_book_grid', [
             'gridVariables' => ['bookId' => $book->getId()],
             'fixedCriteria' => ['author' => ['type' => 'equal', 'value' => 'Stephen King']],
+            'hiddenFields' => ['authorName'],
             'sorting' => ['title' => 'asc'],
         ], $this->client);
     }

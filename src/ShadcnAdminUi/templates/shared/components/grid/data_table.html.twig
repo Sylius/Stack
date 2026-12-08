@@ -16,10 +16,10 @@
                 <div class="ms-auto">{{ pagination.number_of_results_selector(data, definition.limits, true) }}</div>
             </div>
 
-            {% set headers %}{{ table.headers(grid, definition, app.request.attributes, true) }}{% endset %}
+            {% set headers %}{{ table.headers(grid, definition, app.request.attributes, true, fields|default(null)) }}{% endset %}
             {% set rows %}
                 {% for row in data %}
-                    {{ table.row(grid, definition, row) }}
+                    {{ table.row(grid, definition, row, fields|default(null)) }}
                 {% endfor %}
             {% endset %}
 
