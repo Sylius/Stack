@@ -1,0 +1,51 @@
+{% extends '@SyliusAdminUi/layout.html.twig' %}
+
+{% from '@SyliusShadcnAdminUi/shared/helper/breadcrumbs.html.twig' import breadcrumbs %}
+{% from '@SyliusShadcnAdminUi/shared/helper/ui.html.twig' import button_class %}
+
+{% block page_title %}{{ 'app.ui.library_statistics'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {{ breadcrumbs([
+        {name: 'sylius.ui.dashboard', url: path('sylius_admin_ui_dashboard')},
+        {name: 'app.ui.library', url: path('app_admin_book_index')},
+        {name: 'app.ui.library_statistics', active: true},
+    ]) }}
+{% endblock %}
+
+{% block actions %}
+    <a href="{{ path('app_admin_book_index') }}" class="{{ button_class('outline') }}" {{ sylius_test_html_attribute('show-books') }}>
+        {{ ux_icon('tabler:books') }}
+        {{ 'app.ui.books'|trans }}
+    </a>
+{% endblock %}
+
+{% block content %}
+    <twig:shadcn:Card class="gap-0 py-0" {{ ...sylius_test_form_attribute('library-statistics').attr|default({}) }}>
+        <twig:shadcn:Card:Header class="border-b px-4 py-3">
+            <twig:shadcn:Card:Title>
+                {{ 'app.ui.books_in_the_library'|trans({'%count%': books_count}) }}
+            </twig:shadcn:Card:Title>
+        </twig:shadcn:Card:Header>
+        <twig:shadcn:Table>
+            <twig:shadcn:Table:Header class="bg-muted/30">
+                <twig:shadcn:Table:Row>
+                    <twig:shadcn:Table:Head class="px-4">{{ 'app.ui.category'|trans }}</twig:shadcn:Table:Head>
+                    <twig:shadcn:Table:Head class="w-px px-4 text-end">{{ 'app.ui.books'|trans }}</twig:shadcn:Table:Head>
+                </twig:shadcn:Table:Row>
+            </twig:shadcn:Table:Header>
+            <twig:shadcn:Table:Body>
+                {% for category, count in books_count_by_category %}
+                    <twig:shadcn:Table:Row {{ ...sylius_test_form_attribute('category', category).attr|default({}) }}>
+                        <twig:shadcn:Table:Cell class="px-4">{{ category }}</twig:shadcn:Table:Cell>
+                        <twig:shadcn:Table:Cell class="px-4 text-end tabular-nums">{{ count }}</twig:shadcn:Table:Cell>
+                    </twig:shadcn:Table:Row>
+                {% else %}
+                    <twig:shadcn:Table:Row>
+                        <twig:shadcn:Table:Cell colspan="2" class="px-4 text-muted-foreground">{{ 'sylius.ui.no_results'|trans }}</twig:shadcn:Table:Cell>
+                    </twig:shadcn:Table:Row>
+                {% endfor %}
+            </twig:shadcn:Table:Body>
+        </twig:shadcn:Table>
+    </twig:shadcn:Card>
+{% endblock %}
