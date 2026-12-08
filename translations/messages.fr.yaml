@@ -10,6 +10,8 @@ app:
         biz: Biz
         book: Livre
         books: Livres
+        books_by_author: Autres livres de %author%
+        books_by_author_description: Découvrez les autres livres de cet auteur.
         books_in_the_library: 'Livres dans la bibliothèque : %count%'
         browsing_speakers: Parcourir les Conférencier-e-s
         cancel: Annuler

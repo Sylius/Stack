@@ -30,3 +30,14 @@
         </dl>
     </twig:shadcn:Card:Content>
 </twig:shadcn:Card>
+
+<section class="mt-8 space-y-4">
+    <div>
+        <h2 class="text-lg font-semibold">{{ 'app.ui.books_by_author'|trans({'%author%': book.authorName}) }}</h2>
+        <p class="text-sm text-muted-foreground">{{ 'app.ui.books_by_author_description'|trans }}</p>
+    </div>
+    {{ component('live_book_grid', {
+        gridVariables: {bookId: book.id},
+        fixedCriteria: {author: {type: 'equal', value: book.authorName}},
+    }) }}
+</section>
