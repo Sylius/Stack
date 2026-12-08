@@ -29,6 +29,16 @@ return static function (ContainerConfigurator $container): void {
                 ],
             ],
 
+            'sylius_admin.common.component.navbar.menu' => [
+                'environment' => [
+                    'template' => '@SyliusBootstrapAdminUi/shared/environment/badge.html.twig',
+                    'priority' => 100,
+                    'configuration' => [
+                        'placement' => 'navbar',
+                    ],
+                ],
+            ],
+
             'sylius_admin.common.component.navbar.items' => [
                 'theme_switcher' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/navbar/items/theme_switcher.html.twig',
