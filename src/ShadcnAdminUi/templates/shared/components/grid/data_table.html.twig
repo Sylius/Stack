@@ -1,0 +1,41 @@
+{% set data = grid.data %}
+{% set definition = grid.definition %}
+
+<div {{ attributes.defaults({class: 'space-y-4'}) }}>
+    {% if filters is not empty %}
+        {% include '@SyliusShadcnAdminUi/shared/components/grid/filters.html.twig' with {grid: grid, filters: filters, active: this.hasActiveCriteria} only %}
+    {% endif %}
+
+    {% if data|length > 0 %}
+        <twig:shadcn:Card class="gap-0 py-0" data-loading="addClass(opacity-60)">
+            {% import '@SyliusShadcnAdminUi/shared/helper/table.html.twig' as table %}
+            {% import '@SyliusShadcnAdminUi/shared/helper/pagination.html.twig' as pagination %}
+
+            <div class="flex flex-wrap items-center gap-2 border-b px-4 py-2.5">
+                <div class="text-sm text-muted-foreground">{{ pagination.results_count(data) }}</div>
+                <div class="ms-auto">{{ pagination.number_of_results_selector(data, definition.limits, true) }}</div>
+            </div>
+
+            {% set headers %}{{ table.headers(grid, definition, app.request.attributes, true) }}{% endset %}
+            {% set rows %}
+                {% for row in data %}
+                    {{ table.row(grid, definition, row) }}
+                {% endfor %}
+            {% endset %}
+
+            <twig:shadcn:Table class="max-md:block" {{ ...sylius_test_form_attribute('grid-table').attr|default({}) }}>
+                <twig:shadcn:Table:Header class="bg-muted/30 max-md:hidden"><twig:shadcn:Table:Row>{{ headers }}</twig:shadcn:Table:Row></twig:shadcn:Table:Header>
+                <twig:shadcn:Table:Body class="max-md:block" {{ ...sylius_test_form_attribute('grid-table-body').attr|default({}) }}>{{ rows }}</twig:shadcn:Table:Body>
+            </twig:shadcn:Table>
+
+            <div class="flex flex-wrap items-center gap-2 border-t bg-muted/30 px-4 py-2.5">
+                <div class="text-sm text-muted-foreground">{{ pagination.results_count(data) }}</div>
+                <div class="ms-auto">{{ pagination.simple(data, {}, true) }}</div>
+            </div>
+        </twig:shadcn:Card>
+    {% else %}
+        <div data-slot="empty" class="rounded-xl border border-dashed bg-card p-10 text-center text-sm text-muted-foreground">
+            {{ 'sylius.ui.no_results'|trans }}
+        </div>
+    {% endif %}
+</div>

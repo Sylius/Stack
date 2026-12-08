@@ -1,0 +1,16 @@
+<div data-slot="card" class="rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10">
+    <form novalidate data-model="norender|*" data-action="input->live#action change->live#action submit->live#action:prevent" data-live-action-param="debounce(400)|applyFilters" class="flex flex-col gap-4 p-4" {{ sylius_test_html_attribute('filters-form') }}>
+        <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {% for filter in filters|filter(filter => filter.enabled)|sylius_sort_by('position') %}
+                <div class="min-w-0">{{ sylius_grid_render_filter(grid, filter) }}</div>
+            {% endfor %}
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <twig:shadcn:Button type="button" variant="ghost" data-action="live#action" data-live-action-param="resetFilters" {{ ...sylius_test_form_attribute('reset').attr|default({}) }}>
+                {{ ux_icon('lucide:rotate-ccw', {'data-icon': 'inline-start', 'aria-hidden': 'true'}) }}
+                {{ 'sylius.ui.reset'|trans }}
+            </twig:shadcn:Button>
+            {% if active %}<span class="text-muted-foreground">{{ 'sylius.ui.filters'|trans }} {{ ux_icon('lucide:check', {class: 'ms-1 inline size-4 text-primary', 'aria-hidden': 'true'}) }}</span>{% endif %}
+        </div>
+    </form>
+</div>

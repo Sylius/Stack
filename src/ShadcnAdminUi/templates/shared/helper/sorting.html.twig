@@ -1,4 +1,4 @@
-{% macro table_header(grid, field, attributes) %}
+{% macro table_header(grid, field, attributes, live = false) %}
     {% set sorting_order = grid.getSortingOrder(field.name)|default('asc') %}
     {% set is_sorted = grid.isSortedBy(field.name) %}
     {% set next_order = is_sorted ? (sorting_order == 'desc' ? 'asc' : 'desc') : sorting_order %}
@@ -8,8 +8,15 @@
         {% if is_sorted %}aria-sort="{{ sorting_order == 'desc' ? 'descending' : 'ascending' }}"{% endif %}
         class="{{ ('h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-foreground sylius-table-column-' ~ field.name ~ ' ' ~ field.options.vars.th_class|default(''))|tailwind_classes }}"
     >
-        <a
-            href="{{ _self.link(field.name, attributes, next_order, grid.parameters.all) }}"
+        <{{ live ? 'button' : 'a' }}
+            {% if live %}
+                type="button"
+                data-action="live#action:prevent"
+                data-live-action-param="changeSorting"
+                data-live-sorting-param="{{ {(field.name): next_order}|json_encode }}"
+            {% else %}
+                href="{{ _self.link(field.name, attributes, next_order, grid.parameters.all) }}"
+            {% endif %}
             class="-ms-2 inline-flex h-8 items-center gap-1 rounded-md px-2 transition-colors hover:bg-muted {{ is_sorted ? 'text-foreground' : 'text-muted-foreground hover:text-foreground' }}"
         >
             {{ field.label|trans }}
@@ -18,7 +25,7 @@
             {% else %}
                 {{ ux_icon('lucide:chevrons-up-down', {class: 'size-3.5 opacity-60', 'aria-hidden': 'true'}) }}
             {% endif %}
-        </a>
+        </{{ live ? 'button' : 'a' }}>
     </th>
 {% endmacro %}
 
