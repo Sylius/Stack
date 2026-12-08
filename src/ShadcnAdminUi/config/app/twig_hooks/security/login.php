@@ -23,6 +23,13 @@ return static function (ContainerConfigurator $container): void {
             ],
 
             'sylius_admin.security.login.page' => [
+                'environment' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/environment/badge.html.twig',
+                    'priority' => 1000,
+                    'configuration' => [
+                        'placement' => 'login',
+                    ],
+                ],
                 'logo' => [
                     'template' => '@SyliusShadcnAdminUi/security/common/logo.html.twig',
                 ],

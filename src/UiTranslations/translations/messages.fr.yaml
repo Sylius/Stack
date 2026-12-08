@@ -27,6 +27,7 @@ sylius:
         edit: 'Modifier'
         empty: 'Vide'
         ends_with: 'Se termine par'
+        environment: 'Environnement : %label%'
         equal: 'Égal'
         error: 'Erreur'
         filter: 'Filtrer'

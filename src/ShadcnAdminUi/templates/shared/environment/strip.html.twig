@@ -1,0 +1,9 @@
+{# Colored strip on top of every admin page, self-contained: no dependency on the theme CSS. #}
+{% set environment = sylius_admin_ui_environment() %}
+{% if environment %}
+    <style data-test-environment-strip>
+        :root { --sylius-environment: {{ environment.color }}; --sylius-environment-foreground: {{ environment.foreground }}; }
+        body::before { content: ""; position: fixed; inset-inline: 0; top: 0; z-index: 1100; height: 4px; background: var(--sylius-environment); pointer-events: none; }
+        @media print { body::before { display: none; } }
+    </style>
+{% endif %}

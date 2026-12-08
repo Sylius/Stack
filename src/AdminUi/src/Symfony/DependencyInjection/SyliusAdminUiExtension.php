@@ -33,5 +33,12 @@ final class SyliusAdminUiExtension extends Extension
         $config = $this->processConfiguration($configuration, $configs);
 
         $container->setParameter('sylius_admin_ui.routing', $config['routing']);
+
+        // Always registered: the admin UIs hook its templates statically, they render nothing while it is disabled.
+        $environment = $config['environment'];
+        $container->getDefinition('sylius_admin_ui.twig.extension.environment')
+            ->setArgument('$name', $environment['name'])
+            ->setArgument('$environments', $environment['enabled'] ? $environment['environments'] : [])
+        ;
     }
 }

@@ -95,6 +95,79 @@ final class SyliusAdminUiExtensionTest extends AbstractExtensionTestCase
         );
     }
 
+    public function testTheEnvironmentIndicatorIsDisabledByDefault(): void
+    {
+        $this->load();
+
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius_admin_ui.twig.extension.environment', 'twig.extension');
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.environment', '$name', '%kernel.environment%');
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.environment', '$environments', []);
+    }
+
+    public function testTheEnvironmentIndicatorGetsTheConfiguredEnvironments(): void
+    {
+        $this->load([
+            'environment' => [
+                'enabled' => true,
+                'name' => 'staging',
+                'environments' => [
+                    'staging' => ['color' => '#2563eb'],
+                ],
+            ],
+        ]);
+
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.environment', '$name', 'staging');
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.environment', '$environments', [
+            'staging' => ['label' => null, 'color' => '#2563eb', 'foreground' => '#fff'],
+        ]);
+    }
+
+    public function testTheEnvironmentIndicatorHasDefaultEnvironments(): void
+    {
+        $this->assertProcessedConfigurationEquals(
+            [['environment' => ['enabled' => true]]],
+            ['environment' => [
+                'enabled' => true,
+                'name' => '%kernel.environment%',
+                'environments' => [
+                    'dev' => ['label' => null, 'color' => 'oklch(55.3% 0.195 38.402)', 'foreground' => '#fff'],
+                    'test' => ['label' => null, 'color' => 'oklch(54.1% 0.281 293.009)', 'foreground' => '#fff'],
+                    'staging' => ['label' => null, 'color' => 'oklch(54.6% 0.245 262.881)', 'foreground' => '#fff'],
+                    'preprod' => ['label' => null, 'color' => 'oklch(54.6% 0.245 262.881)', 'foreground' => '#fff'],
+                ],
+            ]],
+            'environment',
+        );
+    }
+
+    public function testConfiguredEnvironmentsReplaceTheDefaultOnes(): void
+    {
+        $this->assertProcessedConfigurationEquals(
+            [
+                ['environment' => ['environments' => ['dev' => ['color' => 'red']]]],
+                ['environment' => ['environments' => ['qa' => ['label' => 'QA', 'color' => 'green', 'foreground' => '#000']]]],
+            ],
+            ['environment' => ['environments' => ['qa' => ['label' => 'QA', 'color' => 'green', 'foreground' => '#000']]]],
+            'environment.environments',
+        );
+    }
+
+    public function testItRefusesAColorThatCouldEscapeItsCssDeclaration(): void
+    {
+        $this->assertConfigurationIsInvalid(
+            [['environment' => ['environments' => ['dev' => ['color' => 'red; background: url(x)']]]]],
+            'Invalid CSS color "red; background: url(x)".',
+        );
+    }
+
+    public function testItRequiresAColorForEachEnvironment(): void
+    {
+        $this->assertConfigurationIsInvalid(
+            [['environment' => ['environments' => ['dev' => ['label' => 'Dev']]]]],
+            'The child config "color" under "sylius_admin_ui.environment.environments.dev" must be configured',
+        );
+    }
+
     protected function getContainerExtensions(): array
     {
         return [
