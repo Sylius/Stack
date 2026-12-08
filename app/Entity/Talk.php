@@ -85,6 +85,10 @@ class Talk implements ResourceInterface
     #[ORM\OneToOne(mappedBy: 'talk', cascade: ['persist', 'remove'])]
     private ?Application $application = null;
 
+    /** @var list<string> */
+    #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
+    private array $keywords = [];
+
     public function __construct()
     {
         $this->speakers = new ArrayCollection();
@@ -200,5 +204,21 @@ class Talk implements ResourceInterface
         $this->application = $application;
 
         return $this;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getKeywords(): array
+    {
+        return $this->keywords;
+    }
+
+    /**
+     * @param list<string> $keywords
+     */
+    public function setKeywords(array $keywords): void
+    {
+        $this->keywords = $keywords;
     }
 }

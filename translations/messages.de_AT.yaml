@@ -18,6 +18,7 @@ app:
         edit_conference: Konferenz bearbeiten
         ends_at: Endet am
         first_name: Vorname
+        keywords: Schlüsselwörter
         last_name: Nachname
         library: Bibliothek
         managing_your_conferences: Ihre Konferenzen verwalten

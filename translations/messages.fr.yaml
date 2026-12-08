@@ -25,6 +25,7 @@ app:
         export: Export
         first_name: Prénom
         hold: Mettre sur liste d'attente
+        keywords: Mots-clés
         last_name: Nom de famille
         library: Bibliothèque
         library_statistics: Statistiques de la bibliothèque
