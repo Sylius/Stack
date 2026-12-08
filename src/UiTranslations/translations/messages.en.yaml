@@ -6,6 +6,8 @@ sylius:
             remember_me: 'Remember me'
     ui:
         actions: Actions
+        active_filter_label: '%label%:'
+        active_filters: 'Active filters'
         add_new_entry: Add a new entry
         admin_panel: 'Admin panel'
         administration_panel_login: 'Administration panel login'
@@ -14,6 +16,7 @@ sylius:
         apply_transition: Apply
         are_your_sure_you_want_to_perform_this_action: 'Are you sure you want to perform this action?'
         cancel: Cancel
+        clear_filters: 'Clear all'
         copyright: Copyright
         contains: Contains
         copied_to_clipboard: Copied to clipboard
@@ -50,6 +53,10 @@ sylius:
         not_in: 'Not in'
         pagination:
             number_of_results: 'Showing %from% to %to% of %total% entry|Showing %from% to %to% of %total% entries'
+        range_between: 'From %from% to %to%'
+        range_from: 'From %from%'
+        range_to: 'Until %to%'
+        remove_filter: 'Remove the filter %label%: %value%'
         report_it: 'Report it'
         reset: Reset
         search: Search

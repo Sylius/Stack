@@ -99,6 +99,7 @@
 ## 📊 Admin UI
 
 * [Getting started](admin-ui/getting-started.md)
+* [Active filters](admin-ui/active-filters.md)
 
 ## 🍀 Twig Extra
 
