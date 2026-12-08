@@ -1,0 +1,3 @@
+sylius_show_ui:
+    # Author has no show definition: its page is generated from the Doctrine mapping.
+    default_show: true

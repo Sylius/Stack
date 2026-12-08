@@ -1,0 +1,9 @@
+{#- base.html.twig of the current theme: templates/themes/{theme}/ -#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ author.name }}{% endblock %}
+
+{% block content %}
+    {#- Author has no show definition: the default show is rendered. -#}
+    {{ sylius_show_ui(author) }}
+{% endblock %}
