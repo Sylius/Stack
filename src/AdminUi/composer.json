@@ -10,7 +10,7 @@
         "symfony/security-bundle": "^6.4 || ^7.4 || ^8.0",
         "symfony/security-http": "^6.4 || ^7.4 || ^8.0",
         "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.0",
-        "sylius/resource-bundle": "^1.13 || ^1.14@alpha",
+        "sylius/resource-bundle": "^1.15@dev",
         "twig/twig": "^2.15 || ^3.0"
     },
     "require-dev": {
@@ -18,7 +18,7 @@
         "doctrine/orm": "^3.3 || ^4.0",
         "matthiasnoback/symfony-dependency-injection-test": "^6.1.0",
         "phpunit/phpunit": "^10.5",
-        "sylius/grid-bundle": "^1.13 || ^1.15@alpha",
+        "sylius/grid-bundle": "^1.17@dev",
         "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
         "symfony/config": "^6.4 || ^7.4 || ^8.0",
         "symfony/console": "^6.4 || ^7.4 || ^8.0",

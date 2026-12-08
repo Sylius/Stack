@@ -116,7 +116,7 @@ final class BookTest extends WebTestCase
             ->create()
         ;
 
-        $this->client->request('GET', '/admin/books/withoutGrid');
+        $this->client->request('GET', '/admin/books/without-grid');
 
         $this->assertResponseIsSuccessful();
 
