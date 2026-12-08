@@ -143,7 +143,7 @@ final class Configuration implements ConfigurationInterface
             ->canBeDisabled()
             ->children()
             ->scalarNode('hook')->defaultValue(self::DEFAULT_TWIG_HOOK)->cannotBeEmpty()->end()
-            ->scalarNode('hookable')->defaultValue('sylius_show_ui')->cannotBeEmpty()->end()
+            ->scalarNode('hookable')->defaultValue('page_body')->cannotBeEmpty()->end()
             ->integerNode('priority')->defaultValue(-50)->end()
             ->end()
             ->end()

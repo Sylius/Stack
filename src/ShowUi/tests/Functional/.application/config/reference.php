@@ -972,7 +972,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     twig_hooks?: bool|array{ // Sylius Twig Hooks integration: renders the show of the resource on Sylius Admin UI show pages.
  *         enabled?: bool|Param, // Resolved at compile time // Default: true
  *         hook?: scalar|Param|null, // Default: "sylius_admin.common.show.content"
- *         hookable?: scalar|Param|null, // Default: "sylius_show_ui"
+ *         hookable?: scalar|Param|null, // Default: "page_body"
  *         priority?: int|Param, // Default: -50
  *     },
  * }

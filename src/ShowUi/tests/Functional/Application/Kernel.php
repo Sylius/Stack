@@ -69,7 +69,7 @@ final class Kernel extends BaseKernel
                     'extra' => ['template' => 'hookable/extra.html.twig'],
                 ],
                 'sylius_admin.book.show.content' => [
-                    'sylius_show_ui' => [
+                    'page_body' => [
                         'template' => '@SyliusShowUi/integration/twig_hooks/show.html.twig',
                         'configuration' => ['show' => 'app_book_compact'],
                     ],

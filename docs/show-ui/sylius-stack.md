@@ -8,7 +8,7 @@ The bundle follows the Sylius Stack conventions:
 
 ## Automatic rendering on show pages
 
-When `SyliusTwigHooksBundle` is enabled, the bundle registers a hookable named `sylius_show_ui` in the
+When `SyliusTwigHooksBundle` is enabled, the bundle registers a hookable named `page_body` in the
 `sylius_admin.common.show.content` hook (priority `-50`, i.e. after the page header):
 
 ```
@@ -16,10 +16,14 @@ sylius_admin.common.show
 └── content
     ├── flashes
     ├── header            (breadcrumbs, title, actions)
-    └── sylius_show_ui    ◄── {{ sylius_show_ui(resource) }} in .page-body > .container-xl
+    └── page_body         ◄── {{ sylius_show_ui(resource) }} in .page-body > .container-xl
 ```
 
-It renders the show supporting the current `resource`, and nothing if there is none. So a complete admin show page only
+Like the `grid` hookable of index pages, it is named after its place in the page. An application that already defines
+its own `page_body` hookable for a resource (in `sylius_admin.<resource>.show.content`) replaces the automatic show
+instead of rendering both.
+
+The hookable renders the show supporting the current `resource`, and nothing if there is none. So a complete admin show page only
 needs the `Show` operation and a show definition:
 
 ```php
@@ -45,7 +49,7 @@ The resource-specific hookable replaces the common one, so the template must be 
 sylius_twig_hooks:
     hooks:
         'sylius_admin.book.show.content':
-            sylius_show_ui:
+            page_body:
                 template: '@SyliusShowUi/integration/twig_hooks/show.html.twig'
                 configuration:
                     show: 'app_book_compact'   # render a specific show
@@ -57,9 +61,11 @@ sylius_twig_hooks:
 sylius_twig_hooks:
     hooks:
         'sylius_admin.book.show.content':
-            sylius_show_ui:
+            page_body:
                 enabled: false
 ```
+
+This disables any `page_body` hookable of the resource, including one defined by your application for the same hook.
 
 ### Disabling or moving it globally
 
@@ -69,7 +75,7 @@ sylius_show_ui:
     twig_hooks:
         enabled: true                               # false to disable the automatic hookable
         hook: 'sylius_admin.common.show.content'    # hook receiving the hookable
-        hookable: 'sylius_show_ui'                  # hookable name
+        hookable: 'page_body'                       # hookable name
         priority: -50
 ```
 

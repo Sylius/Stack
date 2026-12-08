@@ -139,7 +139,7 @@ final class SyliusShowUiExtensionTest extends AbstractExtensionTestCase
         self::assertSame([[
             'hooks' => [
                 'sylius_admin.common.show.content' => [
-                    'sylius_show_ui' => [
+                    'page_body' => [
                         'template' => '@SyliusShowUi/integration/twig_hooks/show.html.twig',
                         'priority' => 10,
                     ],

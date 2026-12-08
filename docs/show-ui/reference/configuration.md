@@ -25,7 +25,7 @@ sylius_show_ui:
     twig_hooks:
         enabled: true
         hook: 'sylius_admin.common.show.content'
-        hookable: 'sylius_show_ui'
+        hookable: 'page_body'
         priority: -50
 ```
 

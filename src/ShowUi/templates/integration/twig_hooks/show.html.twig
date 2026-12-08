@@ -1,11 +1,11 @@
 {#-
-    Hookable registered on "sylius_admin.common.show.content" (see "sylius_show_ui.twig_hooks").
+    Hookable "page_body" registered on "sylius_admin.common.show.content" (see "sylius_show_ui.twig_hooks").
     Renders the show supporting the current resource, or the one named in the hookable configuration:
 
         sylius_twig_hooks:
             hooks:
                 'sylius_admin.product.show.content':
-                    sylius_show_ui:
+                    page_body:
                         template: '@SyliusShowUi/integration/twig_hooks/show.html.twig'
                         configuration:
                             show: 'app_product'
