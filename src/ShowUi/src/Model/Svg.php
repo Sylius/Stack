@@ -16,8 +16,9 @@ namespace Sylius\ShowUi\Model;
 /**
  * Keeps the drawing part of an SVG document so it can be output unescaped: shapes, text, gradients, clip paths and
  * masks with their presentation attributes. Everything that can run code, load resources or style the page is removed
- * (scripts, event handlers, links, foreignObject, images, animations, style elements and attributes, external
- * references).
+ * (scripts, event handlers, links, foreignObject, images, animations, style elements and attributes, classes, external
+ * references). Ids, and the references to them, get a prefix derived from the SVG so they cannot target an element of
+ * the page.
  *
  * @internal
  */
@@ -35,7 +36,7 @@ final class Svg
     ];
 
     private const ATTRIBUTES = [
-        'id', 'class', 'role', 'aria-hidden', 'aria-label', 'focusable', 'version',
+        'id', 'role', 'aria-hidden', 'aria-label', 'focusable', 'version',
         'viewBox', 'preserveAspectRatio', 'width', 'height', 'transform',
         'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'fx', 'fy', 'dx', 'dy', 'd', 'points', 'pathLength',
         'fill', 'fill-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin',
@@ -73,30 +74,41 @@ final class Svg
             return null;
         }
 
-        self::sanitizeElement($root);
+        self::sanitizeElement($root, 'svg-' . substr(hash('xxh3', $svg), 0, 8) . '-');
 
         $markup = $document->saveXML($root);
 
         return false === $markup ? null : $markup;
     }
 
-    private static function sanitizeElement(\DOMElement $element): void
+    private static function sanitizeElement(\DOMElement $element, string $idPrefix): void
     {
         foreach (iterator_to_array($element->attributes ?? []) as $attribute) {
-            if (!self::isAllowedAttribute($attribute)) {
+            if (self::isAllowedAttribute($attribute)) {
+                self::prefixIds($attribute, $idPrefix);
+            } else {
                 $element->removeAttributeNode($attribute);
             }
         }
 
         foreach (iterator_to_array($element->childNodes) as $child) {
             if ($child instanceof \DOMElement && self::isAllowedElement($child)) {
-                self::sanitizeElement($child);
+                self::sanitizeElement($child, $idPrefix);
             } elseif (!$child instanceof \DOMText || $child instanceof \DOMCdataSection) {
                 // Disallowed elements are removed with their content, as well as comments, CDATA and processing
                 // instructions.
                 $element->removeChild($child);
             }
         }
+    }
+
+    private static function prefixIds(\DOMAttr $attribute, string $idPrefix): void
+    {
+        $attribute->value = match ($attribute->localName) {
+            'id' => $idPrefix . $attribute->value,
+            'href' => '#' . $idPrefix . substr($attribute->value, 1),
+            default => (string) preg_replace('/url\s*\(\s*([\'"]?)\s*#([^\'")\s]*)\s*\1\s*\)/i', 'url(#' . $idPrefix . '$2)', $attribute->value),
+        };
     }
 
     private static function isAllowedElement(\DOMElement $element): bool
@@ -121,6 +133,6 @@ final class Svg
         }
 
         // Paint servers, clip paths and masks may only reference an element of the same document: url(#gradient)
-        return 1 !== preg_match('/url\s*\(\s*[\'"]?\s*(?!#)/i', $value);
+        return 1 !== preg_match('/url\s*+\(\s*+[\'"]?+\s*+(?!#)/i', $value);
     }
 }

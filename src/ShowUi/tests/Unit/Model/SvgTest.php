@@ -29,11 +29,34 @@ final class SvgTest extends TestCase
         self::assertSame($icon, Svg::sanitize($icon));
     }
 
-    public function testInternalReferencesAreKept(): void
+    public function testInternalReferencesAreKeptWithPrefixedIds(): void
     {
-        $icon = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10"><defs><linearGradient id="g"><stop offset="0" stop-color="red"/></linearGradient><symbol id="s"><rect width="10" height="10"/></symbol></defs><use href="#s" fill="url(#g)"/><use xlink:href="#s"/><text x="1" y="9">A &amp; B</text></svg>';
+        $icon = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10"><defs><linearGradient id="g"><stop offset="0" stop-color="red"/></linearGradient><symbol id="s"><rect width="10" height="10"/></symbol><mask id="m"><rect width="5" height="5"/></mask></defs><use href="#s" fill="url(#g)"/><use xlink:href="#s" mask="url( \'#m\' )"/><text x="1" y="9">A &amp; B</text></svg>';
 
-        self::assertSame($icon, Svg::sanitize($icon));
+        $sanitized = (string) Svg::sanitize($icon);
+
+        self::assertSame(1, preg_match('/id="(svg-[0-9a-f]+-)g"/', $sanitized, $matches), $sanitized);
+        $prefix = $matches[1];
+        self::assertSame(
+            '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10"><defs><linearGradient id="{p}g"><stop offset="0" stop-color="red"/></linearGradient><symbol id="{p}s"><rect width="10" height="10"/></symbol><mask id="{p}m"><rect width="5" height="5"/></mask></defs><use href="#{p}s" fill="url(#{p}g)"/><use xlink:href="#{p}s" mask="url(#{p}m)"/><text x="1" y="9">A &amp; B</text></svg>',
+            str_replace($prefix, '{p}', $sanitized),
+        );
+    }
+
+    public function testIdsCannotTargetAnElementOfThePage(): void
+    {
+        $sanitized = (string) Svg::sanitize('<svg><path id="main-content" d="M0 0"/><use href="#main-content"/></svg>');
+
+        self::assertStringNotContainsString('id="main-content"', $sanitized);
+        self::assertStringNotContainsString('href="#main-content"', $sanitized);
+    }
+
+    public function testIdPrefixIsTheSameForTheSameSvg(): void
+    {
+        $svg = '<svg><path id="a" d="M0 0"/></svg>';
+
+        self::assertSame(Svg::sanitize($svg), Svg::sanitize($svg));
+        self::assertNotSame(Svg::sanitize($svg), Svg::sanitize('<svg><path id="a" d="M1 1"/></svg>'));
     }
 
     #[DataProvider('provideUnsafeSvgs')]
@@ -56,7 +79,9 @@ final class SvgTest extends TestCase
         yield 'external href on use' => ['<svg xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="https://evil.example/a.svg#x"/></svg>', '<svg xmlns:xlink="http://www.w3.org/1999/xlink"><use/></svg>'];
         yield 'animation changing an attribute' => ['<svg><set attributeName="href" to="javascript:alert(1)"/><animate attributeName="href" values="javascript:alert(1)"/></svg>', '<svg/>'];
         yield 'style element (applies to the whole page)' => ['<svg><style>body{display:none}</style></svg>', '<svg/>'];
+        yield 'class attribute (reuses the classes of the page)' => ['<svg class="position-fixed top-0 start-0 w-100 h-100"><path class="x" d="M0 0"/></svg>', '<svg><path d="M0 0"/></svg>'];
         yield 'style attribute' => ['<svg style="background:url(https://evil.example/)"/>', '<svg/>'];
+        yield 'external url() in quotes' => ['<svg><path d="M0 0" fill="url( \'https://evil.example/#a\')"/></svg>', '<svg><path d="M0 0"/></svg>'];
         yield 'external url() in a paint' => ['<svg><path d="M0 0" fill="url(https://evil.example/#a)"/></svg>', '<svg><path d="M0 0"/></svg>'];
         yield 'image' => ['<svg><image href="https://evil.example/a.png"/></svg>', '<svg/>'];
         yield 'element of another namespace' => ['<svg><x:script xmlns:x="http://www.w3.org/1999/xhtml">alert(1)</x:script></svg>', '<svg/>'];
