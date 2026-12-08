@@ -1,0 +1,18 @@
+{#-
+    Hookable "page_body" registered on "sylius_admin.common.show.content" (see "sylius_show_ui.twig_hooks").
+    Renders the show supporting the current resource, or the one named in the hookable configuration:
+
+        sylius_twig_hooks:
+            hooks:
+                'sylius_admin.product.show.content':
+                    page_body:
+                        template: '@SyliusShowUi/integration/twig_hooks/show.html.twig'
+                        configuration:
+                            show: 'app_product'
+-#}
+{%- set resource = hookable_metadata.context.resource ?? null -%}
+{%- set show_name = hookable_metadata.configuration.show ?? null -%}
+{%- if sylius_show_ui_exists(resource, show_name) -%}
+    {#- The page wrapper depends on the theme (template type "twig_hooks") -#}
+    {{- include(sylius_show_ui_template('twig_hooks'), {resource: resource, show_name: show_name}, false) -}}
+{%- endif -%}

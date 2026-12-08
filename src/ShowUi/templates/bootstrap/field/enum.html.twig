@@ -1,0 +1,7 @@
+{%- set label = field.getChoiceLabel(value) -%}
+{%- set label = field.translatable ? label|trans({}, field.translationDomain) : label -%}
+{%- if field.hasBadge -%}
+    <span class="badge bg-{{ field.getBadgeColor(value) }}-lt">{{ label }}</span>
+{%- else -%}
+    {{- label -}}
+{%- endif -%}

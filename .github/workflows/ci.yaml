@@ -112,7 +112,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                package: [ "AdminUi", "BootstrapAdminUi", "ShadcnAdminUi", "TwigExtra", "TwigHooks", "UiTranslations" ]
+                package: [ "AdminUi", "BootstrapAdminUi", "ShadcnAdminUi", "ShowUi", "TwigExtra", "TwigHooks", "UiTranslations" ]
                 versions:
                     - { php: "8.2", symfony: "^6.4" }
                     - { php: "8.2", symfony: "^7.4" }
@@ -158,6 +158,14 @@ jobs:
 
             -   name: "Build the assets"
                 if: matrix.package == 'ShadcnAdminUi'
+                run: |
+                    php tests/Functional/.application/bin/console importmap:install
+                    php tests/Functional/.application/bin/console tailwind:build
+
+            -   name: "Build the assets of the shadcn theme"
+                if: matrix.package == 'ShowUi'
+                env:
+                    APP_THEME: shadcn
                 run: |
                     php tests/Functional/.application/bin/console importmap:install
                     php tests/Functional/.application/bin/console tailwind:build

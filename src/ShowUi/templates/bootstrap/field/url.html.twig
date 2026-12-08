@@ -1,0 +1,7 @@
+{%- set href = field.getHref(value) -%}
+{%- if href is null -%}
+    {{ value }}
+{%- else -%}
+    {%- set label = field.labelProperty ? sylius_show_ui_value(resource, field.labelProperty) : value -%}
+    <a href="{{ href }}"{% if field.newTab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ label|sylius_show_ui_string }}</a>
+{%- endif -%}

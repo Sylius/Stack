@@ -1,0 +1,6 @@
+{#- Root of a show: context = { element: ShowBuilder, resource, options } -#}
+<div{{ sylius_show_ui_attributes(element, {class: 'sylius-show-ui', 'data-show': element.name}) }}>
+    {%- for child in element.children -%}
+        {{ sylius_show_ui_render(child, resource) }}
+    {%- endfor -%}
+</div>

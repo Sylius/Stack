@@ -1,0 +1,4 @@
+imports:
+    # Prefixes of the anonymous components: <twig:sylius_shadcn_admin_ui:badge>, <twig:shadcn:Card>...
+    # The whole "@SyliusShadcnAdminUiBundle/config/app.php" also configures the admin panel (grids, page hooks) this demo does not use.
+    - { resource: '@SyliusShadcnAdminUiBundle/config/app/twig_extra/twig_ux.php' }

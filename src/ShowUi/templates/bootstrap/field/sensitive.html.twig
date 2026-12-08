@@ -1,0 +1,6 @@
+{%- if field.masked -%}
+    <span class="font-monospace">{{ field.format(value) }}</span>
+{%- else -%}
+    <style>.sylius-show-ui-sensitive{filter:blur(var(--sylius-show-ui-blur,5px));transition:filter .3s ease;cursor:pointer}.sylius-show-ui-sensitive:hover,.sylius-show-ui-sensitive:focus{filter:none}</style>
+    <span class="sylius-show-ui-sensitive d-inline-block" style="--sylius-show-ui-blur: {{ field.blurRadius }};" tabindex="0">{{ field.format(value) }}</span>
+{%- endif -%}

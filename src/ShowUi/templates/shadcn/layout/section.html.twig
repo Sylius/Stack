@@ -1,0 +1,5 @@
+<div{{ sylius_show_ui_attributes(element, {class: 'grid grid-cols-12 gap-4'}) }}>
+    {%- for column in element.columns -%}
+        {{ sylius_show_ui_render(column, resource) }}
+    {%- endfor -%}
+</div>

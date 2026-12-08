@@ -1,0 +1,2 @@
+{%- set text = field.format(value) -%}
+{%- if field.multiline -%}{{ text|nl2br }}{%- else -%}{{ text }}{%- endif -%}

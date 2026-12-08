@@ -1,0 +1,6 @@
+{%- if field.masked -%}
+    <span class="font-mono">{{ field.format(value) }}</span>
+{%- else -%}
+    {#- Blur removed on hover or keyboard focus; no transition when the user reduces motion. -#}
+    <span class="inline-block cursor-pointer rounded-sm blur-(--sylius-show-ui-blur) transition-[filter] duration-300 outline-none hover:blur-none focus-visible:blur-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none" style="--sylius-show-ui-blur: {{ field.blurRadius }};" tabindex="0">{{ field.format(value) }}</span>
+{%- endif -%}

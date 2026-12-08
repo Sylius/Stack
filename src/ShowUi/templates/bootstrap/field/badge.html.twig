@@ -1,0 +1,7 @@
+{%- for item in field.getItems(value) -%}
+    {%- set color = field.getColorFor(item) -%}
+    {%- set classes = ['badge'] -%}
+    {%- set classes = classes|merge(field.outline ? ['badge-outline', 'text-' ~ color] : ['bg-' ~ color, 'text-' ~ color ~ '-fg']) -%}
+    {%- set classes = field.pill ? classes|merge(['badge-pill']) : classes -%}
+    <span class="{{ classes|join(' ') }}{% if not loop.last %} me-1{% endif %}">{{ item|sylius_show_ui_string }}</span>
+{%- endfor -%}

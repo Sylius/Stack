@@ -1,0 +1,28 @@
+{%- if field.children is empty -%}
+    <ul class="flex flex-col gap-1">
+        {%- for item in value -%}
+            <li>{{ item|sylius_show_ui_string }}</li>
+        {%- endfor -%}
+    </ul>
+{%- else -%}
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead class="[&_tr]:border-b">
+                <tr>
+                    {%- for column in field.children %}
+                        <th class="h-10 px-4 text-start font-medium whitespace-nowrap">{{ sylius_show_ui_label(column)|trans({}, column.translationDomain) }}</th>
+                    {%- endfor %}
+                </tr>
+            </thead>
+            <tbody class="[&_tr:last-child]:border-0">
+                {%- for item in value %}
+                    <tr class="border-b transition-colors hover:bg-muted/50">
+                        {%- for column in field.children %}
+                            <td class="px-4 py-2">{{ sylius_show_ui_render(column, item, {render_label: false}) }}</td>
+                        {%- endfor %}
+                    </tr>
+                {%- endfor %}
+            </tbody>
+        </table>
+    </div>
+{%- endif -%}

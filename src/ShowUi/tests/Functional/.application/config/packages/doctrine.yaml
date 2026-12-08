@@ -1,0 +1,11 @@
+doctrine:
+    dbal:
+        url: '%database_url%'
+    orm:
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        mappings:
+            App:
+                type: attribute
+                dir: '%kernel.project_dir%/src/Entity'
+                prefix: 'TestApplication\Sylius\ShowUi\Entity'
+                alias: App

@@ -1,0 +1,14 @@
+<div{{ sylius_show_ui_attributes(element, {class: 'card mb-3'}) }}>
+    {%- if element.hasHeader %}
+        <div class="card-header">
+            <h3 class="card-title">{{ sylius_show_ui_label(element)|trans({}, element.translationDomain) }}</h3>
+        </div>
+    {%- endif %}
+    <div class="card-body{% if element.flush %} p-0{% endif %} {{ element.bodyClass }}">
+        <div class="row">
+            {%- for column in element.columns -%}
+                {{ sylius_show_ui_render(column, resource) }}
+            {%- endfor -%}
+        </div>
+    </div>
+</div>

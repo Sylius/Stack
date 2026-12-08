@@ -1,0 +1,31 @@
+{%- macro item(field, item) -%}
+    {%- set label = field.labelProperty ? sylius_show_ui_value(item, field.labelProperty) : item -%}
+    {%- set href = sylius_show_ui_association_href(field, item) -%}
+    {%- if href is not null -%}
+        <a href="{{ href }}" class="font-medium hover:underline">{{ label|sylius_show_ui_string }}</a>
+    {%- else -%}
+        {{- label|sylius_show_ui_string -}}
+    {%- endif -%}
+{%- endmacro -%}
+{%- import _self as association -%}
+
+{%- if value is not iterable -%}
+    {{- association.item(field, value) -}}
+{%- elseif field.displayMode == 'list' -%}
+    <ul class="flex flex-col gap-1">
+        {%- for item in value -%}
+            <li>{{ association.item(field, item) }}</li>
+        {%- endfor -%}
+    </ul>
+{%- elseif field.displayMode == 'badge' -%}
+    <div class="flex flex-wrap gap-1">
+        {%- for item in value -%}
+            {%- set item_html = association.item(field, item) -%}
+            <twig:sylius_shadcn_admin_ui:badge :color="field.badgeColor">{{ item_html }}</twig:sylius_shadcn_admin_ui:badge>
+        {%- endfor -%}
+    </div>
+{%- else -%}
+    {%- for item in value -%}
+        {{ association.item(field, item) }}{% if not loop.last %}, {% endif %}
+    {%- endfor -%}
+{%- endif -%}

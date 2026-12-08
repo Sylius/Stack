@@ -1,0 +1,14 @@
+{%- set width = element.width -%}
+{%- set breakpoint = element.breakpoint -%}
+{%- if breakpoint is same as('') -%}
+    {%- set column_class = 'col-' ~ width -%}
+{%- elseif width == 12 -%}
+    {%- set column_class = 'col-12' -%}
+{%- else -%}
+    {%- set column_class = 'col-12 col-' ~ breakpoint ~ '-' ~ width -%}
+{%- endif -%}
+<div{{ sylius_show_ui_attributes(element, {class: column_class}) }}>
+    {%- for child in element.children -%}
+        {{ sylius_show_ui_render(child, resource) }}
+    {%- endfor -%}
+</div>

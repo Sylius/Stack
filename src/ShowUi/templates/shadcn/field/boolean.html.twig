@@ -1,0 +1,9 @@
+{%- if field.hasBadge -%}
+    {%- if value -%}
+        <twig:sylius_shadcn_admin_ui:badge color="success">{{ 'sylius.ui.yes'|trans }}</twig:sylius_shadcn_admin_ui:badge>
+    {%- else -%}
+        <twig:sylius_shadcn_admin_ui:badge color="danger">{{ 'sylius.ui.no'|trans }}</twig:sylius_shadcn_admin_ui:badge>
+    {%- endif -%}
+{%- else -%}
+    {{- (value ? 'sylius.ui.yes' : 'sylius.ui.no')|trans -}}
+{%- endif -%}

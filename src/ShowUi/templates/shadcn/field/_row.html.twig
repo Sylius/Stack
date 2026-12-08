@@ -1,0 +1,5 @@
+{#- Wraps a field with its label: context = { field, value, resource, options, content } -#}
+<div{{ sylius_show_ui_attributes(field, {class: 'flex flex-col gap-1'}) }}>
+    <div class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{{ sylius_show_ui_label(field)|trans({}, field.translationDomain) }}</div>
+    <div class="min-w-0 break-words">{{ content }}</div>
+</div>

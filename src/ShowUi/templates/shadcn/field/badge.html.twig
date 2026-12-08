@@ -1,0 +1,8 @@
+{#- Semantic colors of Sylius Show UI, turned into classes by the palette (shared/helper/palette.html.twig). -#}
+<div class="flex flex-wrap gap-1">
+    {%- for item in field.getItems(value) -%}
+        {%- set badge_color = field.getColorFor(item) -%}
+        {%- set badge_text = item|sylius_show_ui_string -%}
+        <twig:sylius_shadcn_admin_ui:badge :color="badge_color" :light="field.outline">{{ badge_text }}</twig:sylius_shadcn_admin_ui:badge>
+    {%- endfor -%}
+</div>
