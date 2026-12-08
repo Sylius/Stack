@@ -975,6 +975,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         hookable?: scalar|Param|null, // Default: "page_body"
  *         priority?: int|Param, // Default: -50
  *     },
+ *     default_show?: bool|array{ // Generated show for Doctrine entities without show definition (#[AsShow]): their mapped properties, with guessed fields. Requires doctrine/doctrine-bundle.
+ *         enabled?: bool|Param, // Resolved at compile time // Default: false
+ *     },
  * }
  * @psalm-type SecurityConfig = array{
  *     access_denied_url?: scalar|Param|null, // Default: null

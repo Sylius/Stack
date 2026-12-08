@@ -68,6 +68,7 @@
 * [Layout elements](show-ui/layouts.md)
 * [Fields](show-ui/fields.md)
 * [Field guessing](show-ui/field-guessing.md)
+* [Default show](show-ui/default-show.md)
 * [Admin UI & Twig Hooks integration](show-ui/sylius-stack.md)
 * [Templates, labels & events](show-ui/customization.md)
 * Reference
