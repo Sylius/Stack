@@ -36,6 +36,7 @@ sylius:
         in: 'Dans'
         index: 'Index'
         info: 'Info'
+        invalid_tag: '« %tag% » n''est pas valide.'
         license: Licence
         login: 'Connexion'
         login_to_your_account: 'Connexion à votre compte'
@@ -50,6 +51,7 @@ sylius:
         not_in: 'Pas dans'
         pagination:
             number_of_results: 'Affichage de %from% à %to% sur %total% élément|Affichage de %from% à %to% sur %total% éléments'
+        remove_tag: 'Retirer %tag%'
         report_it: Signalez le
         reset: 'Réinitialiser'
         search: 'Rechercher'
@@ -59,6 +61,7 @@ sylius:
         source_code: Code source
         starts_with: 'Commence par'
         success: 'Succès'
+        tags_placeholder: 'Ajouter…'
         theme_auto: 'Auto'
         theme_dark: 'Sombre'
         theme_light: 'Clair'

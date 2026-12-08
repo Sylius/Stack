@@ -134,6 +134,27 @@ final class TalkTest extends WebTestCase
         $this->assertSame(Track::TECH_ONE->value, $talk->getTrack()?->value);
     }
 
+    public function testEditingTheKeywordsOfATalk(): void
+    {
+        $talk = TalkFactory::createOne(['keywords' => ['symfony', 'ux']]);
+
+        $crawler = $this->client->request('GET', sprintf('/admin/talks/%s/edit', $talk->getId()));
+
+        $this->assertResponseIsSuccessful();
+        $widget = $crawler->filter('[data-test-tags]');
+        $this->assertCount(1, $widget);
+        $this->assertSame('tags', $widget->attr('data-controller'));
+        $this->assertSame(['symfony', 'ux'], $widget->filter('[data-tag]:not([data-tag=""])')->each(static fn ($tag): ?string => $tag->attr('data-tag')));
+
+        // The Stimulus controller submits a JSON list; any other text is split, so that the field works without JavaScript.
+        $this->client->submitForm('Update', [
+            'talk[keywords]' => 'Hotwire, Symfony; symfony',
+        ]);
+
+        $this->assertResponseRedirects(expectedCode: Response::HTTP_FOUND);
+        $this->assertSame(['Hotwire', 'Symfony'], TalkFactory::find(['id' => $talk->getId()])->getKeywords());
+    }
+
     public function testValidationErrorsWhenEditingTalk(): void
     {
         $talk = TalkFactory::createOne();

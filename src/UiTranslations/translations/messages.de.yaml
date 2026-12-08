@@ -31,6 +31,7 @@ sylius:
         from: 'Von'
         hello: 'Hallo'
         in: 'In'
+        invalid_tag: '„%tag%“ ist ungültig.'
         login_to_your_account: 'Einloggen'
         logout: 'Abmelden'
         new: 'Neu'
@@ -43,6 +44,7 @@ sylius:
         not_in: 'Nicht in'
         pagination:
             number_of_results: 'Zeigt %from% - %to% von %total% Eintrag|Zeigt %from% - %to% von %total% Einträgen'
+        remove_tag: '%tag% entfernen'
         report_it: 'Hier melden'
         reset: 'Zurücksetzen'
         search: 'Suche'
@@ -52,6 +54,7 @@ sylius:
         show: 'Anzeigen'
         starts_with: 'Beginnt mit'
         success: 'Erfolgreich'
+        tags_placeholder: 'Hinzufügen…'
         theme_auto: 'Automatisch'
         theme_dark: 'Dunkel'
         theme_light: 'Hell'

@@ -43,3 +43,54 @@
     {% set attr = attr|merge({'class': (attr.class|default('') ~ ' btn btn-outline-primary')|trim}) %}
     {{ parent() }}
 {%- endblock -%}
+
+{#- TagsType of sylius/admin-ui (Stimulus controller "tags"), drawn with the Tabler tags.
+    The hidden input carries the submitted value (JSON list); the text input only types the next tag. -#}
+{%- block sylius_admin_ui_tags_widget -%}
+    {%- set controller = 'tags' -%}
+    <div
+        data-test-tags
+        class="form-control d-flex flex-wrap align-items-center gap-1 h-auto py-1{{ not valid ? ' is-invalid' }}"
+        data-controller="{{ controller }}"
+        data-action="click->{{ controller }}#focus"
+        data-{{ controller }}-split-pattern-value="{{ split_pattern }}"
+        {%- if tag_pattern is not null %} data-{{ controller }}-tag-pattern-value="{{ tag_pattern }}"{% endif %}
+        data-{{ controller }}-unique-value="{{ unique ? 'true' : 'false' }}"
+        data-{{ controller }}-hidden-class="d-none"
+        data-{{ controller }}-invalid-class="is-invalid"
+        data-{{ controller }}-remove-label-value="{{ 'sylius.ui.remove_tag'|trans({'%tag%': '%tag%'}) }}"
+        data-{{ controller }}-invalid-message-value="{{ 'sylius.ui.invalid_tag'|trans({'%tag%': '%tag%'}) }}"
+    >
+        <input type="hidden" name="{{ full_name }}" value="{{ value }}" data-{{ controller }}-target="value">
+        <ul class="tags-list list-unstyled m-0" aria-label="{{ label is not same as(false) ? (label ?? name|humanize)|trans(label_translation_parameters, translation_domain) : name }}" data-{{ controller }}-target="list">
+            {%- for tag in tags -%}
+                {{- block('sylius_admin_ui_tags_tag') -}}
+            {%- endfor -%}
+        </ul>
+        <input
+            type="{{ input_type }}"
+            id="{{ id }}"
+            data-tags-entry
+            autocomplete="off"
+            {%- if entry_placeholder is not null %} placeholder="{{ entry_placeholder|trans({}, translation_domain) }}"{% endif %}
+            {%- if disabled %} disabled{% endif %}
+            {%- with {attr: attr|filter((v, k) => k starts with 'aria-')} %}{{ block('attributes') }}{% endwith %}
+            class="border-0 bg-transparent flex-grow-1 px-1 py-0 shadow-none"
+            style="outline: none; min-width: 10rem;"
+            data-{{ controller }}-target="entry"
+            data-action="keydown->{{ controller }}#keydown paste->{{ controller }}#paste blur->{{ controller }}#commit input->{{ controller }}#clearError"
+        >
+        <template data-{{ controller }}-target="template">
+            {%- with {tag: ''} %}{{ block('sylius_admin_ui_tags_tag') }}{% endwith -%}
+        </template>
+    </div>
+    <div class="invalid-feedback d-block d-none" aria-live="polite" data-{{ controller }}-target="error"></div>
+{%- endblock sylius_admin_ui_tags_widget -%}
+
+{%- block sylius_admin_ui_tags_tag -%}
+    {%- set remove = 'sylius.ui.remove_tag'|trans({'%tag%': tag}) -%}
+    <li class="tag" data-tags-target="tag" data-tag="{{ tag }}">
+        <span data-tag-label>{{ tag }}</span>
+        <button type="button" class="btn-close" title="{{ remove }}" aria-label="{{ remove }}"{% if disabled|default(false) %} disabled{% endif %} data-action="tags#remove"></button>
+    </li>
+{%- endblock sylius_admin_ui_tags_tag -%}

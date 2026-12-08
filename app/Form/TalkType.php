@@ -16,6 +16,7 @@ namespace App\Form;
 use App\Entity\Conference;
 use App\Entity\Talk;
 use App\Enum\Track;
+use Sylius\AdminUi\Symfony\Form\Type\TagsType;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
@@ -47,6 +48,9 @@ class TalkType extends AbstractType
                 'label' => 'app.ui.speakers',
             ])
             ->add('description')
+            ->add('keywords', TagsType::class, [
+                'label' => 'app.ui.keywords',
+            ])
             ->add('startsAt', DateTimeType::class, [
                 'widget' => 'single_text',
             ])

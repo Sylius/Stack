@@ -33,6 +33,7 @@ sylius:
         hello: Hallo
         in: 'In'
         info: Info
+        invalid_tag: '"%tag%" is ongeldig.'
         license: 'Licentie'
         login: Inloggen
         login_to_your_account: 'Inloggen op jouw account'
@@ -47,6 +48,7 @@ sylius:
         not_in: 'Niet in'
         pagination:
             number_of_results: 'Toont %from% tot %to% van %total% resultaat|Toont %from% tot %to% van %total% resultaten'
+        remove_tag: '%tag% verwijderen'
         report_it: 'Meld het'
         reset: Resetten
         search: Zoeken
@@ -56,6 +58,7 @@ sylius:
         show: Tonen
         starts_with: 'Begint met'
         success: Succes
+        tags_placeholder: 'Toevoegen…'
         theme_auto: 'Automatisch'
         theme_dark: 'Donker'
         theme_light: 'Licht'
