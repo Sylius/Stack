@@ -210,7 +210,7 @@ You can configure the template for the export action
 {% tab title="Shadcn Admin UI" %}
 {% code title="templates/shared/grid/action/export.html.twig" lineNumbers="true" %}
 ```twig
-{% set path = options.link.url|default(path(options.link.route|default(grid.requestConfiguration.getRouteName('export')), options.link.parameters|default([]))) %}
+{% set path = options.link.url|default(path(options.link.route|default(grid.gridContext.routeName('export')), options.link.parameters|default([]))) %}
 
 {% set message = action.label %}
 {% if message is empty %}
@@ -228,7 +228,7 @@ You can configure the template for the export action
 {% tab title="Bootstrap Admin UI" %}
 {% code title="templates/shared/grid/action/export.html.twig" lineNumbers="true" %}
 ```twig
-{% set path = options.link.url|default(path(options.link.route|default(grid.requestConfiguration.getRouteName('export')), options.link.parameters|default([]))) %}
+{% set path = options.link.url|default(path(options.link.route|default(grid.gridContext.routeName('export')), options.link.parameters|default([]))) %}
 
 {% set message = action.label %}
 {% if message is empty %}

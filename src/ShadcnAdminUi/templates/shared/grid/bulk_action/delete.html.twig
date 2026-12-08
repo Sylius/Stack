@@ -1,4 +1,4 @@
-{% set path = options.link.url|default(path(options.link.route|default(grid.requestConfiguration.getRouteName('bulk_delete')), options.link.parameters|default({}))) %}
+{% set path = options.link.url|default(path(options.link.route|default(grid.gridContext.routeName('bulk_delete')), options.link.parameters|default({}))) %}
 
 <twig:sylius_shadcn_admin_ui:delete_modal
     id="bulk_delete"
