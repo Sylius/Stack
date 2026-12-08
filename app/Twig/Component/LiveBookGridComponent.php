@@ -24,6 +24,7 @@ use Sylius\Resource\Metadata\RegistryInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
+// bin/switch-admin-ui rewrites the template namespace for the Shadcn demo (both admin UIs have this template)
 #[AsLiveComponent(name: 'live_book_grid', template: '@SyliusBootstrapAdminUi/shared/components/grid/data_table.html.twig')]
 final class LiveBookGridComponent
 {
