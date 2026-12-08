@@ -1,0 +1,10 @@
+{%- set href = field.getHref(value) -%}
+{%- if href is null -%}
+    {{ value }}
+{%- else -%}
+    {%- set file_label = field.labelProperty ? sylius_show_ui_value(resource, field.labelProperty) : field.getFileName(value) -%}
+    <a href="{{ href }}" class="inline-flex max-w-full items-center gap-1.5 rounded-md border px-2 py-1 text-sm hover:bg-muted" title="{{ 'sylius.ui.download'|trans }}"{% if field.newTab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        {{ ux_icon('lucide:file', {class: 'size-4 shrink-0 text-muted-foreground', 'aria-hidden': 'true'}) }}
+        <span class="truncate">{{ file_label|sylius_show_ui_string }}</span>
+    </a>
+{%- endif -%}

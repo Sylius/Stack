@@ -1,0 +1,6 @@
+{%- set dot_color = field.getColorFor(value) -%}
+{%- set status_text = value|sylius_show_ui_string -%}
+<span class="inline-flex items-center gap-1.5">
+    <twig:sylius_shadcn_admin_ui:dot :color="dot_color" :pulse="field.animated" />
+    {{ status_text }}
+</span>

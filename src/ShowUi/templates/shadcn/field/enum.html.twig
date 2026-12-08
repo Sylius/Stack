@@ -1,0 +1,8 @@
+{%- set enum_label = field.getChoiceLabel(value) -%}
+{%- set enum_label = field.translatable ? enum_label|trans({}, field.translationDomain) : enum_label -%}
+{%- if field.hasBadge -%}
+    {%- set badge_color = field.getBadgeColor(value) -%}
+    <twig:sylius_shadcn_admin_ui:badge :color="badge_color">{{ enum_label }}</twig:sylius_shadcn_admin_ui:badge>
+{%- else -%}
+    {{- enum_label -}}
+{%- endif -%}

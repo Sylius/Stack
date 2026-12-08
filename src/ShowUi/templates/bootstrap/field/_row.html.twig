@@ -1,0 +1,5 @@
+{#- Wraps a field with its label: context = { field, value, resource, options, content } -#}
+<div{{ sylius_show_ui_attributes(field, {class: 'mb-3'}) }}>
+    <div class="form-label">{{ sylius_show_ui_label(field)|trans({}, field.translationDomain) }}</div>
+    <div>{{ content }}</div>
+</div>

@@ -1,0 +1,77 @@
+{
+    "name": "sylius/show-ui",
+    "description": "Configuration-driven show pages for your Sylius Stack admin panels and Symfony projects",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sylius project",
+            "homepage": "https://sylius.com"
+        },
+        {
+            "name": "Community contributions",
+            "homepage": "https://github.com/Sylius/Stack/contributors"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "psr/container": "^1.1 || ^2.0",
+        "psr/event-dispatcher": "^1.0",
+        "symfony/config": "^6.4 || ^7.4 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.0",
+        "symfony/http-kernel": "^6.4 || ^7.4 || ^8.0",
+        "symfony/property-access": "^6.4 || ^7.4 || ^8.0",
+        "symfony/property-info": "^6.4 || ^7.4 || ^8.0",
+        "symfony/routing": "^6.4 || ^7.4 || ^8.0",
+        "symfony/translation": "^6.4 || ^7.4 || ^8.0",
+        "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.0",
+        "twig/twig": "^2.15 || ^3.0"
+    },
+    "require-dev": {
+        "doctrine/doctrine-bundle": "^2.13 || ^3.0 || ^4.0",
+        "doctrine/orm": "^3.3 || ^4.0",
+        "matthiasnoback/symfony-dependency-injection-test": "^6.1.0",
+        "phpunit/phpunit": "^10.5",
+        "sylius/shadcn-admin-ui": "^0.15",
+        "sylius/twig-hooks": "^0.15",
+        "symfony/event-dispatcher": "^6.4 || ^7.4 || ^8.0",
+        "symfony/framework-bundle": "^6.4 || ^7.4 || ^8.0",
+        "symfony/yaml": "^6.4 || ^7.4 || ^8.0"
+    },
+    "suggest": {
+        "doctrine/doctrine-bundle": "Guesses fields from the Doctrine mapping (associations, column types, enums)",
+        "sylius/bootstrap-admin-ui": "Tabler/Bootstrap admin theme matching the \"bootstrap\" templates",
+        "sylius/shadcn-admin-ui": "Tailwind CSS and shadcn/ui admin theme matching the \"shadcn\" templates",
+        "sylius/twig-hooks": "Renders shows automatically on Sylius Admin UI show pages and enables the Hook element"
+    },
+    "autoload": {
+        "psr-4": {
+            "Sylius\\ShowUi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "TestApplication\\Sylius\\ShowUi\\": "tests/Functional/.application/src/",
+            "Tests\\Sylius\\ShowUi\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        },
+        "sort-packages": true
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../**"
+        }
+    ],
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.15-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

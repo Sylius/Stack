@@ -32,6 +32,7 @@ Already on Bootstrap Admin UI? See [Migrating from Bootstrap Admin UI](shadcn-ad
 
 * [**ResourceBundle:** Resource management system, routing and CRUD operations](resource/index.md)
 * [**GridBundle:** Amazing grids with support of filters and custom fields integrated into Symfony](grid/index.md)
+* [**ShowUi:** Configuration-driven show pages, rendered with your admin panel theme](show-ui/getting-started.md)
 * [**ShadcnAdminUi:** Build your Tailwind CSS and shadcn/ui admin panels with Sylius and Symfony UX](shadcn-admin-ui/getting-started.md)
 * [**BootstrapAdminUi:** Build your Bootstrap admin panels with Sylius and Symfony UX](bootstrap-admin-ui/getting-started.md)
 * [**AdminUi:** Minimalist generic templates for your admin panels](admin-ui/getting-started.md)

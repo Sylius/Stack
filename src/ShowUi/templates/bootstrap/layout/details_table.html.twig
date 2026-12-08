@@ -1,0 +1,13 @@
+<div class="table-responsive">
+    <table{{ sylius_show_ui_attributes(element, {class: 'table table-vcenter table-striped mb-3'}) }}>
+        <tbody>
+            {%- for child in element.children %}
+                {%- set label = sylius_show_ui_label(child)|trans({}, child.translationDomain) %}
+                <tr>
+                    <th scope="row" class="text-truncate" style="width: {{ element.labelWidth }}; max-width: {{ element.labelWidth }};" title="{{ label }}">{{ label }}</th>
+                    <td>{{ sylius_show_ui_render(child, resource, {render_label: false}) }}</td>
+                </tr>
+            {%- endfor %}
+        </tbody>
+    </table>
+</div>

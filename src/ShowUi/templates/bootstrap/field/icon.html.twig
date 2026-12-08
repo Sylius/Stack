@@ -1,0 +1,5 @@
+{%- if field.isSvg(value) -%}
+    {{ value|raw }}
+{%- else -%}
+    <i class="{{ value }}" aria-hidden="true"></i>
+{%- endif -%}

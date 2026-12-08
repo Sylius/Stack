@@ -1,0 +1,4 @@
+<span class="status status-{{ field.getColorFor(value) }}">
+    <span class="status-dot{% if field.animated %} status-dot-animated{% endif %}"></span>
+    {{ value|sylius_show_ui_string }}
+</span>

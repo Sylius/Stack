@@ -30,6 +30,9 @@ jobs:
                         directory: src/ShadcnAdminUi
                         repository: ShadcnAdminUi
                     -
+                        directory: src/ShowUi
+                        repository: ShowUi
+                    -
                         directory: src/TwigExtra
                         repository: TwigExtra
                     -

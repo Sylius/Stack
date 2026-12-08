@@ -1,0 +1,10 @@
+{%- set lightbox_href = field.getLightboxHref(value) -%}
+{%- set shape = {circle: ' rounded-circle', rounded: ' rounded', square: ' rounded-0'}[field.shape] ?? '' -%}
+{%- set image -%}
+    <img src="{{ field.getSource(value) }}" alt="{{ sylius_show_ui_label(field)|trans({}, field.translationDomain) }}" class="avatar{% if field.size %} avatar-{{ field.size }}{% endif %}{{ shape }}" style="object-fit: cover;" loading="lazy">
+{%- endset -%}
+{%- if lightbox_href is not null -%}
+    <a href="{{ lightbox_href }}" target="_blank" rel="noopener noreferrer">{{ image }}</a>
+{%- else -%}
+    {{ image }}
+{%- endif -%}

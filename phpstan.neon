@@ -7,5 +7,21 @@ parameters:
     level: 8
     reportUnmatchedIgnoredErrors: false
     paths:
+        - 'src/ShowUi/src'
         - 'src/TwigExtra/src'
         - 'src/TwigHooks/src'
+    ignoreErrors:
+        # Reads property types with symfony/type-info (Symfony 7.4+) or with the legacy property types of
+        # symfony/property-info (Symfony 6.4, removed in Symfony 8): only one of them is installed at a time.
+        -
+            identifier: class.notFound
+            path: src/ShowUi/src/Guesser/PropertyType.php
+        -
+            identifier: method.notFound
+            path: src/ShowUi/src/Guesser/PropertyType.php
+        -
+            identifier: function.alreadyNarrowedType
+            path: src/ShowUi/src/Guesser/PropertyType.php
+        -
+            identifier: function.impossibleType
+            path: src/ShowUi/src/Guesser/PropertyType.php

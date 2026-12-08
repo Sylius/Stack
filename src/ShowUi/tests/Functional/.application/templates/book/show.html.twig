@@ -1,0 +1,8 @@
+{#- base.html.twig of the current theme: templates/themes/{theme}/ -#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    {{ sylius_show_ui(book) }}
+{% endblock %}

@@ -1,0 +1,5 @@
+{%- set book = hookable_metadata.context.resource -%}
+<div class="alert alert-info mb-0" role="alert">
+    <h4 class="alert-title">Rendered by a Twig hook</h4>
+    <div class="text-secondary">Hookable of "{{ hookable_metadata.context.element.hookName }}": reading club on {{ book.title }}.</div>
+</div>

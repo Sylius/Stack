@@ -1,0 +1,8 @@
+<div{{ sylius_show_ui_attributes(element, {class: 'datagrid mb-3'}) }}>
+    {%- for child in element.children %}
+        <div class="datagrid-item">
+            <div class="datagrid-title">{{ sylius_show_ui_label(child)|trans({}, child.translationDomain) }}</div>
+            <div class="datagrid-content">{{ sylius_show_ui_render(child, resource, {render_label: false}) }}</div>
+        </div>
+    {%- endfor %}
+</div>

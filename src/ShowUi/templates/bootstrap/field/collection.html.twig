@@ -1,0 +1,28 @@
+{%- if field.children is empty -%}
+    <ul class="list-unstyled mb-0">
+        {%- for item in value -%}
+            <li>{{ item|sylius_show_ui_string }}</li>
+        {%- endfor -%}
+    </ul>
+{%- else -%}
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table mb-0">
+            <thead>
+                <tr>
+                    {%- for column in field.children %}
+                        <th>{{ sylius_show_ui_label(column)|trans({}, column.translationDomain) }}</th>
+                    {%- endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {%- for item in value %}
+                    <tr>
+                        {%- for column in field.children %}
+                            <td>{{ sylius_show_ui_render(column, item, {render_label: false}) }}</td>
+                        {%- endfor %}
+                    </tr>
+                {%- endfor %}
+            </tbody>
+        </table>
+    </div>
+{%- endif -%}

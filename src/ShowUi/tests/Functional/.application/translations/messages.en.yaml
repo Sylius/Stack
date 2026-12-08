@@ -1,0 +1,18 @@
+app:
+    ui:
+        title: Title
+        summary: Summary
+        price: Price
+        status: Status
+        published_at: Published at
+        category: Category
+        available: Available
+        tags: Tags
+        editions: Editions
+        author: Author
+
+# Labels of the BooleanField, provided by sylius/ui-translations in a Sylius application.
+sylius:
+    ui:
+        'yes': 'Yes'
+        'no': 'No'

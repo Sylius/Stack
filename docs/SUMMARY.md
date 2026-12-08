@@ -61,6 +61,19 @@
   * [Advanced configuration](grid/advanced_configuration.md)
   * [Configuration Reference](grid/configuration.md)
 
+## 🔎 Show UI
+
+* [Getting started](show-ui/getting-started.md)
+* [Show definitions](show-ui/show-definitions.md)
+* [Layout elements](show-ui/layouts.md)
+* [Fields](show-ui/fields.md)
+* [Field guessing](show-ui/field-guessing.md)
+* [Admin UI & Twig Hooks integration](show-ui/sylius-stack.md)
+* [Templates, labels & events](show-ui/customization.md)
+* Reference
+  * [Twig](show-ui/reference/twig.md)
+  * [Configuration](show-ui/reference/configuration.md)
+
 ## 🌑 Shadcn Admin UI
 
 * [Getting started](shadcn-admin-ui/getting-started.md)

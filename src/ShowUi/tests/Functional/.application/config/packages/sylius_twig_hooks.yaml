@@ -1,0 +1,6 @@
+sylius_twig_hooks:
+    hooks:
+        # Rendered by the Hook element of TestApplication\Sylius\ShowUi\Show\BookShow, template of the current theme (templates/themes/{theme}/).
+        'app.book.show.promotion':
+            promotion:
+                template: 'hook/promotion.html.twig'
