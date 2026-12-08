@@ -78,6 +78,7 @@
 * [Assets and AssetMapper](bootstrap-admin-ui/assets.md)
 * [Branding](bootstrap-admin-ui/branding.md)
 * [Menu](bootstrap-admin-ui/menu.md)
+* [Live grids](bootstrap-admin-ui/live-grids.md)
 * Components
   * [Copy to clipboard](bootstrap-admin-ui/components/copy-to-clipboard.md)
   * [Tooltips](bootstrap-admin-ui/components/tooltips.md)

@@ -16,6 +16,7 @@ namespace App\Repository;
 use App\Entity\Book;
 use App\Enum\BookCategory;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Sylius\Bundle\ResourceBundle\Doctrine\ORM\ResourceRepositoryTrait;
 use Sylius\Component\Resource\Repository\RepositoryInterface;
@@ -35,6 +36,17 @@ class BookRepository extends ServiceEntityRepository implements RepositoryInterf
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Book::class);
+    }
+
+    /**
+     * The books of the "other books" live grid of the book page, without the book itself.
+     */
+    public function createForBookGrid(int $bookId): QueryBuilder
+    {
+        return $this->createQueryBuilder('o')
+            ->andWhere('o.id != :bookId')
+            ->setParameter('bookId', $bookId)
+        ;
     }
 
     /**

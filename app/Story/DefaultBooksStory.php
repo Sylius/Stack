@@ -27,6 +27,18 @@ final class DefaultBooksStory extends Story
         ;
 
         BookFactory::new()
+            ->withTitle('Animal Farm')
+            ->withAuthorName('George Orwell')
+            ->create()
+        ;
+
+        BookFactory::new()
+            ->withTitle('Homage to Catalonia')
+            ->withAuthorName('George Orwell')
+            ->create()
+        ;
+
+        BookFactory::new()
             ->withTitle('Lord of the Flies')
             ->withAuthorName('William Golding')
             ->create()

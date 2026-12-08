@@ -53,6 +53,30 @@ final class BookTest extends WebTestCase
         $this->assertSelectorTextContains('[data-test-author-name]', 'Stephen King');
     }
 
+    public function testShowingTheOtherBooksOfTheAuthor(): void
+    {
+        $book = BookFactory::new()->withTitle('The Shining')->withAuthorName('Stephen King')->create();
+        BookFactory::new()->withTitle('Carrie')->withAuthorName('Stephen King')->create();
+        BookFactory::new()->withTitle('1984')->withAuthorName('George Orwell')->create();
+
+        $crawler = $this->client->request('GET', sprintf('/admin/books/%s', $book->getId()));
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h2', 'Other books by Stephen King');
+
+        // The live grid lists the books of the author (fixed criteria), without the book itself (repository method)
+        $rows = $crawler->filter('[data-test-grid-table-body] tr.item');
+        self::assertCount(1, $rows);
+        self::assertStringContainsString('Carrie', $rows->text());
+
+        // The author filter is fixed: it is not rendered
+        $this->assertSelectorExists('[data-test-filters-form] [name="criteria[search][value]"]');
+        $this->assertSelectorNotExists('[data-test-filters-form] [name="criteria[author][value]"]');
+
+        // The show action of the rows links to the book, the request of the page is not used during the live re-renders
+        $this->assertSelectorExists(sprintf('[data-test-grid-table-body] a[href="/admin/books/%s"]', $rows->attr('data-test-resource-id')));
+    }
+
     public function testBrowsingBooks(): void
     {
         BookFactory::new()
@@ -116,7 +140,7 @@ final class BookTest extends WebTestCase
             ->create()
         ;
 
-        $this->client->request('GET', '/admin/books/withoutGrid');
+        $this->client->request('GET', '/admin/books/without-grid');
 
         $this->assertResponseIsSuccessful();
 

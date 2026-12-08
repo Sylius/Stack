@@ -1,4 +1,4 @@
-{% set path = options.link.url|default(path(options.link.route|default(grid.requestConfiguration.getRouteName('export')), options.link.parameters|default([]))) %}
+{% set path = options.link.url|default(path(options.link.route|default(grid.gridContext.routeName('export')), options.link.parameters|default([]))) %}
 
 {% set message = action.label %}
 {% if message is empty %}

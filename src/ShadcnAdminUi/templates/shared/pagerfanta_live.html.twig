@@ -1,0 +1,14 @@
+{#- Pagerfanta view for live grids: navigation dispatches component actions instead of following links. -#}
+{%- extends '@SyliusShadcnAdminUi/shared/pagerfanta.html.twig' -%}
+
+{%- block page_link -%}
+    <li data-slot="pagination-item"><button type="button" data-slot="pagination-link" data-action="live#action:prevent" data-live-action-param="changePage" data-live-page-param="{{ page }}" {{ sylius_test_html_attribute('page', page) }} class="inline-flex size-8 items-center justify-center rounded-lg text-sm font-medium transition-all hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 outline-none dark:hover:bg-muted/50">{{- page -}}</button></li>
+{%- endblock page_link -%}
+
+{%- block previous_page_link -%}
+    <li data-slot="pagination-item"><button type="button" data-action="live#action:prevent" data-live-action-param="previousPage" rel="prev" aria-label="{{- block('previous_page_message') -}}" class="inline-flex h-8 items-center justify-center gap-1 rounded-lg ps-1.5 pe-2.5 text-sm font-medium transition-all hover:bg-muted hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 dark:hover:bg-muted/50">{{ ux_icon('lucide:chevron-left', {class: 'size-4 rtl:rotate-180', 'aria-hidden': 'true'}) }}<span class="hidden sm:block">{{- block('previous_page_message') -}}</span></button></li>
+{%- endblock previous_page_link -%}
+
+{%- block next_page_link -%}
+    <li data-slot="pagination-item"><button type="button" data-action="live#action:prevent" data-live-action-param="nextPage" rel="next" aria-label="{{- block('next_page_message') -}}" class="inline-flex h-8 items-center justify-center gap-1 rounded-lg ps-2.5 pe-1.5 text-sm font-medium transition-all hover:bg-muted hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 dark:hover:bg-muted/50"><span class="hidden sm:block">{{- block('next_page_message') -}}</span>{{ ux_icon('lucide:chevron-right', {class: 'size-4 rtl:rotate-180', 'aria-hidden': 'true'}) }}</button></li>
+{%- endblock next_page_link -%}

@@ -10,6 +10,8 @@ app:
         biz: Biz
         book: Book
         books: Books
+        books_by_author: Other books by %author%
+        books_by_author_description: Discover other books by this author.
         books_in_the_library: 'Books in the library: %count%'
         browsing_speakers: Browsing speakers
         cancel: Cancel
