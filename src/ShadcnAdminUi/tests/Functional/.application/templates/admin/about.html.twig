@@ -13,3 +13,6 @@
 {% block content %}
     <p {{ sylius_test_html_attribute('about') }}>{{ 'app.ui.about_text'|trans }}</p>
 {% endblock %}
+
+{# Removes the footer of the admin layout #}
+{% block footer %}{% endblock %}

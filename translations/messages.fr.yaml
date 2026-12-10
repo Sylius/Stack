@@ -33,6 +33,8 @@ app:
         name: Nom
         new_conference: Nouvelle conférence
         past_event: Evènement passé
+        print: Imprimer
+        print_version: Version imprimable
         reject: Rejeter
         show_talks: Affiche les talks
         speaker: Conférencier

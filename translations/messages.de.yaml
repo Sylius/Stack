@@ -29,6 +29,8 @@ app:
         new_speakers: Neue Referenten
         new_talks: Neue Vorträge
         past_event: Vergangenes Ereignis
+        print: Drucken
+        print_version: Druckversion
         show_all: Alle anzeigen
         show_talks: Vorträge anzeigen
         speaker: Referent
