@@ -7,29 +7,31 @@
  * file that was distributed with this source code.
  */
 
-/* global document */
+// The listener is delegated to the root and reads the checkboxes when the form is submitted,
+// so that it keeps working with the checkboxes rendered again by a live component (e.g. a live grid).
+export function initBulkDelete(root) {
+    root.addEventListener('submit', (event) => {
+        const form = event.target;
+        if (!form?.matches?.('[data-bulk-delete]')) {
+            return;
+        }
 
-function syliusBulkDelete(form) {
-    const groupName = form.getAttribute('data-bulk-delete');
-    const groupItems = Array.from(document.querySelectorAll(`input[data-check-all-group="${groupName}"]`));
+        const groupName = form.getAttribute('data-bulk-delete');
 
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
+        // The ids of a previous submit (e.g. when going back in the history) must not be sent again
+        form.querySelectorAll('input[name="ids[]"]').forEach((input) => input.remove());
 
-        groupItems.forEach((item) => {
-            if (item.checked) {
-                const newItem = document.createElement('input');
-                newItem.setAttribute('type', 'hidden');
-                newItem.setAttribute('name', 'ids[]');
-                newItem.setAttribute('value', item.value);
-
-                form.appendChild(newItem);
+        root.querySelectorAll(`input[data-check-all-group="${groupName}"]`).forEach((item) => {
+            if (!item.checked) {
+                return;
             }
+
+            const input = form.ownerDocument.createElement('input');
+            input.setAttribute('type', 'hidden');
+            input.setAttribute('name', 'ids[]');
+            input.setAttribute('value', item.value);
+
+            form.appendChild(input);
         });
-        e.target.submit();
     });
 }
-
-(function () {
-    document.querySelectorAll('[data-bulk-delete]').forEach(syliusBulkDelete);
-}());
