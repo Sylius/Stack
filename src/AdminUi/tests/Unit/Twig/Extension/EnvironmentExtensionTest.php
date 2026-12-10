@@ -78,6 +78,35 @@ final class EnvironmentExtensionTest extends TestCase
         yield 'color with a semicolon' => ['color', 'red; background: url(x)'];
         yield 'foreground with a brace' => ['foreground', '#fff}</style><script>'];
         yield 'color with a quote' => ['color', 'red"'];
+        yield 'color loading an image' => ['color', 'url(https://example.com/x.png)'];
+        yield 'color opening a comment' => ['color', 'red /*'];
+        yield 'color with a nested function' => ['color', 'rgb(calc(1) 0 0)'];
+        yield 'hex color of 5 digits' => ['color', '#12345'];
+        yield 'empty foreground' => ['foreground', ''];
+    }
+
+    #[DataProvider('validColors')]
+    public function testAValidColorIsAccepted(string $color): void
+    {
+        $environment = (new EnvironmentExtension('dev', ['dev' => ['label' => null, 'color' => $color, 'foreground' => $color]]))->getEnvironment();
+
+        self::assertSame($color, $environment['color'] ?? null);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function validColors(): iterable
+    {
+        yield 'short hex' => ['#fff'];
+        yield 'hex with alpha' => ['#2563EBcc'];
+        yield 'named color' => ['rebeccapurple'];
+        yield 'rgb' => ['rgb(37, 99, 235)'];
+        yield 'rgb with alpha' => ['rgb(37 99 235 / 50%)'];
+        yield 'hsl' => ['hsl(221deg 83% 53%)'];
+        yield 'oklch' => ['oklch(54.6% 0.245 262.881)'];
+        yield 'color()' => ['color(display-p3 0.1 0.4 0.9)'];
+        yield 'var()' => ['var(--bs-primary)'];
     }
 
     public function testItExposesTheTwigFunction(): void

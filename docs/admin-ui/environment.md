@@ -26,6 +26,23 @@ sylius_admin_ui:
 With this configuration, the `dev`, `test`, `staging` and `preprod` environments show the indicator. Any other one,
 such as `prod`, shows nothing.
 
+## Pre-production running with `APP_ENV=prod`
+
+A pre-production server usually runs with `APP_ENV=prod`, like the production one, so `%kernel.environment%` cannot
+tell them apart. Read the environment name from a variable of your own instead, and set it on the pre-production
+server only (`APP_STAGE=preprod`):
+
+{% code title="config/packages/sylius_admin_ui.yaml" lineNumbers="true" %}
+```yaml
+sylius_admin_ui:
+    environment:
+        enabled: true
+        name: '%env(default:kernel.environment:APP_STAGE)%'
+```
+{% endcode %}
+
+Without `APP_STAGE`, the name falls back to `%kernel.environment%`, so the production server still shows nothing.
+
 ## Configuration
 
 {% code title="config/packages/sylius_admin_ui.yaml" lineNumbers="true" %}
@@ -41,13 +58,14 @@ sylius_admin_ui:
 ```
 {% endcode %}
 
-* `name` is the current environment. It defaults to `%kernel.environment%`. Use an environment variable when a
-  pre-production server runs with `APP_ENV=prod`.
+* `name` is the current environment. It defaults to `%kernel.environment%`.
 * `environments` lists the environments that show the indicator. Defining it replaces the default list.
 * The name is matched case-sensitively. `label` defaults to the upper-cased name, `foreground` to `#fff`.
-* `color` and `foreground` accept any CSS color, but not the characters `; { } < > " ' \`. Colors coming from an
-  `%env()%` placeholder skip the configuration check, so they are checked again when rendered: an
-  `InvalidArgumentException` names the environment.
+* `color` and `foreground` accept a hex color (`#2563eb`), a named color (`white`), a color function without nested
+  functions (`rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`) or a custom property
+  (`var(--brand)`). Anything else, such as `url()` or `calc()`, is refused. A `foreground` coming from an `%env()%`
+  placeholder cannot be checked by the configuration, so it is checked when rendered: an `InvalidArgumentException`
+  names the environment.
 
 ## Rendering
 
@@ -55,11 +73,11 @@ The admin UIs declare one `environment` hookable in each of these hooks:
 
 | Hook | Template | Configuration |
 |---|---|---|
-| `sylius_admin.base#stylesheets` | `shared/environment/strip.html.twig` | |
-| `sylius_admin.common.component.navbar.menu` (priority 100) | `shared/environment/badge.html.twig` | `placement: navbar` |
-| `sylius_admin.security.login.page` (priority 1000) | `shared/environment/badge.html.twig` | `placement: login` |
+| `sylius_admin.base#stylesheets` | `@SyliusAdminUi/environment/strip.html.twig` | |
+| `sylius_admin.common.component.navbar.menu` (priority 100) | `shared/environment/badge.html.twig` of the admin UI | `placement: navbar` |
+| `sylius_admin.security.login.page` (priority 1000) | `shared/environment/badge.html.twig` of the admin UI | `placement: login` |
 
-The strip is a self-contained inline `<style>`: a 4px bar at the top of the viewport, hidden on print. It defines the
+The strip, shared by both admin UIs, is a self-contained inline `<style>`: a 4px bar at the top of the viewport, hidden on print. It defines the
 CSS variables `--sylius-environment` and `--sylius-environment-foreground` on `:root`. The badge defines the same
 variables on its own `style` attribute, so it keeps its colors without the strip. It shows a server icon and the label,
 with a translated title (`sylius.ui.environment`).

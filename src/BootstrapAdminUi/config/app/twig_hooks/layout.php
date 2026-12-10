@@ -24,7 +24,7 @@ return static function (ContainerConfigurator $container): void {
 
             'sylius_admin.base#stylesheets' => [
                 'environment' => [
-                    'template' => '@SyliusBootstrapAdminUi/shared/environment/strip.html.twig',
+                    'template' => '@SyliusAdminUi/environment/strip.html.twig',
                 ],
                 'theme' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/layout/theme.html.twig',

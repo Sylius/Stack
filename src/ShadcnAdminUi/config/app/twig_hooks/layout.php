@@ -30,7 +30,7 @@ return static function (ContainerConfigurator $container): void {
 
             'sylius_admin.base#stylesheets' => [
                 'environment' => [
-                    'template' => '@SyliusShadcnAdminUi/shared/environment/strip.html.twig',
+                    'template' => '@SyliusAdminUi/environment/strip.html.twig',
                 ],
                 'theme' => [
                     'template' => '@SyliusShadcnAdminUi/shared/layout/theme.html.twig',

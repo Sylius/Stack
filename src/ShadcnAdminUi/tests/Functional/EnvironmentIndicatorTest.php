@@ -16,13 +16,19 @@ namespace Tests\Sylius\ShadcnAdminUi\Functional;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Security\Core\User\InMemoryUser;
+use TestApplication\Sylius\ShadcnAdminUi\EnvironmentIndicatorKernel;
 
 /**
- * The test application enables "sylius_admin_ui.environment" and runs in the "test" environment.
+ * EnvironmentIndicatorKernel enables "sylius_admin_ui.environment" and runs in the "test" environment.
  */
 final class EnvironmentIndicatorTest extends WebTestCase
 {
     private KernelBrowser $client;
+
+    protected static function getKernelClass(): string
+    {
+        return EnvironmentIndicatorKernel::class;
+    }
 
     protected function setUp(): void
     {

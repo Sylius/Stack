@@ -89,18 +89,19 @@ final class Configuration implements ConfigurationInterface
         ;
 
         $environments->scalarNode('label')->defaultNull()->info('Defaults to the upper-cased environment name.');
-        $this->addColor($environments, 'color')->isRequired()->cannotBeEmpty()->info('Any CSS color.');
+        $this->addColor($environments, 'color')->isRequired()->cannotBeEmpty()->info('Hex, named color, rgb(), hsl(), oklch()... or var().');
         $this->addColor($environments, 'foreground')->defaultValue('#fff')->info('Text color on top of "color".');
     }
 
     /**
-     * A CSS color, refused when it could escape the declaration it is printed in.
+     * A CSS color, matching EnvironmentExtension::COLOR_PATTERN.
      */
     private function addColor(NodeBuilder $node, string $name): ScalarNodeDefinition
     {
         $color = $node->scalarNode($name);
+        // An %env()% placeholder is validated with an empty string: EnvironmentExtension checks its real value when rendered.
         $color->validate()
-            ->ifTrue(static fn (mixed $value): bool => \is_string($value) && 1 === preg_match(EnvironmentExtension::FORBIDDEN_COLOR_CHARACTERS, $value))
+            ->ifTrue(static fn (mixed $value): bool => \is_string($value) && '' !== $value && 1 !== preg_match(EnvironmentExtension::COLOR_PATTERN, $value))
             ->thenInvalid('Invalid CSS color %s.')
         ;
 
