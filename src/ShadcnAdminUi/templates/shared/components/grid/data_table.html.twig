@@ -1,5 +1,6 @@
 {% set data = grid.data %}
 {% set definition = grid.definition %}
+{% set has_bulk_actions = definition.actionGroups.bulk is defined and definition.getEnabledActions('bulk')|length > 0 %}
 
 <div {{ attributes.defaults({class: 'space-y-4'}) }}>
     {% if filters is not empty %}
@@ -7,12 +8,20 @@
     {% endif %}
 
     {% if data|length > 0 %}
-        <twig:shadcn:Card class="gap-0 py-0" data-loading="addClass(opacity-60)">
+        <twig:shadcn:Card class="gap-0 py-0" data-loading="addClass(opacity-60)" data-controller="admin--grid-selection">
             {% import '@SyliusShadcnAdminUi/shared/helper/table.html.twig' as table %}
             {% import '@SyliusShadcnAdminUi/shared/helper/pagination.html.twig' as pagination %}
 
             <div class="flex flex-wrap items-center gap-2 border-b px-4 py-2.5">
-                <div class="text-sm text-muted-foreground">{{ pagination.results_count(data) }}</div>
+                {% if has_bulk_actions %}
+                    <div class="flex flex-wrap items-center gap-2">
+                        {% for action in definition.getEnabledActions('bulk')|sylius_sort_by('position') %}
+                            {{ sylius_grid_render_bulk_action(grid, action, null) }}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-sm text-muted-foreground">{{ pagination.results_count(data) }}</div>
+                {% endif %}
                 <div class="ms-auto">{{ pagination.number_of_results_selector(data, definition.limits, true) }}</div>
             </div>
 
