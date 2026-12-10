@@ -58,6 +58,7 @@
   * [Filters](grid/filters.md)
   * [Actions](grid/actions.md)
   * [Mutators](grid/mutators.md)
+  * [Live grids](grid/live_grids.md)
   * [Advanced configuration](grid/advanced_configuration.md)
   * [Configuration Reference](grid/configuration.md)
 
@@ -81,6 +82,7 @@
 * [Theming](shadcn-admin-ui/theming.md)
 * [Menu](shadcn-admin-ui/menu.md)
 * [Grids](shadcn-admin-ui/grids.md)
+* [Live grids](shadcn-admin-ui/live-grids.md)
 * [Components](shadcn-admin-ui/components.md)
 * [Migrating from Bootstrap Admin UI](shadcn-admin-ui/migration.md)
 * [Updating the shadcn recipes](shadcn-admin-ui/updating-recipes.md)
