@@ -9,12 +9,9 @@
 
 import './styles/main.scss';
 
-import { initBulkDelete } from './scripts/bulk-delete';
-import { initCheckAll } from './scripts/check-all';
+import './scripts/bulk-delete';
+import './scripts/check-all';
 import './scripts/menu-search';
 import './scripts/sticky-header';
 
 import './scripts/bootstrap';
-
-initBulkDelete(document);
-initCheckAll(document);

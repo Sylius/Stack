@@ -35,3 +35,8 @@ export function initBulkDelete(root) {
         });
     });
 }
+
+// Bound on import, as before; skipped where there is no document (e.g. the node tests)
+if (typeof document !== 'undefined') {
+    initBulkDelete(document);
+}

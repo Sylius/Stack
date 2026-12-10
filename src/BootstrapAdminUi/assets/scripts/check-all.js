@@ -53,3 +53,8 @@ function refresh(root, groupName) {
         button.disabled = checkedCount === 0;
     });
 }
+
+// Bound on import, as before; skipped where there is no document (e.g. the node tests)
+if (typeof document !== 'undefined') {
+    initCheckAll(document);
+}
