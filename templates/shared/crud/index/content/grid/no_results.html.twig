@@ -1,0 +1,4 @@
+{# With criteria, the live grid renders its filters and tells there are no results (see live_data_table.html.twig) #}
+{% if not app.request.query.has('criteria') %}
+    {% include '@SyliusBootstrapAdminUi/shared/crud/index/content/grid/no_results.html.twig' %}
+{% endif %}

@@ -23,6 +23,20 @@ return static function (ContainerConfigurator $container): void {
                     ],
                 ],
             ],
+
+            // The grids of the index pages are live grids: filtering, sorting and pagination do not reload the page
+            'sylius_admin.common.index.content.grid' => [
+                'filters' => [
+                    // The live grid renders its own filters
+                    'enabled' => false,
+                ],
+                'data_table' => [
+                    'template' => 'shared/crud/index/content/grid/live_data_table.html.twig',
+                ],
+                'no_data_block' => [
+                    'template' => 'shared/crud/index/content/grid/no_results.html.twig',
+                ],
+            ],
         ],
     ]);
 };

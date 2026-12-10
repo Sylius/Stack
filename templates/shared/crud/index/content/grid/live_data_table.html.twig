@@ -1,0 +1,16 @@
+{#
+ # Renders the grid of the index page as a live grid, with its filters (see App\Twig\Component\AdminGridComponent).
+ # Without any item nor criteria, the "no_data_block" of the page is rendered instead (see no_results.html.twig).
+ #}
+{% set resources = hookable_metadata.context.resources|default(null) %}
+
+{% if resources.definition is not defined %}
+    {# An index page without grid #}
+    {% include '@SyliusBootstrapAdminUi/shared/crud/index/content/grid/data_table.html.twig' %}
+{% elseif resources.data|length > 0 or app.request.query.has('criteria') %}
+    {{ component('app_admin_grid', {
+        gridCode: resources.definition.code,
+        resourceAlias: hookable_metadata.context.metadata.alias,
+        section: resources.gridContext.section|default(null),
+    }) }}
+{% endif %}
