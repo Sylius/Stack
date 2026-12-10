@@ -1,3 +1,4 @@
+# Loaded by EnvironmentIndicatorKernel only, so that the other functional tests render no indicator.
 sylius_admin_ui:
     # Shows the environment indicator ("test" is in the default list of environments).
     environment:

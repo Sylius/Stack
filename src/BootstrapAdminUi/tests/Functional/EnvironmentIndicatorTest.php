@@ -15,13 +15,19 @@ namespace Tests\Sylius\BootstrapAdminUi\Functional;
 
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use TestApplication\Sylius\BootstrapAdminUi\EnvironmentIndicatorKernel;
 
 /**
- * The test application enables "sylius_admin_ui.environment" and runs in the "test" environment.
+ * EnvironmentIndicatorKernel enables "sylius_admin_ui.environment" and runs in the "test" environment.
  */
 final class EnvironmentIndicatorTest extends WebTestCase
 {
     private KernelBrowser $client;
+
+    protected static function getKernelClass(): string
+    {
+        return EnvironmentIndicatorKernel::class;
+    }
 
     protected function setUp(): void
     {

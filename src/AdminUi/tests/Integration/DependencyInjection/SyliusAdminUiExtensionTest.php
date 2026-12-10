@@ -160,6 +160,14 @@ final class SyliusAdminUiExtensionTest extends AbstractExtensionTestCase
         );
     }
 
+    public function testItRefusesAColorLoadingAnImage(): void
+    {
+        $this->assertConfigurationIsInvalid(
+            [['environment' => ['environments' => ['dev' => ['foreground' => 'url(x)', 'color' => 'red']]]]],
+            'Invalid CSS color "url(x)".',
+        );
+    }
+
     public function testItRequiresAColorForEachEnvironment(): void
     {
         $this->assertConfigurationIsInvalid(

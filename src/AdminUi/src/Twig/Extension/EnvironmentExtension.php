@@ -23,8 +23,11 @@ use Twig\TwigFunction;
  */
 final class EnvironmentExtension extends AbstractExtension
 {
-    /** Characters that would let a color escape the CSS declaration it is printed in. */
-    public const FORBIDDEN_COLOR_CHARACTERS = '/[;{}<>"\'\\\]/';
+    /**
+     * Color syntaxes accepted for "color" and "foreground": a hex color, a named color, a color function
+     * (rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), color()) without nested functions, or var().
+     */
+    public const COLOR_PATTERN = '~^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([\w\s.,%+/-]*\)|var\(--[\w-]+\))$~i';
 
     /**
      * @param array<string, array{label: ?string, color: string, foreground: string}> $environments empty when the indicator is disabled
@@ -55,7 +58,7 @@ final class EnvironmentExtension extends AbstractExtension
 
         // The configuration validates colors too, but not those coming from an %env()% placeholder.
         foreach (['color', 'foreground'] as $key) {
-            if (1 === preg_match(self::FORBIDDEN_COLOR_CHARACTERS, $environment[$key])) {
+            if (1 !== preg_match(self::COLOR_PATTERN, $environment[$key])) {
                 throw new \InvalidArgumentException(sprintf('Invalid CSS %s for the environment "%s" of "sylius_admin_ui.environment".', $key, $this->name));
             }
         }
