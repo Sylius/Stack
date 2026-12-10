@@ -7,48 +7,54 @@
  * file that was distributed with this source code.
  */
 
-/* global document */
+// The listeners are delegated to the root and query the checkboxes when an event fires,
+// so that they keep working with the checkboxes rendered again by a live component (e.g. a live grid).
+export function initCheckAll(root) {
+    root.addEventListener('change', (event) => {
+        const target = event.target;
 
-function syliusCheckAll(trigger) {
-    const groupName = trigger.getAttribute('data-check-all');
-    const groupItems = Array.from(document.querySelectorAll(`[data-check-all-group="${groupName}"]`));
-    const actionButtons = Array.from(document.querySelectorAll(`[data-check-all-action="${groupName}"]`));
+        if (target?.matches?.('[data-check-all]')) {
+            toggleAll(root, target);
 
-    trigger.addEventListener('change', () => {
-        const checked = groupItems.some(item => item.checked);
-        trigger.checked = !checked;
-        groupItems.forEach(item => item.checked = !checked);
-        actionButtonsRefresh();
+            return;
+        }
+
+        if (target?.matches?.('[data-check-all-group]')) {
+            refresh(root, target.getAttribute('data-check-all-group'));
+        }
     });
-
-    groupItems.forEach((item) => {
-        item.addEventListener('change', () => {
-            switch (groupItems.filter((filteredItem) => filteredItem.checked).length) {
-                case groupItems.length:
-                    trigger.indeterminate = false;
-                    trigger.checked = true;
-                    break;
-                case 0:
-                    trigger.indeterminate = false;
-                    trigger.checked = false;
-                    break;
-                default:
-                    trigger.indeterminate = true;
-                    trigger.checked = false;
-                    break;
-            }
-            actionButtonsRefresh();
-        });
-    });
-
-    const actionButtonsRefresh = () => {
-        const isAnyChecked = groupItems.some((item) => item.checked);
-        actionButtons.forEach((btn) => {
-            btn.disabled = !isAnyChecked;
-        });
-    };
 }
 
-(function() {
-    document.querySelectorAll('[data-check-all]').forEach(syliusCheckAll);
-}());
+function groupItems(root, groupName) {
+    return Array.from(root.querySelectorAll(`[data-check-all-group="${groupName}"]`));
+}
+
+function toggleAll(root, trigger) {
+    const groupName = trigger.getAttribute('data-check-all');
+    const checked = groupItems(root, groupName).some((item) => item.checked);
+
+    groupItems(root, groupName).forEach((item) => {
+        item.checked = !checked;
+    });
+
+    refresh(root, groupName);
+}
+
+function refresh(root, groupName) {
+    const items = groupItems(root, groupName);
+    const checkedCount = items.filter((item) => item.checked).length;
+
+    root.querySelectorAll(`[data-check-all="${groupName}"]`).forEach((trigger) => {
+        trigger.indeterminate = checkedCount > 0 && checkedCount < items.length;
+        trigger.checked = items.length > 0 && checkedCount === items.length;
+    });
+
+    root.querySelectorAll(`[data-check-all-action="${groupName}"]`).forEach((button) => {
+        button.disabled = checkedCount === 0;
+    });
+}
+
+// Bound on import, as before; skipped where there is no document (e.g. the node tests)
+if (typeof document !== 'undefined') {
+    initCheckAll(document);
+}
