@@ -160,10 +160,8 @@ final class BookTest extends WebTestCase
             ->withAuthorName('Stephen King')
             ->create();
 
-        $crawler = $this->client->request('GET', '/admin/books');
-
-        $link = $crawler->filter('.sylius-table-column-title a')->link();
-        $this->client->request('GET', $link->getUri());
+        // The live grid reads the sorting from the URL
+        $this->client->request('GET', '/admin/books?sorting[title]=desc');
 
         $this->assertResponseIsSuccessful();
 
@@ -184,11 +182,8 @@ final class BookTest extends WebTestCase
             ->withAuthorName('Stephen King')
             ->create();
 
-        $this->client->request('GET', '/admin/books');
-
-        $this->client->submitForm(button: 'Filter', fieldValues: [
-            'criteria[search][value]' => 'Shin',
-        ], method: 'GET');
+        // The live grid reads the criteria from the URL
+        $this->client->request('GET', '/admin/books?criteria[search][value]=Shin');
 
         $this->assertResponseIsSuccessful();
 
@@ -326,6 +321,6 @@ final class BookTest extends WebTestCase
         // Test flash message
         $this->assertSelectorTextContains('[data-test-sylius-flash-message]', 'Book has been successfully deleted.');
 
-        $this->assertCount(0,  BookFactory::all());
+        $this->assertCount(0, BookFactory::all());
     }
 }
