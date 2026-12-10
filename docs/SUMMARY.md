@@ -101,6 +101,7 @@
 ## 📊 Admin UI
 
 * [Getting started](admin-ui/getting-started.md)
+* [Environment indicator](admin-ui/environment.md)
 
 ## 🍀 Twig Extra
 

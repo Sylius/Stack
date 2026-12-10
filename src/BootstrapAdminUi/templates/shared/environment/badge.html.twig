@@ -1,0 +1,22 @@
+{# Badge of the environment indicator, colored by its own custom properties (placement: navbar or login). #}
+{% set environment = sylius_admin_ui_environment() %}
+{% if environment %}
+    {% set title = 'sylius.ui.environment'|trans({'%label%': environment.label}) %}
+    {% set badge %}
+        <span
+            data-test-environment-badge
+            class="badge d-inline-flex align-items-center gap-1 fw-semibold d-print-none"
+            style="--sylius-environment: {{ environment.color }}; --sylius-environment-foreground: {{ environment.foreground }}; background: var(--sylius-environment); color: var(--sylius-environment-foreground)"
+            title="{{ title }}"
+        >
+            {{ ux_icon('tabler:server', {class: 'icon'}) }}
+            <span class="visually-hidden">{{ title }}</span>
+            <span aria-hidden="true">{{ environment.label }}</span>
+        </span>
+    {% endset %}
+    {% if (hookable_metadata.configuration.placement|default('navbar')) == 'login' %}
+        <div class="text-center mb-3">{{ badge }}</div>
+    {% else %}
+        {{ badge }}
+    {% endif %}
+{% endif %}
