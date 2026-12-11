@@ -101,6 +101,7 @@
 ## 📊 Admin UI
 
 * [Getting started](admin-ui/getting-started.md)
+* [Tags](admin-ui/tags.md)
 
 ## 🍀 Twig Extra
 
