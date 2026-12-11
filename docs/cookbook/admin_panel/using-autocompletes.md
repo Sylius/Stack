@@ -25,6 +25,28 @@ public function getParent(): string
 
 ```
 
+### Turn every entity filter into an autocomplete
+
+The `entity` grid filters render a native select by default. Enable this option to render them all as searchable comboboxes, with their options loaded with the page (no Ajax):
+
+{% code title="config/packages/sylius_admin_ui.yaml" lineNumbers="true" %}
+```yaml
+sylius_admin_ui:
+    entity_filter_autocomplete: true
+```
+{% endcode %}
+
+![The conference filter of the talks, searched as you type](../../.gitbook/assets/admin-ui-entity-filter-autocomplete.png)
+
+It requires `sylius/grid-bundle` and `symfony/ux-autocomplete`: without its `AutocompleteBundle`, the container build fails with an explicit message. A filter keeps its native select with the `autocomplete` form option:
+
+```php
+EntityFilter::create('conference', Conference::class)
+    ->addFormOption('autocomplete', false)
+```
+
+For an entity with many rows, prefer the Ajax autocomplete below: this option loads every row with the page.
+
 However, if your autocomplete filter requires fetching data from another entity, you will need to use a `BaseEntityAutocompleteType` in order to fetch your options via AJAX.
 
 All you need to start leveraging this functionality is a bit of routing config.

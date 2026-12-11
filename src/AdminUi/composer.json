@@ -29,7 +29,9 @@
         "symfony/yaml": "^6.4 || ^7.4 || ^8.0"
     },
     "suggest": {
-        "sylius/bootstrap-admin-ui": "^0.5"
+        "sylius/bootstrap-admin-ui": "^0.5",
+        "sylius/grid-bundle": "For the entity filter autocomplete",
+        "symfony/ux-autocomplete": "For the entity filter autocomplete"
     },
     "autoload": {
         "psr-4": {

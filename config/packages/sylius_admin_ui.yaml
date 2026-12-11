@@ -1,3 +1,6 @@
 sylius_admin_ui:
     routing:
       #dashboard_path: '/admin'
+
+    # The "entity" grid filters (e.g. the conference of the talks) become searchable comboboxes.
+    entity_filter_autocomplete: true
