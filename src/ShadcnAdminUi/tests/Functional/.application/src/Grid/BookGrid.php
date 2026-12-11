@@ -28,25 +28,18 @@ use Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\DateFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
-use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
-use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
+use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\GridBuilderInterface;
 use TestApplication\Sylius\ShadcnAdminUi\Entity\Book;
 use TestApplication\Sylius\ShadcnAdminUi\Enum\BookCategory;
 
-final class BookGrid extends AbstractGrid implements ResourceAwareGridInterface
+#[AsGrid(
+    name: BookGrid::class,
+    resourceClass: Book::class,
+)]
+final class BookGrid
 {
-    public static function getName(): string
-    {
-        return self::class;
-    }
-
-    public function getResourceClass(): string
-    {
-        return Book::class;
-    }
-
-    public function buildGrid(GridBuilderInterface $gridBuilder): void
+    public function __invoke(GridBuilderInterface $gridBuilder): void
     {
         $categories = [];
         foreach (BookCategory::cases() as $category) {
