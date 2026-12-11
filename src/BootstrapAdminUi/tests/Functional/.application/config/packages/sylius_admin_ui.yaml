@@ -1,0 +1,3 @@
+sylius_admin_ui:
+    # Lists the criteria that filter the grids.
+    active_filters: true

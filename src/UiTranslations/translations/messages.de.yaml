@@ -6,6 +6,8 @@ sylius:
             remember_me: 'Angemeldet bleiben'
     ui:
         actions: 'Aktionen'
+        active_filter_label: '%label%:'
+        active_filters: 'Aktive Filter'
         add_new_entry: 'Neuen Eintrag hinzufügen'
         admin_panel: 'Administrationsbereich'
         administration_panel_login: 'Administrations-Bereich Anmeldung'
@@ -13,6 +15,7 @@ sylius:
         apply_transition: 'Anwenden'
         are_your_sure_you_want_to_perform_this_action: 'Möchten Sie diese Aktion wirklich durchführen?'
         cancel: 'Abbrechen'
+        clear_filters: 'Alle entfernen'
         contains: 'Enthält'
         copied_to_clipboard: 'In die Zwischenablage kopiert'
         copy_to_clipboard: 'In die Zwischenablage kopieren'
@@ -43,6 +46,10 @@ sylius:
         not_in: 'Nicht in'
         pagination:
             number_of_results: 'Zeigt %from% - %to% von %total% Eintrag|Zeigt %from% - %to% von %total% Einträgen'
+        range_between: 'Von %from% bis %to%'
+        range_from: 'Ab %from%'
+        range_to: 'Bis %to%'
+        remove_filter: 'Filter %label% entfernen: %value%'
         report_it: 'Hier melden'
         reset: 'Zurücksetzen'
         search: 'Suche'

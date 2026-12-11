@@ -6,6 +6,8 @@ sylius:
             remember_me: 'Onthoud mij'
     ui:
         actions: Acties
+        active_filter_label: '%label%:'
+        active_filters: 'Actieve filters'
         add_new_entry: Nieuw item toevoegen
         admin_panel: 'Beheerpaneel'
         administration_panel_login: 'Administratiepaneel login'
@@ -14,6 +16,7 @@ sylius:
         apply_transition: Uitvoeren
         are_your_sure_you_want_to_perform_this_action: 'Weet je zeker dat je daze actie wilt uitvoeren?'
         cancel: Annuleren
+        clear_filters: 'Alles wissen'
         contains: Bevat
         copyright: 'Copyright'
         create: Creëer
@@ -47,6 +50,10 @@ sylius:
         not_in: 'Niet in'
         pagination:
             number_of_results: 'Toont %from% tot %to% van %total% resultaat|Toont %from% tot %to% van %total% resultaten'
+        range_between: 'Van %from% tot %to%'
+        range_from: 'Vanaf %from%'
+        range_to: 'Tot %to%'
+        remove_filter: 'Filter %label% verwijderen: %value%'
         report_it: 'Meld het'
         reset: Resetten
         search: Zoeken

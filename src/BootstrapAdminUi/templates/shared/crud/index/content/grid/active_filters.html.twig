@@ -1,0 +1,18 @@
+{# Criteria that filter the grid, each with a link removing it, and a link removing them all ("sylius_admin_ui.active_filters"). #}
+{% set active_filters = sylius_admin_ui_active_filters(hookable_metadata.context.resources.definition|default(null)) %}
+{% if active_filters %}
+    {% set title = 'sylius.ui.active_filters'|trans %}
+    <div data-test-active-filters role="group" aria-label="{{ title }}" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <span class="text-secondary small">{{ title }}</span>
+        <ul class="tags-list list-unstyled m-0">
+            {% for filter in active_filters.filters %}
+                {% set remove = 'sylius.ui.remove_filter'|trans({'%label%': filter.label, '%value%': filter.value}) %}
+                <li data-test-active-filter="{{ filter.name }}" class="tag">
+                    <strong class="me-1">{{ filter.label }}</strong>{{ filter.value }}
+                    <a href="{{ filter.remove_url }}" class="btn-close" title="{{ remove }}" aria-label="{{ remove }}"></a>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ active_filters.clear_url }}" class="ms-auto small" {{ sylius_test_html_attribute('clear-active-filters') }}>{{ 'sylius.ui.clear_filters'|trans }}</a>
+    </div>
+{% endif %}

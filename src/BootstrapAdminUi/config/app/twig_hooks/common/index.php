@@ -78,6 +78,10 @@ return static function (ContainerConfigurator $container): void {
             ],
 
             'sylius_admin.common.index.content.grid' => [
+                'active_filters' => [
+                    'template' => '@SyliusBootstrapAdminUi/shared/crud/index/content/grid/active_filters.html.twig',
+                    'priority' => 50,
+                ],
                 'filters' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/index/content/grid/filters.html.twig',
                 ],

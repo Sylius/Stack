@@ -89,6 +89,18 @@ return static function (ContainerConfigurator $container): void {
                 ],
             ],
 
+            'sylius_admin.common.index.content.grid.filters#trigger' => [
+                'active_filters' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid/filters/active_count.html.twig',
+                ],
+            ],
+
+            'sylius_admin.common.index.content.grid.filters#summary' => [
+                'active_filters' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid/filters/active_summary.html.twig',
+                ],
+            ],
+
             'sylius_admin.common.index.content.grid.no_results' => [
                 'image' => [
                     'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid/no_results/image.html.twig',
