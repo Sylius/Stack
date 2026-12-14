@@ -26,8 +26,26 @@ final class Configuration implements ConfigurationInterface
         $rootNode = $treeBuilder->getRootNode();
 
         $this->addRoutingConfiguration($rootNode);
+        $this->addGridConfiguration($rootNode);
 
         return $treeBuilder;
+    }
+
+    private function addGridConfiguration(ArrayNodeDefinition $rootNode): void
+    {
+        $rootNode
+            ->children()
+                ->arrayNode('grid')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('live')
+                            ->info('Experimental: renders the grids of the index pages as live grids. Requires symfony/ux-live-component.')
+                            ->canBeEnabled()
+                        ->end()
+                    ->end()
+                ->end()
+            ->end()
+        ;
     }
 
     private function addRoutingConfiguration(ArrayNodeDefinition $rootNode): void

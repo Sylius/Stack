@@ -14,7 +14,8 @@
 {% endblock %}
 
 {% block body %}
-    {% hook 'index' with { _prefixes: prefixes, metadata, resources } %}
+    {# The "live_grid" flag switches the grid hookables to their live versions (see "sylius_admin_ui.grid.live") #}
+    {% hook 'index' with { _prefixes: prefixes, metadata, resources, live_grid: sylius_admin_ui_is_live_grid_enabled() } %}
 {% endblock %}
 
 {% block stylesheets %}

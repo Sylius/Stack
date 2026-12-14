@@ -14,6 +14,9 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 return static function (ContainerConfigurator $container): void {
+    $isLiveGrid = "@=_context.has('live_grid') and _context.live_grid";
+    $isNotLiveGrid = "@=not (_context.has('live_grid') and _context.live_grid)";
+
     $container->extension('sylius_twig_hooks', [
         'hooks' => [
             'sylius_admin.common.index#title' => [
@@ -77,15 +80,23 @@ return static function (ContainerConfigurator $container): void {
                 ],
             ],
 
+            // The "live_grid" context flag (see "sylius_admin_ui.grid.live") switches between the regular and the live hookables
             'sylius_admin.common.index.content.grid' => [
                 'filters' => [
                     'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid/filters.html.twig',
+                    'condition' => $isNotLiveGrid,
                 ],
                 'data_table' => [
                     'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid/data_table.html.twig',
+                    'condition' => $isNotLiveGrid,
+                ],
+                'live_data_table' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid/live_data_table.html.twig',
+                    'condition' => $isLiveGrid,
                 ],
                 'no_data_block' => [
                     'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid/no_results.html.twig',
+                    'condition' => $isNotLiveGrid,
                 ],
             ],
 
