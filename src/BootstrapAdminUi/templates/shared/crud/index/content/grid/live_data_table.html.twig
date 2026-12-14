@@ -1,0 +1,14 @@
+{# Renders the grid of the index page with the "sylius_admin_ui:grid" live component, which renders the filters too #}
+{% set resources = hookable_metadata.context.resources %}
+
+{# The "$name" variables of the grids of the ResourceController routes also come from the query, after the route parameters #}
+{% set route_parameters = app.request.attributes.get('_route_params')|default({})|filter((value, name) => name|first != '_') %}
+{% set grid_variables = resources.requestConfiguration is defined ? app.request.query.all|merge(route_parameters) : route_parameters %}
+
+{{ component('sylius_admin_ui:grid', {
+    gridName: resources.definition.code,
+    resourceAlias: hookable_metadata.context.metadata.alias,
+    section: resources.gridContext.section|default(null),
+    gridVariables: grid_variables,
+    queryParameters: app.request.query.all,
+}) }}

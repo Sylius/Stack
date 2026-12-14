@@ -32,4 +32,11 @@ return function (RoutingConfigurator $routes): void {
             'template' => '@SyliusAdminUi/dashboard/index.html.twig',
         ])
     ;
+
+    // Same as the "ux_live_component" route, under the prefix (and so the access control) of the admin panel
+    $routes->add('sylius_admin_ui_live_component', '/_components/{_live_component}/{_live_action}')
+        ->defaults([
+            '_live_action' => 'get',
+        ])
+    ;
 };

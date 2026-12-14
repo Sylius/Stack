@@ -20,7 +20,99 @@ Both admin UIs ship a template that renders it as the data table of their index 
 | [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md) | `@SyliusBootstrapAdminUi/shared/components/grid/data_table.html.twig` |
 | [Shadcn Admin UI](../shadcn-admin-ui/getting-started.md)       | `@SyliusShadcnAdminUi/shared/components/grid/data_table.html.twig`    |
 
+## Rendering the index pages with live grids
+
+Enable the `grid.live` option of Admin UI to render the grids of all the index pages as live grids:
+
+```yaml
+# config/packages/sylius_admin_ui.yaml
+sylius_admin_ui:
+    grid:
+        live: true # disabled by default
+```
+
+It requires [Symfony UX Live Component](https://symfony.com/bundles/ux-live-component/current/index.html):
+
+```shell
+composer require symfony/ux-live-component
+```
+
+The index pages then render the `sylius_admin_ui:grid` live component, provided by both admin UIs, which renders its own
+filters. It is the `data_table` hookable of the `sylius_admin.common.index.content.live_grid` hook, rendered in place of
+the `sylius_admin.common.index.content.grid` one. When there is no item and no criteria in the URL, the `grid` hook is
+rendered as on a regular index page, with its filters and its `no_data_block` hookable.
+
+The other query parameters of the page (e.g. `?edition=collector`) are given to the data provider of the grid, as for the
+regular grids, and kept during the live updates.
+
+The live updates are served by the `sylius_admin_ui_live_component` route, imported with the other routes of Admin UI. Its
+path starts with the prefix of your admin panel (e.g. `/admin/_components/…`), so the firewall and the access control of
+the admin panel apply to them too:
+
+```yaml
+# config/routes/sylius_admin_ui.yaml
+sylius_admin_ui:
+    resource: '@SyliusAdminUiBundle/config/routes.php'
+    prefix: /admin
+```
+
+{% hint style="warning" %}
+Only the access control on this path applies to the live updates. If the index page of a resource requires another role
+(e.g. with an `access_control` on `/admin/books`), keep the regular grid for this resource.
+{% endhint %}
+
+To keep the regular grid on the index page of one resource, set the `live_grid` flag to `false` in the context of its
+`grid` hookable:
+
+```php
+// config/packages/sylius_twig_hooks.php
+return static function (ContainerConfigurator $container): void {
+    $container->extension('sylius_twig_hooks', [
+        'hooks' => [
+            'sylius_admin.book.index.content' => [
+                'grid' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid.html.twig',
+                    'context' => ['live_grid' => false],
+                ],
+            ],
+        ],
+    ]);
+};
+```
+
+{% hint style="info" %}
+The hookables that you override in or add to the `grid` hook of a resource (e.g. its `data_table`) are not rendered with
+the live grid. Keep the regular grid for this resource, or customize its `live_grid` hook.
+{% endhint %}
+
+### Known limitations
+
+* The action templates cannot use `grid.requestConfiguration`, which is only available on the pages of the
+  `ResourceController`. Use `grid.gridContext` instead (e.g. `grid.gridContext.section`), or keep the regular grid.
+* The links rendered out of the component, such as the main actions of the page header, are not updated with the
+  filters. The [export button](../cookbook/admin_panel/grid_export.md) uses the filters of the URL when the page was loaded.
+* The `paginate` option of the `ResourceController` routes is ignored. A grid without limits displays 10 items per page:
+  define its limits to change it (e.g. `setLimits([50, 100])`).
+
+### Rendering the component in your own templates
+
+The component can also be rendered by your own templates, e.g. in a custom index page:
+
+```twig
+{{ component('sylius_admin_ui:grid', {
+    gridName: 'app_book',
+    resourceAlias: 'app.book',
+    section: 'admin',
+}) }}
+```
+
+`gridName` is the name of the grid (its class name for a grid class, or its code), `resourceAlias` the alias of the
+resource and `section` the section of its routes (e.g. `admin` for `app_admin_book_update`). It accepts the props
+described in [Rendering the component](#rendering-the-component) too.
+
 ## Creating the component
+
+To render a grid with another template or another grid context, create your own component.
 
 ```php
 use Sylius\Component\Grid\Definition\Grid;
@@ -33,7 +125,7 @@ use Sylius\Resource\Metadata\RegistryInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-#[AsLiveComponent(name: 'app_book_grid', template: '@SyliusBootstrapAdminUi/shared/components/grid/data_table.html.twig')]
+#[AsLiveComponent(name: 'app_book_grid', template: '@SyliusShadcnAdminUi/shared/components/grid/data_table.html.twig')]
 final class BookGridComponent
 {
     use ComponentWithGridTrait;
@@ -96,7 +188,7 @@ The template gets the `grid` view, the `fields` (the enabled fields, without the
 enabled filters, without the fixed ones) of the component. `this.hasActiveCriteria` tells whether a filter has a
 value.
 
-The macros of both admin UIs have the same signatures, under `@SyliusBootstrapAdminUi` or `@SyliusShadcnAdminUi`.
+The macros of both admin UIs have the same signatures, under `@SyliusShadcnAdminUi` or `@SyliusBootstrapAdminUi`.
 Their `live` argument renders buttons dispatching the component actions instead of links:
 
 | Macro                                                                    | Template                         | Live action     |

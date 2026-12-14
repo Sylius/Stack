@@ -1,5 +1,19 @@
+{#
+ # With the live grids enabled (see "sylius_admin_ui.grid.live"), the "live_grid" hook is rendered in place of the "grid" one.
+ # Without any item nor criteria, the "grid" hook still renders the filters and the "no_data_block" hookable.
+ #}
+{% set resources = hookable_metadata.context.resources|default(null) %}
+{% set is_live = hookable_metadata.context.live_grid|default(false)
+    and resources.definition is defined
+    and (resources.data|length > 0 or app.request.query.has('criteria'))
+%}
+
 <div class="page-body">
     <div class="container-xl">
-        {% hook 'grid' %}
+        {% if is_live %}
+            {% hook 'live_grid' %}
+        {% else %}
+            {% hook 'grid' %}
+        {% endif %}
     </div>
 </div>

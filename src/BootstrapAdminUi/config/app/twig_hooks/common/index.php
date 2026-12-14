@@ -89,6 +89,13 @@ return static function (ContainerConfigurator $container): void {
                 ],
             ],
 
+            // Rendered in place of the "grid" hook when the live grids are enabled (see "sylius_admin_ui.grid.live")
+            'sylius_admin.common.index.content.live_grid' => [
+                'data_table' => [
+                    'template' => '@SyliusBootstrapAdminUi/shared/crud/index/content/grid/live_data_table.html.twig',
+                ],
+            ],
+
             'sylius_admin.common.index.content.grid.no_results' => [
                 'image' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/index/content/grid/no_results/image.html.twig',

@@ -101,6 +101,9 @@ final class BookTest extends WebTestCase
         $this->assertSelectorTextContains('[data-test-page-title]', 'Books');
         $this->assertSelectorExists('a:contains("Create")');
 
+        // The demo enables the live grids ("sylius_admin_ui.grid.live")
+        $this->assertSelectorExists('[data-live-name-value="sylius_admin_ui:grid"] tr.item');
+
         // Validate Custom Twig Hooks
         $this->assertSelectorTextContains('[data-test-book-grid-description]', 'Aliquam arcu ligula, aliquet vitae malesuada quis');
 
