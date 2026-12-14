@@ -10,4 +10,14 @@ The `@SyliusShadcnAdminUi/shared/components/grid/data_table.html.twig` template 
 index pages: filters applied as you type (with a "Reset" button), sorting, pagination and the number of results per
 page dispatch the component actions instead of following links.
 
-See [Live grids](../grid/live_grids.md) to create the component, render it and write your own template.
+It is the template of the `sylius_admin_ui:grid` live component, which renders the grids of the index pages when the
+live grids are enabled:
+
+```yaml
+# config/packages/sylius_admin_ui.yaml
+sylius_admin_ui:
+    grid:
+        live: true
+```
+
+See [Live grids](../grid/live_grids.md) to enable them, create your own component, render it and write your own template.

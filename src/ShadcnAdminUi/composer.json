@@ -38,6 +38,7 @@
         "symfony/runtime": "^6.4 || ^7.4 || ^8.0",
         "symfony/translation": "^6.4 || ^7.4 || ^8.0",
         "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.0",
+        "symfony/ux-live-component": "^2.17 || ^3.0",
         "symfony/ux-toolkit": "v2.36.1 || ^3.7",
         "symfony/validator": "^6.4 || ^7.4 || ^8.0",
         "symfony/yaml": "^6.4 || ^7.4 || ^8.0"
@@ -48,7 +49,7 @@
         "twig/twig": "3.29.0"
     },
     "suggest": {
-        "symfony/ux-live-component": "For Live Component based forms",
+        "symfony/ux-live-component": "For Live Component based forms and the live grids",
         "symfony/ux-autocomplete": "For autocomplete form fields",
         "symfony/workflow": "For the apply_transition grid action",
         "pagerfanta/doctrine-orm-adapter": "For grids backed by Doctrine ORM"

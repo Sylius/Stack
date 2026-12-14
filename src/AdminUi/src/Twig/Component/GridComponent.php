@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace App\Twig\Component;
+namespace Sylius\AdminUi\Twig\Component;
 
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\Parameters;
@@ -20,23 +20,23 @@ use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Resource\Grid\View\Factory\ContextualGridViewFactoryInterface;
 use Sylius\Resource\Grid\View\GridContext;
 use Sylius\Resource\Metadata\RegistryInterface;
-use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
 /**
- * Renders the grid of any index page as a live grid (see templates/shared/crud/index/content/grid/live_data_table.html.twig).
- * The grid, the resource and the section come from the grid view of the page, and the user cannot change them.
+ * Generic live grid of the admin panel, registered as the "sylius_admin_ui:grid" live component by the admin UI themes,
+ * which provide its template. Rendered on the index pages when "sylius_admin_ui.grid.live" is enabled.
+ * The grid, the resource and the section are given by the page, and the user cannot change them.
+ *
+ * @experimental
  */
-// bin/switch-admin-ui rewrites the template namespace for the Shadcn demo (both admin UIs have this template)
-#[AsLiveComponent(name: 'app_admin_grid', template: '@SyliusBootstrapAdminUi/shared/components/grid/data_table.html.twig')]
-final class AdminGridComponent
+final class GridComponent
 {
     use ComponentWithGridTrait;
     use DefaultActionTrait;
 
     #[LiveProp]
-    public string $gridCode;
+    public string $gridName;
 
     #[LiveProp]
     public string $resourceAlias;
@@ -52,7 +52,7 @@ final class AdminGridComponent
 
     protected function getGridName(): string
     {
-        return $this->gridCode;
+        return $this->gridName;
     }
 
     /**

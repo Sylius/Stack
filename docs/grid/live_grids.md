@@ -17,10 +17,73 @@ Both admin UIs ship a template that renders it as the data table of their index 
 
 | Admin UI                                    | Template                                                              |
 |---------------------------------------------|-----------------------------------------------------------------------|
-| [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md) | `@SyliusBootstrapAdminUi/shared/components/grid/data_table.html.twig` |
 | [Shadcn Admin UI](../shadcn-admin-ui/getting-started.md)       | `@SyliusShadcnAdminUi/shared/components/grid/data_table.html.twig`    |
+| [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md) | `@SyliusBootstrapAdminUi/shared/components/grid/data_table.html.twig` |
+
+## Rendering the index pages with live grids
+
+Enable the `grid.live` option of Admin UI to render the grids of all the index pages as live grids:
+
+```yaml
+# config/packages/sylius_admin_ui.yaml
+sylius_admin_ui:
+    grid:
+        live: true # disabled by default
+```
+
+It requires [Symfony UX Live Component](https://symfony.com/bundles/ux-live-component/current/index.html):
+
+```shell
+composer require symfony/ux-live-component
+```
+
+The index pages then render the `sylius_admin_ui:grid` live component, provided by both admin UIs, in place of the
+`filters` and `data_table` hookables of the `sylius_admin.common.index.content.grid` hook. The component renders its
+own filters. When there is no item and no criteria, the `no_results` hook is rendered as on a regular index page.
+
+The index template gives a `live_grid` flag to the hooks, and the conditions of the grid hookables switch between the
+regular and the live ones. To keep the regular grid on the index page of one resource, set the flag to `false` in the
+context of its `grid` hookable:
+
+```php
+// config/packages/sylius_twig_hooks.php
+return static function (ContainerConfigurator $container): void {
+    $container->extension('sylius_twig_hooks', [
+        'hooks' => [
+            'sylius_admin.book.index.content' => [
+                'grid' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/index/content/grid.html.twig',
+                    'context' => ['live_grid' => false],
+                ],
+            ],
+        ],
+    ]);
+};
+```
+
+{% hint style="info" %}
+A hookable defined for one resource replaces the `condition` of the common one too. When overriding the `filters`,
+`data_table`, `live_data_table` or `no_data_block` hookable of one resource, repeat its condition, e.g.
+`"@=not (_context.has('live_grid') and _context.live_grid)"` for `data_table`, or it is rendered next to the live grid.
+{% endhint %}
+
+The component can also be rendered by your own templates, e.g. in a custom index page:
+
+```twig
+{{ component('sylius_admin_ui:grid', {
+    gridName: 'app_book',
+    resourceAlias: 'app.book',
+    section: 'admin',
+}) }}
+```
+
+`gridName` is the name of the grid (its class name for a grid class, or its code), `resourceAlias` the alias of the
+resource and `section` the section of its routes (e.g. `admin` for `app_admin_book_update`). It accepts the props
+described in [Rendering the component](#rendering-the-component) too.
 
 ## Creating the component
+
+To render a grid with another template or another grid context, create your own component.
 
 ```php
 use Sylius\Component\Grid\Definition\Grid;
@@ -33,7 +96,7 @@ use Sylius\Resource\Metadata\RegistryInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-#[AsLiveComponent(name: 'app_book_grid', template: '@SyliusBootstrapAdminUi/shared/components/grid/data_table.html.twig')]
+#[AsLiveComponent(name: 'app_book_grid', template: '@SyliusShadcnAdminUi/shared/components/grid/data_table.html.twig')]
 final class BookGridComponent
 {
     use ComponentWithGridTrait;
@@ -96,7 +159,7 @@ The template gets the `grid` view, the `fields` (the enabled fields, without the
 enabled filters, without the fixed ones) of the component. `this.hasActiveCriteria` tells whether a filter has a
 value.
 
-The macros of both admin UIs have the same signatures, under `@SyliusBootstrapAdminUi` or `@SyliusShadcnAdminUi`.
+The macros of both admin UIs have the same signatures, under `@SyliusShadcnAdminUi` or `@SyliusBootstrapAdminUi`.
 Their `live` argument renders buttons dispatching the component actions instead of links:
 
 | Macro                                                                    | Template                         | Live action     |
