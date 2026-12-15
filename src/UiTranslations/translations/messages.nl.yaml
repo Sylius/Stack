@@ -37,7 +37,9 @@ sylius:
         login: Inloggen
         login_to_your_account: 'Inloggen op jouw account'
         logout: Uitloggen
+        more: 'Meer'
         new: Nieuw
+        next: 'Volgende'
         no_label: Nee
         no_results: Geen resultaten gevonden
         no_results_adjust_your_search: 'Stel je zoekopdracht bij en probeer opnieuw'
@@ -46,12 +48,16 @@ sylius:
         not_equal: 'Niet gelijk aan'
         not_in: 'Niet in'
         pagination:
+            label: 'Paginering'
             number_of_results: 'Toont %from% tot %to% van %total% resultaat|Toont %from% tot %to% van %total% resultaten'
+            results_per_page: 'Resultaten per pagina'
+        previous: 'Vorige'
         report_it: 'Meld het'
         reset: Resetten
         search: Zoeken
         search_menu: 'Zoek in menu'
         see_issue: 'Bekijk probleem'
+        select: 'Selecteren'
         source_code: 'Broncode'
         show: Tonen
         starts_with: 'Begint met'
