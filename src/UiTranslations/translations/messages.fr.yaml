@@ -40,7 +40,9 @@ sylius:
         login: 'Connexion'
         login_to_your_account: 'Connexion à votre compte'
         logout: 'Déconnexion'
+        more: 'Plus'
         new: 'Nouveau'
+        next: 'Suivant'
         no_label: 'Non'
         no_results: 'Aucun résultat'
         no_results_adjust_your_search: 'Modifier votre recherche et réessayer'
@@ -49,12 +51,16 @@ sylius:
         not_equal: 'Différent de'
         not_in: 'Pas dans'
         pagination:
+            label: 'Pagination'
             number_of_results: 'Affichage de %from% à %to% sur %total% élément|Affichage de %from% à %to% sur %total% éléments'
+            results_per_page: 'Résultats par page'
+        previous: 'Précédent'
         report_it: Signalez le
         reset: 'Réinitialiser'
         search: 'Rechercher'
         search_menu: 'Recherche menu'
         see_issue: Vous avez trouvé un bug
+        select: 'Sélectionner'
         show: 'Afficher'
         source_code: Code source
         starts_with: 'Commence par'
