@@ -62,6 +62,7 @@ sylius:
         unable_to_copy_to_clipboard: 'Kopieren in die Zwischenablage nicht möglich'
         update: 'Aktualisieren'
         value: 'Wert'
+        view_documentation: 'Dokumentation anzeigen'
         warning: 'Warnung'
         yes_label: 'Ja'
 
