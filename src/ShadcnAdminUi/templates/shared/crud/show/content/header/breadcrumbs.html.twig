@@ -1,7 +1,7 @@
 {% from '@SyliusShadcnAdminUi/shared/helper/breadcrumbs.html.twig' import breadcrumbs %}
 
 {% set configuration = hookable_metadata.context.configuration|default(null) %}
-{% set resource = hookable_metadata.context.resource|default(null) %}
+{% set resource = hookable_metadata.context.resource ?? null %}
 {% set metadata = hookable_metadata.context.metadata|default(null) %}
 
 {% if configuration and metadata %}
