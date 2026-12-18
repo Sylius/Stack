@@ -10,6 +10,7 @@
         "sylius/resource-bundle": "^1.15@alpha",
         "sylius/twig-extra": "^0.16",
         "sylius/twig-hooks": "^0.16",
+        "sylius/ui-translations": "^0.16",
         "symfony/asset": "^6.4 || ^7.4 || ^8.0",
         "symfony/http-kernel": "^6.4 || ^7.4 || ^8.0",
         "symfony/http-client": "^6.4 || ^7.4 || ^8.0",
