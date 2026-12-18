@@ -63,5 +63,6 @@ sylius:
         update: 'Zaktualizuj'
         update_cart: 'Aktualizuj koszyk'
         value: 'Wartość'
+        view_documentation: 'Zobacz dokumentację'
         warning: 'Ostrzeżenie'
         yes_label: 'Tak'
