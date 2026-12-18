@@ -8,14 +8,15 @@
         button: {},
         class: null,
         content: null,
-        customTrigger: null,
+        custom_trigger: null,
         direction: 'down',
     }|merge(params) %}
+    {% set custom_trigger = params.custom_trigger ?? params.customTrigger ?? null %}
 
     <twig:shadcn:DropdownMenu :id="params.id" :align="params.direction == 'down-end' ? 'end' : 'start'">
         <twig:shadcn:DropdownMenu:Trigger>
-            {% if params.customTrigger %}
-                <div role="button" tabindex="0" {{ html_attr(dropdown_menu_trigger_attrs, {'data-action': 'keydown.enter->shadcn--dropdown-menu#toggle keydown.space->shadcn--dropdown-menu#onTriggerKeydown:prevent keyup.space->shadcn--dropdown-menu#toggle'|html_attr_type('sst')}) }}>{{ params.customTrigger }}</div>
+            {% if custom_trigger %}
+                <div role="button" tabindex="0" {{ html_attr(dropdown_menu_trigger_attrs, {'data-action': 'keydown.enter->shadcn--dropdown-menu#toggle keydown.space->shadcn--dropdown-menu#onTriggerKeydown:prevent keyup.space->shadcn--dropdown-menu#toggle'|html_attr_type('sst')}) }}>{{ custom_trigger }}</div>
             {% else %}
                 {# Every button.default() option works here (disabled, icon_only, size, variant...), as in BootstrapAdminUi. #}
                 {% import '@SyliusShadcnAdminUi/shared/helper/button.html.twig' as button %}
@@ -37,7 +38,7 @@
 {% macro list(params, items) %}
     {% set content %}
         {% for item in items %}
-            {% set item = {type: null, class: null, icon: null}|merge(item) %}
+            {% set item = {type: null, class: null, icon: null, attributes: {}}|merge(item) %}
             {% if item.type == 'header' %}
                 <twig:shadcn:DropdownMenu:Label>{{ item.title|trans }}</twig:shadcn:DropdownMenu:Label>
             {% elseif item.type == 'divider' %}
@@ -45,7 +46,7 @@
             {% else %}
                 {% set title = item.title|trans %}
                 {% set icon = item.icon ? ux_icon(item.icon, {'aria-hidden': 'true'}) : '' %}
-                {{ _self.item({href: item.url|default(null), class: item.class}|merge(sylius_test_form_attribute('user-dropdown-item', title).attr|default({})), icon ~ (title|e)) }}
+                {{ _self.item({href: item.url|default(null), class: item.class}|merge(item.attributes|filter((value, name) => name not in ['class', 'href']))|merge(sylius_test_form_attribute('user-dropdown-item', item.title|trans({}, null, 'en_US')).attr|default({})), icon ~ (title|e)) }}
             {% endif %}
         {% endfor %}
     {% endset %}
