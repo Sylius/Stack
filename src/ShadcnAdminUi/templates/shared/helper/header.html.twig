@@ -1,4 +1,4 @@
-{% macro default(level, header, icon, subheader) %}
+{% macro default(level, header, icon, subheader, after_header = null) %}
     <div class="flex min-w-0 items-center gap-3">
         {% if icon %}
             <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground" {{ sylius_test_html_attribute('icon', icon) }}>
@@ -6,9 +6,19 @@
             </div>
         {% endif %}
         <div class="flex min-w-0 flex-col gap-1">
-            <h{{ level }} class="truncate text-2xl font-semibold tracking-tight" {{ sylius_test_html_attribute('page-title') }}>
-                {{ header }}
-            </h{{ level }}>
+            {% set title %}
+                <h{{ level }} class="min-w-0 truncate text-2xl font-semibold tracking-tight" {{ sylius_test_html_attribute('page-title') }}>
+                    {{ header }}
+                </h{{ level }}>
+            {% endset %}
+            {% if after_header %}
+                <div class="flex min-w-0 items-center gap-2">
+                    {{ title }}
+                    {{ after_header }}
+                </div>
+            {% else %}
+                {{ title }}
+            {% endif %}
             {% if subheader %}
                 <p class="text-sm text-muted-foreground" {{ sylius_test_html_attribute('subheader') }}>{{ subheader }}</p>
             {% endif %}
@@ -16,6 +26,6 @@
     </div>
 {% endmacro %}
 
-{% macro h1(header, icon, subheader) %}
-    {{ _self.default(1, header, icon, subheader) }}
+{% macro h1(header, icon, subheader, after_header = null) %}
+    {{ _self.default(1, header, icon, subheader, after_header) }}
 {% endmacro %}
