@@ -145,4 +145,32 @@ final class DropdownMacroTest extends KernelTestCase
         self::assertContains('keydown.space->shadcn--dropdown-menu#onTriggerKeydown:prevent', $actions);
         self::assertContains('keyup.space->shadcn--dropdown-menu#toggle', $actions);
     }
+
+    public function testTheCustomTriggerIsAlsoAcceptedUnderItsSnakeCaseName(): void
+    {
+        $crawler = $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.default({id: 'row', custom_trigger: 'More'}) }}
+            TWIG);
+
+        self::assertSame('More', trim($crawler->filter('#dropdown-menu-row-trigger')->text()));
+    }
+
+    public function testListRendersTheAttributesOfTheItems(): void
+    {
+        $crawler = $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.list({id: 'user'}, [
+                {title: 'Documentation', url: 'https://docs.example.com', attributes: {target: '_blank', rel: 'noopener', download: true, hidden: false, title: null, class: 'other', href: '/other'}},
+            ]) }}
+            TWIG);
+
+        $link = $crawler->filter('a[role="menuitem"][href="https://docs.example.com"]');
+        self::assertSame('_blank', $link->attr('target'));
+        self::assertSame('noopener', $link->attr('rel'));
+        self::assertNotNull($link->attr('download'));
+        self::assertNull($link->attr('hidden'));
+        self::assertNull($link->attr('title'));
+        self::assertStringNotContainsString('other', (string) $link->attr('class'));
+    }
 }
