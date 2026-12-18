@@ -49,6 +49,17 @@ final class AccordionTest extends KernelTestCase
         self::assertSame('Name', trim($crawler->filter('#english > div')->text()));
     }
 
+    public function testItRendersTheGivenId(): void
+    {
+        $crawler = $this->render(<<<'TWIG'
+            {% from '@SyliusBootstrapAdminUi/shared/helper/accordion.html.twig' import accordion %}
+            {{ accordion([{id: 'english', title: 'English', content: 'Name'}], false, true, false, 'translations') }}
+            TWIG);
+
+        self::assertCount(1, $crawler->filter('div#translations.accordion'));
+        self::assertSame('#translations', $crawler->filter('#english')->attr('data-bs-parent'));
+    }
+
     private function render(string $template): Crawler
     {
         /** @var Environment $twig */
