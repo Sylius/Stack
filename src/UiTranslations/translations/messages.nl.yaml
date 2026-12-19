@@ -65,6 +65,6 @@ sylius:
         toggle_theme: 'Thema wisselen'
         update: Bijwerken
         value: Waarde
-        view_documentation: Documentatie bekijken
+        view_documentation: 'Documentatie bekijken'
         warning: Waarschuwing
         yes_label: Ja
