@@ -95,6 +95,7 @@ final class DemoApplicationTest extends WebTestCase
         self::assertStringContainsString('data-slot="badge"', $html);
         self::assertStringContainsString('Science-fiction', $html);
         self::assertSelectorExists('[data-slot="dropdown-menu-content"] [data-controller="admin--grid-row-menu"] [title]');
+        self::assertSelectorExists('[data-test-documentation-link][href="https://example.com/docs/books"][target="_blank"]');
     }
 
     public function testTheBookShowPageRendersTheDetailsHook(): void
