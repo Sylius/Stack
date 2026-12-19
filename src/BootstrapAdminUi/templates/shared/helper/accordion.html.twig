@@ -1,4 +1,5 @@
-{% macro accordion(items, open = false, auto_close = null, flush = false) %}
+{% macro accordion(items, open = false, auto_close = null, flush = false, id = null) %}
+    {% import '@SyliusBootstrapAdminUi/shared/helper/_attributes.html.twig' as html %}
     {% set auto_close = auto_close|default(true) %}
     {% set id = id|default(random()) %}
 
@@ -8,17 +9,20 @@
                 'open': open,
                 'flag': null,
                 'icon': null,
+                'attr': {},
+                'body_attr': {},
             }|merge(item) %}
             {% set item_id = item.id|default('collapse' ~ loop.index) %}
 
             <div class="accordion-item">
                 <h2 class="accordion-header">
-                    <button class="accordion-button {{ item.open == true ? '' : 'collapsed' }}"
+                    <button class="accordion-button {{ item.open == true ? '' : 'collapsed' }}{{ item.attr.class is defined ? ' ' ~ item.attr.class }}"
                             type="button"
                             data-bs-toggle="collapse"
                             data-bs-target="#{{ item_id }}"
                             aria-expanded="{{ item.open == true ? 'true' : 'false' }}"
-                            aria-controls="{{ item_id }}">
+                            aria-controls="{{ item_id }}"
+                            {{- html.render(item.attr|filter((value, name) => name != 'class')) }}>
 
                         <span class="d-flex gap-2">
                             {% if item.flag %}
@@ -35,7 +39,8 @@
                      class="accordion-collapse collapse {{ item.open == true ? 'show' : '' }}"
                      {% if auto_close == true %}data-bs-parent="#{{ id }}"{% endif %}>
 
-                    <div class="accordion-body">
+                    <div class="accordion-body{{ item.body_attr.class is defined ? ' ' ~ item.body_attr.class }}"
+                        {{- html.render(item.body_attr|filter((value, name) => name != 'class')) }}>
                         {{ item.content|default('Content') }}
                     </div>
                 </div>
