@@ -5,16 +5,18 @@
         button: {},
         class: null,
         content: null,
-        customTrigger: null,
+        custom_trigger: null,
         direction: 'down'
     }|merge(params) %}
+
+    {% set custom_trigger = params.custom_trigger ?? params.customTrigger ?? null %}
 
     {% if params.direction == 'down' %}{% set drop = '' %}{% endif %}
     {% if params.direction == 'down-end' %}{% set drop = ' dropdown-menu-end' %}{% endif %}
 
     <div class="dropdown">
-        {% if params.customTrigger %}
-            <div data-bs-toggle="dropdown">{{ params.customTrigger }}</div>
+        {% if custom_trigger %}
+            <div data-bs-toggle="dropdown">{{ custom_trigger }}</div>
         {% else %}
             {{ button.default(params.button|merge({ dropdown: true })) }}
         {% endif %}
@@ -31,7 +33,8 @@
             {% set item = {
                 type: null,
                 class: null,
-                icon: null
+                icon: null,
+                attributes: {}
             }|merge(item) %}
 
             {% if item.type == 'header' %}
@@ -40,7 +43,13 @@
                 <hr class="dropdown-divider">
             {% else %}
                 {% set extra_class = item.class ? ' ' ~ item.class %}
-                <a class="dropdown-item{{ item.class ? extra_class }}" href="{{ item.url }}" {{ sylius_test_html_attribute('user-dropdown-item', item.title|trans) }}>
+                <a class="dropdown-item{{ item.class ? extra_class }}" href="{{ item.url }}" {{ sylius_test_html_attribute('user-dropdown-item', item.title|trans({}, null, 'en_US')) }}
+                    {%- for name, value in item.attributes|filter((value, name) => name not in ['class', 'href']) -%}
+                        {%- if value is same as(true) %} {{ name|e('html_attr') }}
+                        {%- elseif value is not same as(false) and value is not null %} {{ name|e('html_attr') }}="{{ value }}"
+                        {%- endif -%}
+                    {%- endfor -%}
+                >
                     {{ item.icon ? ux_icon(item.icon, {'class': 'icon dropdown-item-icon ' ~ extra_class }) }}
                     {{ item.title|trans }}
                 </a>
