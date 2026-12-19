@@ -340,3 +340,5 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 {% endcode %}
 {% endtab %}
 {% endtabs %}
+
+With Bootstrap Admin UI, use the `@SyliusBootstrapAdminUi/shared/crud/common/content/header/title_block/title.html.twig` template.
