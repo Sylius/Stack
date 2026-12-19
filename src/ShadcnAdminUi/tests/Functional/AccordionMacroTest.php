@@ -74,4 +74,35 @@ final class AccordionMacroTest extends KernelTestCase
         self::assertNull($crawler->filter('[data-slot="card"]')->attr('data-controller'));
         self::assertCount(2, $crawler->filter('button[aria-expanded="true"]'));
     }
+
+    public function testItRendersTheAttributesOfTheToggleAndOfTheBody(): void
+    {
+        $crawler = $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/accordion.html.twig' as accordion %}
+            {{ accordion.accordion([{
+                id: 'english',
+                title: 'English',
+                content: 'Name',
+                attr: {class: 'font-bold', 'data-test-locale': 'en_US'},
+                body_attr: {class: 'grid', 'data-test-body': ''},
+            }]) }}
+            TWIG);
+
+        $trigger = $crawler->filter('button[data-shadcn--collapsible-target="trigger"]');
+        self::assertStringEndsWith('hover:bg-muted/50 font-bold', (string) $trigger->attr('class'));
+        self::assertSame('en_US', $trigger->attr('data-test-locale'));
+        self::assertSame('px-4 pb-4 grid', $crawler->filter('#english')->attr('class'));
+        self::assertSame('', $crawler->filter('#english')->attr('data-test-body'));
+    }
+
+    public function testItRendersTheGivenId(): void
+    {
+        $crawler = $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/accordion.html.twig' as accordion %}
+            {{ accordion.accordion([{title: 'English', content: 'Name'}], false, true, false, 'translations') }}
+            TWIG);
+
+        self::assertSame('card', $crawler->filter('#translations')->attr('data-slot'));
+        self::assertSame('translations-1', $crawler->filter('button[data-shadcn--collapsible-target="trigger"]')->attr('aria-controls'));
+    }
 }
