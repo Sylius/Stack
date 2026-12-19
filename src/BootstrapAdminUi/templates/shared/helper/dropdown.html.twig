@@ -34,7 +34,7 @@
                 type: null,
                 class: null,
                 icon: null,
-                attributes: {}
+                attr: {}
             }|merge(item) %}
 
             {% if item.type == 'header' %}
@@ -44,7 +44,7 @@
             {% else %}
                 {% set extra_class = item.class ? ' ' ~ item.class %}
                 <a class="dropdown-item{{ item.class ? extra_class }}" href="{{ item.url }}" {{ sylius_test_html_attribute('user-dropdown-item', item.title|trans({}, null, 'en_US')) }}
-                    {%- for name, value in item.attributes|filter((value, name) => name not in ['class', 'href']) -%}
+                    {%- for name, value in item.attr|default({})|filter((value, name) => name not in ['class', 'href']) -%}
                         {%- if value is same as(true) %} {{ name|e('html_attr') }}
                         {%- elseif value is not same as(false) and value is not null %} {{ name|e('html_attr') }}="{{ value }}"
                         {%- endif -%}

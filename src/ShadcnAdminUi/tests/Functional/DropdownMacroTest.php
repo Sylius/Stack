@@ -161,7 +161,7 @@ final class DropdownMacroTest extends KernelTestCase
         $crawler = $this->crawl(<<<'TWIG'
             {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
             {{ dropdown.list({id: 'user'}, [
-                {title: 'Documentation', url: 'https://docs.example.com', attributes: {target: '_blank', rel: 'noopener', download: true, hidden: false, title: null, class: 'other', href: '/other'}},
+                {title: 'Documentation', url: 'https://docs.example.com', attr: {target: '_blank', rel: 'noopener', download: true, hidden: false, title: null, as: 'button', class: 'other', href: '/other'}},
             ]) }}
             TWIG);
 
@@ -172,5 +172,27 @@ final class DropdownMacroTest extends KernelTestCase
         self::assertNull($link->attr('hidden'));
         self::assertNull($link->attr('title'));
         self::assertStringNotContainsString('other', (string) $link->attr('class'));
+    }
+
+    public function testListRendersAnItemWhoseAttributesAreNull(): void
+    {
+        $crawler = $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.list({id: 'user'}, [{title: 'Documentation', url: 'https://docs.example.com', attr: null}]) }}
+            TWIG);
+
+        self::assertCount(1, $crawler->filter('a[role="menuitem"][href="https://docs.example.com"]'));
+    }
+
+    public function testListGivesTheItemsTheirEnglishTitleAsTestAttribute(): void
+    {
+        $crawler = $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.list({id: 'user'}, [{title: 'sylius.ui.logout', url: '/logout'}]) }}
+            TWIG);
+
+        $link = $crawler->filter('a[role="menuitem"][href="/logout"]');
+        self::assertSame('Déconnexion', trim($link->text()));
+        self::assertSame('Logout', $link->attr('data-test-user-dropdown-item'));
     }
 }

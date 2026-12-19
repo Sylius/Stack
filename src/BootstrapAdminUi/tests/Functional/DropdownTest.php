@@ -44,7 +44,7 @@ final class DropdownTest extends KernelTestCase
         $crawler = $this->render(<<<'TWIG'
             {% import '@SyliusBootstrapAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
             {{ dropdown.list({}, [
-                {title: 'Documentation', url: 'https://docs.example.com', attributes: {target: '_blank', rel: 'noopener', download: true, hidden: false, title: null, class: 'other', href: '/other'}},
+                {title: 'Documentation', url: 'https://docs.example.com', attr: {target: '_blank', rel: 'noopener', download: true, hidden: false, title: null, class: 'other', href: '/other'}},
             ]) }}
             TWIG);
 
@@ -55,6 +55,16 @@ final class DropdownTest extends KernelTestCase
         self::assertNull($link->attr('hidden'));
         self::assertNull($link->attr('title'));
         self::assertStringNotContainsString('other', (string) $link->attr('class'));
+    }
+
+    public function testItRendersAListItemWhoseAttributesAreNull(): void
+    {
+        $crawler = $this->render(<<<'TWIG'
+            {% import '@SyliusBootstrapAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.list({}, [{title: 'Documentation', url: 'https://docs.example.com', attr: null}]) }}
+            TWIG);
+
+        self::assertCount(1, $crawler->filter('a.dropdown-item[href="https://docs.example.com"]'));
     }
 
     private function render(string $template): Crawler
