@@ -45,6 +45,11 @@ final class BookResource implements ResourceInterface
         return new self(bin2hex(random_bytes(8)));
     }
 
+    public function __toString(): string
+    {
+        return (string) $this->name;
+    }
+
     public function getId(): ?string
     {
         return $this->id;
