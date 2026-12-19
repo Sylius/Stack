@@ -29,6 +29,14 @@ final class ConfirmationModalComponentTest extends KernelTestCase
         self::assertSame('shadcn--alert-dialog#close', $crawler->filter(self::FOOTER_BUTTONS)->attr('data-action'));
     }
 
+    public function testItRendersTheTestAttributeOnTheDialog(): void
+    {
+        $crawler = $this->crawl('<twig:sylius_shadcn_admin_ui:confirmation_modal type="archive" />');
+
+        self::assertCount(1, $crawler->filter('[data-test-modal]'));
+        self::assertCount(1, $crawler->filter('dialog[data-test-modal="archive"]'));
+    }
+
     public function testItRendersAConfirmButtonThatClosesTheDialogBeforeItsOwnAction(): void
     {
         $crawler = $this->crawl(<<<'TWIG'
