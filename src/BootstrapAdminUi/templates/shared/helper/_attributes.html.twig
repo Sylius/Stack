@@ -1,10 +1,10 @@
 {% macro render(attr) -%}
-    {%- for attrname, attrvalue in attr|default({}) -%}
+    {%- for attr_name, attr_value in attr|default({}) -%}
         {{- " " -}}
-        {%- if attrvalue is same as(true) -%}
-            {{- attrname }}="{{ attrname }}"
-        {%- elseif attrvalue is not same as(false) and attrvalue is not null -%}
-            {{- attrname }}="{{ attrvalue }}"
+        {%- if attr_value is same as(true) -%}
+            {{- attr_name }}="{{ attr_name }}"
+        {%- elseif attr_value is not same as(false) and attr_value is not null -%}
+            {{- attr_name }}="{{ attr_value }}"
         {%- endif -%}
     {%- endfor -%}
 {%- endmacro %}
