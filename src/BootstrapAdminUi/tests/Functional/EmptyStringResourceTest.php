@@ -24,5 +24,6 @@ final class EmptyStringResourceTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.breadcrumb-item.active', 'untitled');
+        $this->assertSelectorTextSame('[data-test-form-resource]', 'untitled');
     }
 }

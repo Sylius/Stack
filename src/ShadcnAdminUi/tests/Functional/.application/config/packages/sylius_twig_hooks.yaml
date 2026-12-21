@@ -49,3 +49,6 @@ sylius_twig_hooks:
                 template: '@SyliusShadcnAdminUi/shared/crud/update/content/header/breadcrumbs.html.twig'
                 configuration:
                     rendered_field: title
+        'sylius_admin.book.update.content.form':
+            resource:
+                template: 'admin/book/update/form_resource.html.twig'

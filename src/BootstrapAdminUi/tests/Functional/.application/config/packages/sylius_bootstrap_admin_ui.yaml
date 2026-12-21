@@ -13,3 +13,6 @@ sylius_twig_hooks:
                 component: 'sylius_bootstrap_admin_ui:copyable'
                 props:
                     value: '@=_context.value'
+        'sylius_admin.book.update.content.form':
+            resource:
+                template: 'book/form/resource.html.twig'

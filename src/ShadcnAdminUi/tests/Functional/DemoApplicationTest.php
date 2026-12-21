@@ -155,6 +155,7 @@ final class DemoApplicationTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-slot="breadcrumb"]', (string) $book->getId());
+        self::assertSelectorTextSame('[data-test-form-resource]', (string) $book->getId());
     }
 
     private function logIn(): void
