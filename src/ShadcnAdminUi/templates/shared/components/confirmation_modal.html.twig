@@ -14,11 +14,12 @@
 {% set modal_id = modal_id ?? ('confirmation-modal-' ~ random()) %}
 {% set trigger_attributes %}data-shadcn--alert-dialog-target="trigger" data-action="click->shadcn--alert-dialog#open" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{ modal_id }}"{% endset %}
 
-<div {{ attributes.defaults({class: 'inline-flex', 'data-controller': 'shadcn--alert-dialog'}) }} {{ sylius_test_html_attribute('modal', type) }}>
+<div {{ attributes.defaults({class: 'inline-flex', 'data-controller': 'shadcn--alert-dialog'}) }}>
     {% block trigger %}{% endblock %}
 
     <dialog
         id="{{ modal_id }}"
+        {{ sylius_test_html_attribute('modal', type) }}
         aria-labelledby="{{ modal_id }}-title"
         data-size="{{ size }}"
         data-slot="alert-dialog-content"
