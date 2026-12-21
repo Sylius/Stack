@@ -33,7 +33,7 @@
                         href="{{ menu_item.url }}"
                         variant="{{ menu_item.variant }}"
                         class="{{ menu_item.class }}"
-                        {{ ...menu_item.attr|default({})|filter((value, name) => name not in ['as', 'class', 'href']) }}
+                        {{ ...menu_item.attr|default({})|filter((value, name) => value is not null and name not in ['as', 'class', 'href']) }}
                         {{ ...sylius_test_form_attribute('user-dropdown-item', menu_item.title|trans({}, null, 'en_US')).attr|default({}) }}
                     >
                         {% if menu_item.icon %}<twig:ux:icon name="{{ menu_item.icon }}" />{% endif %}

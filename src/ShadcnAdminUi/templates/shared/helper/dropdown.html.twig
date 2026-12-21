@@ -49,7 +49,7 @@
             {% else %}
                 {% set title = item.title|trans %}
                 {% set icon = item.icon ? ux_icon(item.icon, {'aria-hidden': 'true'}) : '' %}
-                {{ _self.item({href: item.url|default(null), class: item.class}|merge(item.attr|default({})|filter((value, name) => name not in ['as', 'class', 'href']))|merge(sylius_test_form_attribute('user-dropdown-item', item.title|trans({}, null, 'en_US')).attr|default({})), icon ~ (title|e), item.variant) }}
+                {{ _self.item({href: item.url|default(null), class: item.class}|merge(item.attr|default({})|filter((value, name) => value is not null and name not in ['as', 'class', 'href']))|merge(sylius_test_form_attribute('user-dropdown-item', item.title|trans({}, null, 'en_US')).attr|default({})), icon ~ (title|e), item.variant) }}
             {% endif %}
         {% endfor %}
     {% endset %}

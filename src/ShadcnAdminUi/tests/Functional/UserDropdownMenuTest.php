@@ -35,7 +35,7 @@ final class UserDropdownMenuTest extends KernelTestCase
             public function getMenuItems(): array
             {
                 return [
-                    ['title' => 'Documentation', 'url' => 'https://docs.example.com', 'attr' => ['target' => '_blank', 'rel' => 'noopener', 'as' => 'button', 'class' => 'other', 'href' => '/other']],
+                    ['title' => 'Documentation', 'url' => 'https://docs.example.com', 'attr' => ['target' => '_blank', 'rel' => 'noopener', 'title' => null, 'as' => 'button', 'class' => 'other', 'href' => '/other']],
                     ['title' => 'Slack', 'url' => 'https://slack.example.com', 'attr' => null],
                 ];
             }
@@ -58,6 +58,7 @@ final class UserDropdownMenuTest extends KernelTestCase
         $documentation = $crawler->filter('a[role="menuitem"][href="https://docs.example.com"]');
         self::assertSame('_blank', $documentation->attr('target'));
         self::assertSame('noopener', $documentation->attr('rel'));
+        self::assertNull($documentation->attr('title'));
         self::assertStringNotContainsString('other', (string) $documentation->attr('class'));
         self::assertCount(1, $crawler->filter('a[role="menuitem"][href="https://slack.example.com"]'));
     }
