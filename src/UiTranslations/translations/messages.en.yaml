@@ -69,6 +69,6 @@ sylius:
         unable_to_copy_to_clipboard: Unable to copy to clipboard
         update: Update
         value: Value
-        view_documentation: 'View documentation'
+        view_documentation: View documentation
         warning: Warning
         yes_label: Yes

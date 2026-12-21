@@ -293,7 +293,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
 To add a link to your documentation next to the title of an index page, set the `documentation_url` option with Twig hooks configuration. The link opens in a new tab.
 
-See the [previous section](#adding-an-icon) to see how to search for the title block.
+See the [Adding an icon](#adding-an-icon) section to see how to search for the title block.
 
 Here's an example to link the speaker list to its documentation.
 
