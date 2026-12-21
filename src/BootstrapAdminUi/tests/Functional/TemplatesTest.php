@@ -33,6 +33,7 @@ final class TemplatesTest extends WebTestCase
         $this->assertSelectorTextContains('title', 'app.ui.books | Sylius');
         $this->assertSelectorTextContains('tr.item:first-child[data-test-resource-id]', 'The Shining');
         $this->assertSelectorTextContains('tr.item:last-child[data-test-resource-id]', 'Carrie');
+        $this->assertSelectorExists('[data-test-documentation-link][href="https://example.com/docs/books"][target="_blank"]');
 
         // Test the translation domain on menu
         $this->assertAnySelectorTextSame('.nav-link-title', 'Dashboard'); // with "messages" domain

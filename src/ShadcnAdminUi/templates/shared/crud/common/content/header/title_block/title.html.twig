@@ -9,8 +9,26 @@
 
 {% set icon = hookable_metadata.configuration.icon|default(null) %}
 {% set subheader = hookable_metadata.configuration.subheader|default(null) %}
+{% set documentation_url = hookable_metadata.configuration.documentation_url|default(null) %}
 {% set test_attribute = hookable_metadata.configuration.sylius_test_html_attribute is defined ? sylius_test_html_attribute(hookable_metadata.configuration.sylius_test_html_attribute) : null %}
 
+{% set documentation_link = null %}
+{% if documentation_url %}
+    {% set documentation_link %}
+        <a
+            href="{{ documentation_url }}"
+            class="inline-flex shrink-0 items-center text-muted-foreground hover:text-foreground"
+            target="_blank"
+            rel="noopener noreferrer"
+            {{ sylius_test_html_attribute('documentation-link') }}
+            title="{{ 'sylius.ui.view_documentation'|trans }}"
+        >
+            {{ ux_icon('lucide:external-link', {class: 'size-4', 'aria-hidden': 'true'}) }}
+            <span class="sr-only">{{ 'sylius.ui.view_documentation'|trans }}</span>
+        </a>
+    {% endset %}
+{% endif %}
+
 <div class="min-w-0 flex-1" {{ test_attribute }}>
-    {{ header.h1(header|trans, icon, subheader|trans) }}
+    {{ header.h1(header|trans, icon, subheader|trans, documentation_link) }}
 </div>

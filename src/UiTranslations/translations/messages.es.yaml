@@ -57,5 +57,6 @@ sylius:
         unable_to_copy_to_clipboard: 'No se pudo copiar al portapapeles'
         update: 'Actualizar'
         value: 'Valor'
+        view_documentation: 'Ver documentación'
         warning: 'Advertencia'
         yes_label: 'Sí'

@@ -36,6 +36,11 @@ sylius_twig_hooks:
         # "book" resource: the sylius_admin.book.* hooks complete or override
         # the common sylius_admin.common.* hooks provided by the theme.
         # To override an existing hookable, reuse its template (see sylius:debug:twig-hooks).
+        'sylius_admin.book.index.content.header.title_block':
+            title:
+                template: '@SyliusShadcnAdminUi/shared/crud/common/content/header/title_block/title.html.twig'
+                configuration:
+                    documentation_url: 'https://example.com/docs/books'
         'sylius_admin.book.show.content':
             details:
                 template: 'admin/book/show/details.html.twig'
