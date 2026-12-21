@@ -1,4 +1,4 @@
-{% macro accordion(items, open = false, auto_close = null, flush = false) %}
+{% macro accordion(items, open = false, auto_close = null, flush = false, id = null) %}
     {% set auto_close = auto_close|default(true) %}
     {% set id = id|default(random()) %}
 
@@ -8,17 +8,20 @@
                 'open': open,
                 'flag': null,
                 'icon': null,
+                'attr': {},
+                'body_attr': {},
             }|merge(item) %}
             {% set item_id = item.id|default('collapse' ~ loop.index) %}
 
             <div class="accordion-item">
                 <h2 class="accordion-header">
-                    <button class="accordion-button {{ item.open == true ? '' : 'collapsed' }}"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#{{ item_id }}"
-                            aria-expanded="{{ item.open == true ? 'true' : 'false' }}"
-                            aria-controls="{{ item_id }}">
+                    <button {{ html_attr({
+                        type: 'button',
+                        'data-bs-toggle': 'collapse',
+                        'data-bs-target': '#' ~ item_id,
+                        'aria-expanded': item.open == true ? 'true' : 'false',
+                        'aria-controls': item_id,
+                    }, item.attr, {class: html_classes('accordion-button', {collapsed: item.open != true}, item.attr.class|default(''))}) }}>
 
                         <span class="d-flex gap-2">
                             {% if item.flag %}
@@ -35,7 +38,7 @@
                      class="accordion-collapse collapse {{ item.open == true ? 'show' : '' }}"
                      {% if auto_close == true %}data-bs-parent="#{{ id }}"{% endif %}>
 
-                    <div class="accordion-body">
+                    <div {{ html_attr(item.body_attr, {class: html_classes('accordion-body', item.body_attr.class|default(''))}) }}>
                         {{ item.content|default('Content') }}
                     </div>
                 </div>
