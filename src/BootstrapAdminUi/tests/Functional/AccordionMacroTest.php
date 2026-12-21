@@ -49,6 +49,16 @@ final class AccordionMacroTest extends KernelTestCase
         self::assertSame('Name', trim($crawler->filter('#english > div')->text()));
     }
 
+    public function testItRendersTheChevronOfTheToggle(): void
+    {
+        $crawler = $this->render(<<<'TWIG'
+            {% from '@SyliusBootstrapAdminUi/shared/helper/accordion.html.twig' import accordion %}
+            {{ accordion([{id: 'english', title: 'English', content: 'Name'}]) }}
+            TWIG);
+
+        self::assertCount(1, $crawler->filter('button.accordion-button > span.accordion-button-toggle:last-child > svg'));
+    }
+
     public function testItRendersTheGivenId(): void
     {
         $crawler = $this->render(<<<'TWIG'
