@@ -141,6 +141,23 @@ final class DemoApplicationTest extends WebTestCase
         self::assertSelectorTextSame('[data-test-page-content] [data-test-about]', 'Une page personnalisée rendue sans aucune configuration de hook.');
     }
 
+    public function testABookWithAnEmptyTitleCanBeEdited(): void
+    {
+        $book = new Book();
+        $book->setTitle('');
+        $book->setAuthorName('Anonymous');
+        $entityManager = self::getContainer()->get('doctrine.orm.entity_manager');
+        $entityManager->persist($book);
+        $entityManager->flush();
+
+        $this->logIn();
+        $this->client->request('GET', '/admin/books/' . $book->getId() . '/edit');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-slot="breadcrumb"]', (string) $book->getId());
+        self::assertSelectorTextSame('[data-test-form-resource]', (string) $book->getId());
+    }
+
     private function logIn(): void
     {
         $this->client->loginUser(new InMemoryUser('admin', 'admin', ['ROLE_ADMIN']));
