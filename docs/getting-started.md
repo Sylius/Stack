@@ -38,8 +38,7 @@ composer require -W \
   doctrine/doctrine-bundle \
   pagerfanta/doctrine-orm-adapter \
   symfony/asset-mapper \
-  sylius/shadcn-admin-ui \
-  sylius/ui-translations
+  sylius/shadcn-admin-ui
 ```
 
 Type "a" or "p" to configure the packages via Symfony Flex.
@@ -137,8 +136,7 @@ composer require -W \
   doctrine/doctrine-bundle \
   pagerfanta/doctrine-orm-adapter \
   symfony/asset-mapper \
-  sylius/bootstrap-admin-ui \
-  sylius/ui-translations
+  sylius/bootstrap-admin-ui
 ```
 
 <div data-full-width="false">
