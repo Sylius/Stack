@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Tests\Sylius\ShadcnAdminUi\Functional;
 
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\DomCrawler\Crawler;
 
 final class DropdownMacroTest extends KernelTestCase
 {
@@ -118,7 +119,7 @@ final class DropdownMacroTest extends KernelTestCase
     {
         $crawler = $this->crawl(<<<'TWIG'
             {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
-            {{ dropdown.default({id: 'row', customTrigger: 'More', content: dropdown.item({}, 'Delete', 'destructive'), direction: 'down-end'}) }}
+            {{ dropdown.default({id: 'row', custom_trigger: 'More', content: dropdown.item({}, 'Delete', 'destructive'), direction: 'down-end'}) }}
             TWIG);
 
         self::assertSame('end', $crawler->filter('[data-slot="dropdown-menu-content"]')->attr('data-align'));
@@ -136,7 +137,7 @@ final class DropdownMacroTest extends KernelTestCase
     {
         $crawler = $this->crawl(<<<'TWIG'
             {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
-            {{ dropdown.default({id: 'row', customTrigger: 'More'}) }}
+            {{ dropdown.default({id: 'row', custom_trigger: 'More'}) }}
             TWIG);
 
         $actions = explode(' ', (string) $crawler->filter('#dropdown-menu-row-trigger')->attr('data-action'));
@@ -146,14 +147,54 @@ final class DropdownMacroTest extends KernelTestCase
         self::assertContains('keyup.space->shadcn--dropdown-menu#toggle', $actions);
     }
 
-    public function testTheCustomTriggerIsAlsoAcceptedUnderItsSnakeCaseName(): void
+    public function testTheCustomTriggerIsStillAcceptedUnderItsFormerNameButDeprecated(): void
+    {
+        $crawler = null;
+        $deprecations = $this->collectCustomTriggerDeprecations(function () use (&$crawler): void {
+            $crawler = $this->crawl(<<<'TWIG'
+                {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+                {{ dropdown.default({id: 'row', customTrigger: 'More'}) }}
+                TWIG);
+        });
+
+        self::assertInstanceOf(Crawler::class, $crawler);
+        self::assertSame('More', trim($crawler->filter('#dropdown-menu-row-trigger')->text()));
+        self::assertCount(1, $deprecations);
+        self::assertStringStartsWith('Since sylius/shadcn-admin-ui 0.17: The "customTrigger" param of the dropdown macros is deprecated, use "custom_trigger" instead.', $deprecations[0]);
+    }
+
+    public function testTheCustomTriggerIsNotDeprecated(): void
+    {
+        $deprecations = $this->collectCustomTriggerDeprecations(fn () => $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.default({id: 'row', custom_trigger: 'More'}) }}
+            TWIG));
+
+        self::assertSame([], $deprecations);
+    }
+
+    public function testListRendersTheItemsWithTheirVariant(): void
     {
         $crawler = $this->crawl(<<<'TWIG'
             {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
-            {{ dropdown.default({id: 'row', custom_trigger: 'More'}) }}
+            {{ dropdown.list({id: 'user'}, [
+                {title: 'Profile', url: '/profile'},
+                {title: 'Delete', url: '/delete', variant: 'destructive'},
+            ]) }}
             TWIG);
 
-        self::assertSame('More', trim($crawler->filter('#dropdown-menu-row-trigger')->text()));
+        self::assertSame('default', $crawler->filter('a[role="menuitem"][href="/profile"]')->attr('data-variant'));
+        self::assertSame('destructive', $crawler->filter('a[role="menuitem"][href="/delete"]')->attr('data-variant'));
+    }
+
+    public function testListPassesTheAttributesOfTheItemsToTheMenuItemComponent(): void
+    {
+        $crawler = $this->crawl(<<<'TWIG'
+            {% import '@SyliusShadcnAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.list({id: 'user'}, [{title: 'Archive', url: '/archive', attr: {disabled: true}}]) }}
+            TWIG);
+
+        self::assertSame('true', $crawler->filter('a[role="menuitem"][href="/archive"]')->attr('aria-disabled'));
     }
 
     public function testListRendersTheAttributesOfTheItems(): void
@@ -194,5 +235,24 @@ final class DropdownMacroTest extends KernelTestCase
         $link = $crawler->filter('a[role="menuitem"][href="/logout"]');
         self::assertSame('Déconnexion', trim($link->text()));
         self::assertSame('Logout', $link->attr('data-test-user-dropdown-item'));
+    }
+
+    /** @return list<string> */
+    private function collectCustomTriggerDeprecations(callable $callback): array
+    {
+        $deprecations = [];
+        set_error_handler(static function (int $level, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+
+            return true;
+        }, \E_USER_DEPRECATED);
+
+        try {
+            $callback();
+        } finally {
+            restore_error_handler();
+        }
+
+        return array_values(array_filter($deprecations, static fn (string $message): bool => str_contains($message, 'customTrigger')));
     }
 }

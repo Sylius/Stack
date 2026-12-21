@@ -11,6 +11,9 @@
         custom_trigger: null,
         direction: 'down',
     }|merge(params) %}
+    {% if params.customTrigger is defined %}
+        {% deprecated 'The "customTrigger" param of the dropdown macros is deprecated, use "custom_trigger" instead.' package='sylius/shadcn-admin-ui' version='0.17' %}
+    {% endif %}
     {% set custom_trigger = params.custom_trigger ?? params.customTrigger ?? null %}
 
     <twig:shadcn:DropdownMenu :id="params.id" :align="params.direction == 'down-end' ? 'end' : 'start'">
@@ -38,7 +41,7 @@
 {% macro list(params, items) %}
     {% set content %}
         {% for item in items %}
-            {% set item = {type: null, class: null, icon: null, attr: {}}|merge(item) %}
+            {% set item = {type: null, class: null, icon: null, variant: 'default', attr: {}}|merge(item) %}
             {% if item.type == 'header' %}
                 <twig:shadcn:DropdownMenu:Label>{{ item.title|trans }}</twig:shadcn:DropdownMenu:Label>
             {% elseif item.type == 'divider' %}
@@ -46,7 +49,7 @@
             {% else %}
                 {% set title = item.title|trans %}
                 {% set icon = item.icon ? ux_icon(item.icon, {'aria-hidden': 'true'}) : '' %}
-                {{ _self.item({href: item.url|default(null), class: item.class}|merge(item.attr|default({})|filter((value, name) => name not in ['as', 'class', 'href']))|merge(sylius_test_form_attribute('user-dropdown-item', item.title|trans({}, null, 'en_US')).attr|default({})), icon ~ (title|e)) }}
+                {{ _self.item({href: item.url|default(null), class: item.class}|merge(item.attr|default({})|filter((value, name) => name not in ['as', 'class', 'href']))|merge(sylius_test_form_attribute('user-dropdown-item', item.title|trans({}, null, 'en_US')).attr|default({})), icon ~ (title|e), item.variant) }}
             {% endif %}
         {% endfor %}
     {% endset %}

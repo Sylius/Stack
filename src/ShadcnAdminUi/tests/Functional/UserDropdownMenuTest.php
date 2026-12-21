@@ -45,12 +45,15 @@ final class UserDropdownMenuTest extends KernelTestCase
         /** @var ComponentRenderer $componentRenderer */
         $componentRenderer = $container->get('ux.twig_component.component_renderer');
 
-        $crawler = new Crawler($componentRenderer->render($componentFactory->mountFromObject(
-            $component,
-            [],
-            $componentFactory->metadataFor('sylius_shadcn_admin_ui:navbar:user_dropdown'),
-        )));
-        $tokenStorage->setToken(null);
+        try {
+            $crawler = new Crawler($componentRenderer->render($componentFactory->mountFromObject(
+                $component,
+                [],
+                $componentFactory->metadataFor('sylius_shadcn_admin_ui:navbar:user_dropdown'),
+            )));
+        } finally {
+            $tokenStorage->setToken(null);
+        }
 
         $documentation = $crawler->filter('a[role="menuitem"][href="https://docs.example.com"]');
         self::assertSame('_blank', $documentation->attr('target'));
