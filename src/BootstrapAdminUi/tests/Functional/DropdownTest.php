@@ -15,6 +15,7 @@ namespace Tests\Sylius\BootstrapAdminUi\Functional;
 
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Contracts\Translation\LocaleAwareInterface;
 use Twig\Environment;
 
 final class DropdownTest extends KernelTestCase
@@ -29,14 +30,30 @@ final class DropdownTest extends KernelTestCase
         self::assertSame('More', trim($crawler->filter('.dropdown > [data-bs-toggle="dropdown"]')->text()));
     }
 
-    public function testItStillAcceptsTheFormerNameOfTheCustomTrigger(): void
+    public function testItStillAcceptsTheFormerNameOfTheCustomTriggerButDeprecatesIt(): void
     {
-        $crawler = $this->render(<<<'TWIG'
-            {% import '@SyliusBootstrapAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
-            {{ dropdown.default({customTrigger: 'More', content: 'Items'}) }}
-            TWIG);
+        $crawler = null;
+        $deprecations = $this->collectDeprecations(function () use (&$crawler): void {
+            $crawler = $this->render(<<<'TWIG'
+                {% import '@SyliusBootstrapAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+                {{ dropdown.default({customTrigger: 'More', content: 'Items'}) }}
+                TWIG);
+        });
 
+        self::assertInstanceOf(Crawler::class, $crawler);
         self::assertSame('More', trim($crawler->filter('.dropdown > [data-bs-toggle="dropdown"]')->text()));
+        self::assertCount(1, $deprecations);
+        self::assertStringStartsWith('Since sylius/bootstrap-admin-ui 0.17: The "customTrigger" param of the dropdown macros is deprecated, use "custom_trigger" instead.', $deprecations[0]);
+    }
+
+    public function testItDoesNotDeprecateTheCustomTrigger(): void
+    {
+        $deprecations = $this->collectDeprecations(fn () => $this->render(<<<'TWIG'
+            {% import '@SyliusBootstrapAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.default({custom_trigger: 'More', content: 'Items'}) }}
+            TWIG));
+
+        self::assertSame([], $deprecations);
     }
 
     public function testItRendersTheAttributesOfTheListItems(): void
@@ -57,6 +74,37 @@ final class DropdownTest extends KernelTestCase
         self::assertStringNotContainsString('other', (string) $link->attr('class'));
     }
 
+    public function testItRendersTheAriaAttributesOfTheListItemsAsStrings(): void
+    {
+        $crawler = $this->render(<<<'TWIG'
+            {% import '@SyliusBootstrapAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+            {{ dropdown.list({}, [{title: 'Documentation', url: 'https://docs.example.com', attr: {'aria-current': true}}]) }}
+            TWIG);
+
+        self::assertSame('true', $crawler->filter('a.dropdown-item[href="https://docs.example.com"]')->attr('aria-current'));
+    }
+
+    public function testItGivesTheListItemsTheirEnglishTitleAsTestAttribute(): void
+    {
+        /** @var LocaleAwareInterface $translator */
+        $translator = self::getContainer()->get('translator');
+        $locale = $translator->getLocale();
+        $translator->setLocale('fr');
+
+        try {
+            $crawler = $this->render(<<<'TWIG'
+                {% import '@SyliusBootstrapAdminUi/shared/helper/dropdown.html.twig' as dropdown %}
+                {{ dropdown.list({}, [{title: 'app.ui.dashboard', url: '/dashboard', attr: {'data-test-user-dropdown-item': 'not_rendered'}}]) }}
+                TWIG);
+        } finally {
+            $translator->setLocale($locale);
+        }
+
+        $link = $crawler->filter('a.dropdown-item[href="/dashboard"]');
+        self::assertSame('Tableau de bord', trim($link->text()));
+        self::assertSame('Dashboard', $link->attr('data-test-user-dropdown-item'));
+    }
+
     public function testItRendersAListItemWhoseAttributesAreNull(): void
     {
         $crawler = $this->render(<<<'TWIG'
@@ -65,6 +113,25 @@ final class DropdownTest extends KernelTestCase
             TWIG);
 
         self::assertCount(1, $crawler->filter('a.dropdown-item[href="https://docs.example.com"]'));
+    }
+
+    /** @return list<string> */
+    private function collectDeprecations(callable $callback): array
+    {
+        $deprecations = [];
+        set_error_handler(static function (int $level, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+
+            return true;
+        }, \E_USER_DEPRECATED);
+
+        try {
+            $callback();
+        } finally {
+            restore_error_handler();
+        }
+
+        return array_values(array_filter($deprecations, static fn (string $message): bool => str_contains($message, 'customTrigger')));
     }
 
     private function render(string $template): Crawler
