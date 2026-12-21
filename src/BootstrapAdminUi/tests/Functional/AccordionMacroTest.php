@@ -17,7 +17,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DomCrawler\Crawler;
 use Twig\Environment;
 
-final class AccordionTest extends KernelTestCase
+final class AccordionMacroTest extends KernelTestCase
 {
     public function testItRendersTheAttributesOfTheToggleAndOfTheBody(): void
     {

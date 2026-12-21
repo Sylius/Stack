@@ -84,7 +84,7 @@ Same macro APIs as `@SyliusBootstrapAdminUi`: only the namespace changes.
 | `dropdown.html.twig`                             | `default(params)`, `list(params, items)`, `item(attributes, content, variant)` |
 | `table.html.twig`                                | `headers`, `row`                                                    |
 | `pagination.html.twig`                           | `simple(paginator, options)`, `results_count(paginator)`            |
-| `accordion.html.twig`                            | `accordion(items, open, auto_close, flush)`: `auto_close: false` keeps several items open, no `flag` item option |
+| `accordion.html.twig`                            | `accordion(items, open, auto_close, flush, id)`: `auto_close: false` keeps several items open, `id` keeps the same id across live re-renders, the `attr` and `body_attr` item options go on the toggle and on the body, no `flag` item option |
 | `avatar.html.twig`                               | `default(img, class, initials, size)`, `small(img, class, initials)` |
 | `palette.html.twig`                              | [`tone(color, kind)`](theming.md#the-tone-macro)                    |
 

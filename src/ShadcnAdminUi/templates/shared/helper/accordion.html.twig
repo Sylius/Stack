@@ -1,6 +1,6 @@
 {# Same signature as the BootstrapAdminUi macro, based on the shadcn Collapsible component. The "flag" item option is not supported. #}
 {% macro accordion(items, open = false, auto_close = null, flush = false, id = null) %}
-    {% set accordion_id = id ?? ('accordion-' ~ random()) %}
+    {% set accordion_id = id|default('accordion-' ~ random()) %}
     {% set auto_close = auto_close is not same as(false) %}
 
     <twig:shadcn:Card
