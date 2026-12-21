@@ -15,7 +15,7 @@ the [shadcn kit of Symfony UX Toolkit](https://ux.symfony.com/toolkit/kits/shadc
 
 {% hint style="warning" %}
 `symfony/ux-toolkit` is a development dependency of the package, enabled in the test application. Its 3.x versions
-require PHP 8.4: on an older PHP version, Composer installs v2.36.1, whose kit is outdated. Run this procedure on
+require PHP 8.4: on an older PHP version, Composer installs v2.36.5, whose kit is outdated. Run this procedure on
 PHP 8.4+.
 {% endhint %}
 
