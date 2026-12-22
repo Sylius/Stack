@@ -6,6 +6,7 @@
     - breadcrumbs: replaces the default breadcrumbs ("Dashboard > page title"), define it empty to hide them
     - actions:     buttons displayed next to the page heading
     - content:     the page content
+    - sidebar, navbar, footer: define them empty to remove these zones
 
     The admin chrome is rendered through the "sylius_admin.layout" hook, so it can still be
     extended with Twig Hooks. Set "hook_prefixes" to give the page its own hooks, e.g.
@@ -32,5 +33,14 @@
         {% endif %}
     {% endfor %}
 
-    {% hook hook_prefixes with { blocks } %}
+    {# Zones removed by the page: the matching hookables are disabled by their "condition" #}
+    {% set hidden_zones = [] %}
+
+    {% for zone in ['sidebar', 'navbar', 'footer'] %}
+        {% if block(zone) is defined %}
+            {% set hidden_zones = hidden_zones|merge([zone]) %}
+        {% endif %}
+    {% endfor %}
+
+    {% hook hook_prefixes with { blocks, hidden_zones } %}
 {% endblock %}

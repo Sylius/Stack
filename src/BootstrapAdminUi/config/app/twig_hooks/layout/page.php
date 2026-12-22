@@ -20,9 +20,11 @@ return static function (ContainerConfigurator $container): void {
             'sylius_admin.layout' => [
                 'sidebar' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/sidebar.html.twig',
+                    'condition' => "@=not ('sidebar' in (_context.hidden_zones ?? []))",
                 ],
                 'navbar' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/navbar.html.twig',
+                    'condition' => "@=not ('navbar' in (_context.hidden_zones ?? []))",
                 ],
                 'content' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content.html.twig',
@@ -41,6 +43,7 @@ return static function (ContainerConfigurator $container): void {
                 ],
                 'footer' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/content/footer.html.twig',
+                    'condition' => "@=not ('footer' in (_context.hidden_zones ?? []))",
                     'priority' => -100,
                 ],
             ],
