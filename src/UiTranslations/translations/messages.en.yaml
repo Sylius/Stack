@@ -40,7 +40,9 @@ sylius:
         login: Login
         login_to_your_account: 'Login to your account'
         logout: Logout
+        more: 'More'
         new: New
+        next: 'Next'
         no_label: No
         no_results: No results found
         no_results_adjust_your_search: 'Adjust your search and try again.'
@@ -49,12 +51,16 @@ sylius:
         not_equal: 'Not equal'
         not_in: 'Not in'
         pagination:
+            label: 'Pagination'
             number_of_results: 'Showing %from% to %to% of %total% entry|Showing %from% to %to% of %total% entries'
+            results_per_page: 'Results per page'
+        previous: 'Previous'
         report_it: 'Report it'
         reset: Reset
         search: Search
         search_menu: 'Search menu'
         see_issue: 'See an issue'
+        select: 'Select'
         show: Show
         source_code: 'Source code'
         starts_with: 'Starts with'
