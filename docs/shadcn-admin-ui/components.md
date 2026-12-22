@@ -97,6 +97,13 @@ The button macros accept an extra `variant` param: `default`, `secondary`, `outl
 {{ button.default({text: 'Archive', variant: 'ghost', size: 'small'}) }}
 ```
 
+`dropdown.default()` and `dropdown.list()` take a `custom_trigger` param, the HTML of the element opening the menu,
+instead of the default button (`customTrigger` is deprecated since 0.17). The items of `dropdown.list()` accept
+`title`, `url`, `icon`, `class`, `variant` (`default`, `destructive`), `type` (`header`, `divider`) and `attr`, e.g.
+`{target: '_blank', rel: 'noopener'}`. The keys of `attr` are passed to the `DropdownMenu:Item` component, which
+renders the unknown ones as HTML attributes, so `disabled: true` disables the item. `as`, `class` and `href` are
+ignored in `attr`: use the `class` and `url` of the item.
+
 ## Tabs
 
 Accessible tabs with the `admin--tabs` controller (`tab` and `panel` targets):

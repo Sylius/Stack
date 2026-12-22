@@ -22,7 +22,7 @@
             </twig:shadcn:DropdownMenu:Label>
             <twig:shadcn:DropdownMenu:Separator />
             {% for menu_item in menu_items %}
-                {% set menu_item = {type: null, class: null, icon: null, variant: 'default'}|merge(menu_item) %}
+                {% set menu_item = {type: null, class: null, icon: null, variant: 'default', attr: {}}|merge(menu_item) %}
                 {% if menu_item.type == 'header' %}
                     <twig:shadcn:DropdownMenu:Label>{{ menu_item.title|trans }}</twig:shadcn:DropdownMenu:Label>
                 {% elseif menu_item.type == 'divider' %}
@@ -33,7 +33,8 @@
                         href="{{ menu_item.url }}"
                         variant="{{ menu_item.variant }}"
                         class="{{ menu_item.class }}"
-                        {{ ...sylius_test_form_attribute('user-dropdown-item', menu_item.title|trans).attr|default({}) }}
+                        {{ ...menu_item.attr|default({})|filter((value, name) => value is not null and name not in ['as', 'class', 'href']) }}
+                        {{ ...sylius_test_form_attribute('user-dropdown-item', menu_item.title|trans({}, null, 'en_US')).attr|default({}) }}
                     >
                         {% if menu_item.icon %}<twig:ux:icon name="{{ menu_item.icon }}" />{% endif %}
                         {{ menu_item.title|trans }}

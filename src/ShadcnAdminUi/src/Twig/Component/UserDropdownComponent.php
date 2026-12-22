@@ -49,7 +49,7 @@ class UserDropdownComponent
     }
 
     /**
-     * @return array<array-key, array{title?: string, url?: string, icon?: string, type?: string, class?: string, variant?: string}>
+     * @return array<array-key, array{title?: string, url?: string, icon?: string, type?: string, class?: string, variant?: string, attr?: array<string, scalar|null>}>
      */
     #[ExposeInTemplate(name: 'menu_items')]
     public function getMenuItems(): array

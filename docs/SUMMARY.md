@@ -96,6 +96,7 @@
 * [Live grids](bootstrap-admin-ui/live-grids.md)
 * Components
   * [Copy to clipboard](bootstrap-admin-ui/components/copy-to-clipboard.md)
+  * [Dropdowns](bootstrap-admin-ui/components/dropdowns.md)
   * [Tooltips](bootstrap-admin-ui/components/tooltips.md)
 
 ## 📊 Admin UI

@@ -95,7 +95,7 @@
                             {% endset %}
                             {# Action templates render icon-only buttons (label in .sr-only): in the menu, stretch each trigger (the element carrying title) into a labelled item. #}
                             {% set menu_class = '[&_[title]]:h-auto [&_[title]]:w-full [&_[title]]:justify-start [&_[title]]:gap-2 [&_[title]]:px-1.5 [&_[title]]:py-1 [&_[title]]:font-normal [&_[title].text-muted-foreground]:text-popover-foreground [&_[title]_.sr-only]:not-sr-only [&_[title]_.sr-only]:whitespace-nowrap' %}
-                            {{ dropdown.default({id: 'row-' ~ row.id|default(random()), customTrigger: more_button, content: subactions_menu, direction: 'down-end', class: menu_class}) }}
+                            {{ dropdown.default({id: 'row-' ~ row.id|default(random()), custom_trigger: more_button, content: subactions_menu, direction: 'down-end', class: menu_class}) }}
                         {% else %}
                             {# Keep the menu slot so the other action icons stay aligned from row to row #}
                             <span class="inline-block size-7 shrink-0" aria-hidden="true"></span>
