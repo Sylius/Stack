@@ -25,6 +25,7 @@ sylius:
         empty: 'Leer'
         equal: 'Gleich'
         ends_with: 'Endet mit'
+        environment: 'Umgebung: %label%'
         error: 'Fehler'
         filter: 'Filter'
         filters: 'Filter'

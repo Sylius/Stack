@@ -13,7 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\AdminUi\Symfony\DependencyInjection;
 
+use Sylius\AdminUi\Twig\Extension\EnvironmentExtension;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
+use Symfony\Component\Config\Definition\Builder\NodeBuilder;
+use Symfony\Component\Config\Definition\Builder\ScalarNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
@@ -26,6 +29,7 @@ final class Configuration implements ConfigurationInterface
         $rootNode = $treeBuilder->getRootNode();
 
         $this->addRoutingConfiguration($rootNode);
+        $this->addEnvironmentConfiguration($rootNode);
 
         return $treeBuilder;
     }
@@ -52,5 +56,55 @@ final class Configuration implements ConfigurationInterface
                 ->end()
             ->end()
         ;
+    }
+
+    private function addEnvironmentConfiguration(ArrayNodeDefinition $rootNode): void
+    {
+        $environment = $rootNode
+            ->children()
+                ->arrayNode('environment')
+                    ->info('Colored strip on top of every admin page, and badge in the navbar and on the login page.')
+                    ->addDefaultsIfNotSet()
+        ;
+
+        $options = $environment->children();
+        $options->booleanNode('enabled')->defaultFalse();
+        $options->scalarNode('name')
+            ->info('Current environment, e.g. "%env(default:kernel.environment:APP_STAGE)%".')
+            ->defaultValue('%kernel.environment%')
+        ;
+
+        $environments = $options->arrayNode('environments')
+            ->info('Environments that show the indicator. Any other one (e.g. "prod") shows nothing.')
+            ->useAttributeAsKey('name')
+            ->performNoDeepMerging()
+            ->defaultValue([
+                'dev' => ['label' => null, 'color' => 'oklch(55.3% 0.195 38.402)', 'foreground' => '#fff'],
+                'test' => ['label' => null, 'color' => 'oklch(54.1% 0.281 293.009)', 'foreground' => '#fff'],
+                'staging' => ['label' => null, 'color' => 'oklch(54.6% 0.245 262.881)', 'foreground' => '#fff'],
+                'preprod' => ['label' => null, 'color' => 'oklch(54.6% 0.245 262.881)', 'foreground' => '#fff'],
+            ])
+            ->arrayPrototype()
+                ->children()
+        ;
+
+        $environments->scalarNode('label')->defaultNull()->info('Defaults to the upper-cased environment name.');
+        $this->addColor($environments, 'color')->isRequired()->cannotBeEmpty()->info('Hex, named color, rgb(), hsl(), oklch()... or var().');
+        $this->addColor($environments, 'foreground')->defaultValue('#fff')->info('Text color on top of "color".');
+    }
+
+    /**
+     * A CSS color, matching EnvironmentExtension::COLOR_PATTERN.
+     */
+    private function addColor(NodeBuilder $node, string $name): ScalarNodeDefinition
+    {
+        $color = $node->scalarNode($name);
+        // An %env()% placeholder is validated with an empty string: EnvironmentExtension checks its real value when rendered.
+        $color->validate()
+            ->ifTrue(static fn (mixed $value): bool => \is_string($value) && '' !== $value && 1 !== preg_match(EnvironmentExtension::COLOR_PATTERN, $value))
+            ->thenInvalid('Invalid CSS color %s.')
+        ;
+
+        return $color;
     }
 }

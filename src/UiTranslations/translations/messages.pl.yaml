@@ -25,6 +25,7 @@ sylius:
         edit: 'Edytuj'
         empty: 'Brak'
         ends_with: 'Kończy się na'
+        environment: 'Środowisko: %label%'
         equal: 'Równe'
         error: 'Błąd'
         filter: 'Filtruj'

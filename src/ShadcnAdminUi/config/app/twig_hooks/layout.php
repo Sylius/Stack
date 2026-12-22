@@ -29,6 +29,9 @@ return static function (ContainerConfigurator $container): void {
             ],
 
             'sylius_admin.base#stylesheets' => [
+                'environment' => [
+                    'template' => '@SyliusAdminUi/environment/strip.html.twig',
+                ],
                 'theme' => [
                     'template' => '@SyliusShadcnAdminUi/shared/layout/theme.html.twig',
                     'priority' => 200,

@@ -28,6 +28,7 @@ sylius:
         empty: 'Empty'
         equal: 'Equal'
         ends_with: 'Ends with'
+        environment: 'Environment: %label%'
         error: Error
         filter: Filter
         filters: Filters
