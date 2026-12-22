@@ -12,3 +12,14 @@ app_admin_about:
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
     defaults:
         template: admin/about.html.twig
+
+# An index page rendered by the legacy ResourceController.
+app_admin_author_book_index:
+    path: /admin/authors/{author}/books
+    methods: [GET]
+    controller: app.controller.book::indexAction
+    defaults:
+        _sylius:
+            section: admin
+            grid: TestApplication\Sylius\ShadcnAdminUi\Grid\BookGrid
+            template: '@SyliusAdminUi/crud/index.html.twig'

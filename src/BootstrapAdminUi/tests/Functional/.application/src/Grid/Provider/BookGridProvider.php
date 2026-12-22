@@ -24,9 +24,13 @@ class BookGridProvider implements DataProviderInterface
 {
     public function getData(Grid $grid, Parameters $parameters): Pagerfanta
     {
-        return new Pagerfanta(new ArrayAdapter([
-            new BookResource('the-shining', 'The Shining'),
-            new BookResource('carrie', 'Carrie'),
-        ]));
+        return new Pagerfanta(new ArrayAdapter(match ($parameters->get('edition')) {
+            'collector' => [new BookResource('the-shining-collector', 'The Shining (collector)')],
+            'without_books' => [],
+            default => [
+                new BookResource('the-shining', 'The Shining'),
+                new BookResource('carrie', 'Carrie'),
+            ],
+        }));
     }
 }
