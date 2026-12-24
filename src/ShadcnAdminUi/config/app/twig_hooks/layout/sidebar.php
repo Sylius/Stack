@@ -34,6 +34,15 @@ return static function (ContainerConfigurator $container): void {
                     ],
                 ],
             ],
+
+            'sylius_admin.common.component.sidebar.menu' => [
+                'search' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/sidebar/search.html.twig',
+                ],
+                'items' => [
+                    'template' => '@SyliusShadcnAdminUi/shared/crud/common/sidebar/menu/items.html.twig',
+                ],
+            ],
         ],
     ]);
 };
