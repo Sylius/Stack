@@ -29,6 +29,7 @@ use TestApplication\Sylius\BootstrapAdminUi\State\Provider\BookItemProvider;
     operations: [
         new Index(grid: BookGrid::class),
         new Create(factory: [self::class, 'withGeneratedId']),
+        new Create(path: 'books/new-without-csrf', routeName: 'app_book_create_without_csrf', factory: [self::class, 'withGeneratedId'], formOptions: ['csrf_protection' => false]),
         new Update(provider: BookItemProvider::class),
     ],
 )]

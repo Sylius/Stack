@@ -126,6 +126,32 @@ final class DemoApplicationTest extends WebTestCase
         self::assertNotNull($this->findBookId('Ubik'));
     }
 
+    public function testAFormWithoutCsrfProtectionRenders(): void
+    {
+        $this->logIn();
+        $this->client->request('GET', '/admin/books/new-without-csrf');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('form input[name="sylius_resource[title]"]');
+        self::assertSelectorNotExists('form input[name="sylius_resource[_token]"]');
+    }
+
+    public function testABookCanBeCreatedWithAFormWithoutCsrfProtection(): void
+    {
+        $this->logIn();
+        $crawler = $this->client->request('GET', '/admin/books/new-without-csrf');
+        self::assertResponseIsSuccessful();
+
+        $this->client->submit($crawler->filter('form[name="sylius_resource"]')->form(), [
+            'sylius_resource[title]' => 'Ubik',
+            'sylius_resource[authorName]' => 'Philip K. Dick',
+            'sylius_resource[category]' => 'science-fiction',
+        ]);
+
+        self::assertResponseRedirects();
+        self::assertNotNull($this->findBookId('Ubik'));
+    }
+
     public function testACustomPageRendersTheAdminLayoutFromTwigBlocks(): void
     {
         $this->logIn();
