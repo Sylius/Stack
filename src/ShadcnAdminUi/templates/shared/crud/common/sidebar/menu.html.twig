@@ -1,5 +1,5 @@
 {% set menu_content %}
-    {% hook 'menu' %}
+    {% hook 'sylius_admin.common.component.sidebar.menu' with {_prefixes: []} %}
 {% endset %}
 
 <twig:shadcn:Sidebar:Content data-controller="admin--menu-search">
