@@ -40,6 +40,7 @@
         "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.0",
         "symfony/ux-toolkit": "v2.36.5 || ^3.9.1",
         "symfony/validator": "^6.4 || ^7.4 || ^8.0",
+        "symfony/workflow": "^6.4 || ^7.4 || ^8.0",
         "symfony/yaml": "^6.4 || ^7.4 || ^8.0"
     },
     "conflict": {

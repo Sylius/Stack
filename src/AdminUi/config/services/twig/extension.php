@@ -13,10 +13,18 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use Sylius\AdminUi\Twig\Extension\CsrfProtectionExtension;
 use Sylius\AdminUi\Twig\Extension\RedirectPathExtension;
 
 return function (ContainerConfigurator $configurator): void {
     $services = $configurator->services();
+
+    $services->set('sylius_admin_ui.twig.extension.csrf_protection', CsrfProtectionExtension::class)
+        ->args([
+            service('security.csrf.token_manager')->nullOnInvalid(),
+        ])
+        ->tag(name: 'twig.extension')
+    ;
 
     $services->set('sylius_admin_ui.twig.extension.redirect_path', RedirectPathExtension::class)
         ->args([
