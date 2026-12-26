@@ -142,6 +142,16 @@ final class DemoApplicationTest extends WebTestCase
         self::assertSelectorTextSame('[data-test-page-content] [data-test-about]', 'Une page personnalisée rendue sans aucune configuration de hook.');
     }
 
+    public function testTheSidebarRendersTheMenuSearchAndItems(): void
+    {
+        $this->logIn();
+        $this->client->request('GET', '/admin/');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-slot="sidebar"] #admin-menu-search');
+        self::assertSelectorExists('[data-slot="sidebar"] a[href="/admin/books"]');
+    }
+
     public function testABookWithAnEmptyTitleCanBeEdited(): void
     {
         $book = new Book();
