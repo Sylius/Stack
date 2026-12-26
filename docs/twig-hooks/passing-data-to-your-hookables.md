@@ -21,7 +21,7 @@ This means that we can technically pass down multiple pieces of data to hookable
 <div class="container">
     {{ form_start(form) }}
     {{ form_errors(form }}
-    {{ form_widget(form._token) }}
+    {% if form._token is defined %}{{ form_widget(form._token) }}{% endif %}
     
     {% hook 'index.form' with { form } %}
     
