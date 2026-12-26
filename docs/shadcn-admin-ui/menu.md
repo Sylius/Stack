@@ -142,3 +142,29 @@ Icons are Symfony UX Icons names. Lock new ones with `php bin/console ux:icons:l
 - **Search**: the field above the menu filters the items while typing; sections and headers with no matching item
   are hidden.
 - **Current page**: the matching item is highlighted (`aria-current="page"`) and its parent opened.
+
+## Sidebar menu hook
+
+The search field and the items are rendered by the `sylius_admin.common.component.sidebar.menu` hook:
+
+| Hookable | Priority | Content          |
+|----------|----------|------------------|
+| `search` | 100      | The search field |
+| `items`  | 0        | The menu items   |
+
+A hookable with a priority between 100 and 0 is rendered between the search field and the items. The example below disables the search field, replaces the items template and adds a template above the items:
+
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
+```yaml
+sylius_twig_hooks:
+    hooks:
+        'sylius_admin.common.component.sidebar.menu':
+            search:
+                enabled: false
+            items:
+                template: 'shared/crud/common/sidebar/menu/items.html.twig'
+            notice:
+                template: 'shared/crud/common/sidebar/menu/notice.html.twig'
+                priority: 50
+```
+{% endcode %}

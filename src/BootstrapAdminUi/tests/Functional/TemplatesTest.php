@@ -38,5 +38,7 @@ final class TemplatesTest extends WebTestCase
         // Test the translation domain on menu
         $this->assertAnySelectorTextSame('.nav-link-title', 'Dashboard'); // with "messages" domain
         $this->assertAnySelectorTextSame('.nav-link-title', 'Library'); // with "menu" domain
+
+        $this->assertSelectorExists('#sidebar-menu [data-menu-search]');
     }
 }
