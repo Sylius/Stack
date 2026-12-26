@@ -37,9 +37,11 @@ return static function (ContainerConfigurator $container): void {
             'sylius_admin.common.component.sidebar.menu' => [
                 'search' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/sidebar/search.html.twig',
+                    'priority' => 100,
                 ],
                 'items' => [
                     'template' => '@SyliusBootstrapAdminUi/shared/crud/common/sidebar/menu/items.html.twig',
+                    'priority' => 0,
                 ],
             ],
         ],
