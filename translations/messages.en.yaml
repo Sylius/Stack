@@ -35,6 +35,8 @@ app:
         new_speakers: New speakers
         new_talks: New talks
         past_event: Past event
+        print: Print
+        print_version: Print version
         reject: Reject
         show_all: Show all
         show_talks: Show talks
