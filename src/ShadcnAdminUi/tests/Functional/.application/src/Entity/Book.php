@@ -35,6 +35,7 @@ use TestApplication\Sylius\ShadcnAdminUi\Grid\BookGrid;
     routePrefix: '/admin',
     operations: [
         new Create(),
+        new Create(path: 'books/new-without-csrf', routeName: 'app_admin_book_create_without_csrf', formOptions: ['csrf_protection' => false]),
         new Update(),
         new Index(grid: BookGrid::class),
         new Delete(),

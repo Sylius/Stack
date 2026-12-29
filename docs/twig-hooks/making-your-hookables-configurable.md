@@ -16,7 +16,7 @@ While using a hookable template, you can access `configuration` keys via `hookab
 <div class="container">
     {{ form_start(form) }}
         {{ form_errors(form) }}
-        {{ form_widget(form._token) }}
+        {% if form._token is defined %}{{ form_widget(form._token) }}{% endif %}
     
         {% raw %}
 {% hook 'index.form' with { form } %}
