@@ -13,7 +13,9 @@
 
     <form method="post" action="{{ path }}" class="inline-flex">
         <input type="hidden" name="_method" value="PATCH">
-        <input type="hidden" name="_token" value="{{ csrf_token('apply_transition') }}">
+        {% if sylius_admin_ui_csrf_protection_enabled() %}
+            <input type="hidden" name="_token" value="{{ csrf_token('apply_transition') }}">
+        {% endif %}
         <twig:shadcn:Button type="submit" variant="ghost" size="icon-sm" title="{{ message|trans }}">
             {{ ux_icon(action.icon|default('lucide:arrow-right-left'), icon_attributes) }}
             <span class="sr-only">{{ message|trans }}</span>

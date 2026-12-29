@@ -9,7 +9,9 @@
 
     <form method="post" action="{{ path }}" style="display: inline;">
         <input type="hidden" name="_method" value="PATCH">
-        <input type="hidden" name="_token" value="{{ csrf_token('apply_transition') }}">
+        {% if sylius_admin_ui_csrf_protection_enabled() %}
+            <input type="hidden" name="_token" value="{{ csrf_token('apply_transition') }}">
+        {% endif %}
         <button
             type="submit"
             class="btn btn-icon {% if options.class is defined %}btn-{{ options.class }}{% endif %}"
