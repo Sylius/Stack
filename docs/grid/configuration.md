@@ -184,6 +184,7 @@ return static function (GridConfig $grid): void {
             Filter::create('name', 'string') // Name & Type of filter
                 ->setLabel('app.ui.name')
                 ->setEnabled(true)
+                ->setPosition(100)
                 ->setOptions(['fields' => []])
                 ->setFormOptions(['type' => 'contains']) // type of string filtering option, if you only want to have one
         )
