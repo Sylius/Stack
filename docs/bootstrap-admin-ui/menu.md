@@ -53,6 +53,63 @@ $library = $menu
 ```
 {% endhint %}
 
+## Sidebar menu hook
+
+The search field and the items are rendered by the `sylius_admin.common.component.sidebar.menu` hook:
+
+| Hookable | Priority | Content          |
+|----------|----------|------------------|
+| `search` | 100      | The search field |
+| `items`  | 0        | The menu items   |
+
+A hookable with a priority between 100 and 0 is rendered between the search field and the items. The example below disables the search field, replaces the items template and adds a template above the items:
+
+{% tabs %}
+{% tab title="YAML" %}
+{% code title="config/packages/sylius_twig_hooks.yaml" lineNumbers="true" %}
+```yaml
+sylius_twig_hooks:
+    hooks:
+        'sylius_admin.common.component.sidebar.menu':
+            search:
+                enabled: false
+            items:
+                template: 'shared/crud/common/sidebar/menu/items.html.twig'
+            notice:
+                template: 'shared/crud/common/sidebar/menu/notice.html.twig'
+                priority: 50
+```
+{% endcode %}
+{% endtab %}
+
+{% tab title="PHP" %}
+{% code title="config/packages/sylius_twig_hooks.php" lineNumbers="true" %}
+```php
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+
+return static function (ContainerConfigurator $containerConfigurator): void {
+    $containerConfigurator->extension('sylius_twig_hooks', [
+        'hooks' => [
+            'sylius_admin.common.component.sidebar.menu' => [
+                'search' => [
+                    'enabled' => false,
+                ],
+                'items' => [
+                    'template' => 'shared/crud/common/sidebar/menu/items.html.twig',
+                ],
+                'notice' => [
+                    'template' => 'shared/crud/common/sidebar/menu/notice.html.twig',
+                    'priority' => 50,
+                ],
+            ],
+        ],
+    ]);
+};
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
 {% hint style="info" %}
 Shadcn Admin UI supports more item types (sections, headers, external links) and a menu search: see its [Menu](../shadcn-admin-ui/menu.md) page.
 {% endhint %}
