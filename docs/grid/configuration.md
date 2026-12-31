@@ -270,3 +270,51 @@ return static function (GridConfig $grid): void {
 {% endcode %}
 
 </details>
+
+Default pagination limits
+-------------------------
+
+The limits of a grid are the choices of its number of results selector. The first one is the number of items per page by default,
+and the greatest one is the maximum number of items per page that can be requested with the `limit` query parameter.
+
+The grids which do not define any limits use the default limits, `[10, 25, 50]` unless configured otherwise:
+
+<details open><summary>Yaml</summary>
+
+{% code title="config/packages/sylius_grid.yaml" %}
+```yaml
+sylius_grid:
+    defaults:
+        limits: [20, 50, 100]
+```
+{% endcode %}
+
+</details>
+
+<details open><summary>PHP</summary>
+
+{% code title="config/packages/sylius_grid.php" %}
+```php
+<?php
+
+namespace Symfony\Component\DependencyInjection\Loader\Configurator;
+
+return static function (ContainerConfigurator $container): void {
+    $container->extension('sylius_grid', [
+        'defaults' => [
+            'limits' => [20, 50, 100],
+        ],
+    ]);
+};
+```
+{% endcode %}
+
+</details>
+
+The limits of a grid are resolved in this order, an empty list counting as no limits:
+
+1. the limits defined by the grid (`limits` in YAML, `setLimits()` in PHP),
+2. the limits of the grid it extends, if any,
+3. the default limits (`sylius_grid.defaults.limits`).
+
+The default grid built from a Doctrine entity uses `sylius_grid.default_grid.limits` when configured, and the default limits otherwise.
