@@ -30,7 +30,7 @@
         let matchFound = false;
 
         dropdownItems.forEach(item => {
-          const text = item.textContent.toLowerCase();
+          const text = (item.querySelector('[data-menu-search-label]') ?? item).textContent.toLowerCase();
           if (query === '' || text.includes(query)) {
             item.style.display = '';
             matchFound = true;

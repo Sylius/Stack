@@ -9,7 +9,8 @@
  #
  # Supported item options: labelAttribute('icon'), linkAttributes target="_blank",
  # extra 'section' (root level), extra 'header' (second level),
- # extra 'always_open' (keeps a collapsible item expanded), extra 'translation_domain'.
+ # extra 'always_open' (keeps a collapsible item expanded), extra 'translation_domain',
+ # extra 'badge' (count or short text, hidden when empty or 0), extra 'badge_color' (palette color).
  #}
 {% extends '@KnpMenu/menu.html.twig' %}
 
@@ -58,7 +59,6 @@
                         data-slot="sidebar-menu-button"
                         data-size="default"
                         data-active="false"
-                        data-menu-search-label
                         title="{{ block('label')|striptags|trim }}"
                         class="{{ button_class }}"
                         data-shadcn--collapsible-target="trigger"
@@ -66,8 +66,9 @@
                         data-action="click->shadcn--collapsible#toggle click->admin--menu-search#expandSidebar"
                     >
                         {{ block('icon') }}
-                        <span>{{ block('label') }}</span>
-                        {{ ux_icon('lucide:chevron-right', {class: 'ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180', 'aria-hidden': 'true'}) }}
+                        <span class="truncate" data-menu-search-label>{{ block('label') }}</span>
+                        {{ block('badge') }}
+                        {{ ux_icon('lucide:chevron-right', {class: (item.getExtra('badge') ? '' : 'ms-auto ') ~ 'transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180', 'aria-hidden': 'true'}) }}
                     </button>
                     <div data-slot="collapsible-content" data-shadcn--collapsible-target="content" {{ is_open ? '' : 'hidden' }}>
                         <ul data-slot="sidebar-menu-sub" class="mx-3.5 mt-1 flex min-w-0 translate-x-px flex-col gap-1 border-s border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden">
@@ -95,8 +96,9 @@
                     class="{{ button_class }}"
                 >
                     {{ block('icon') }}
-                    <span>{{ block('label') }}</span>
-                    {% if target == '_blank' %}{{ ux_icon('lucide:external-link', {class: 'ms-auto size-3.5! opacity-60', 'aria-hidden': 'true'}) }}{% endif %}
+                    <span class="truncate" data-menu-search-label>{{ block('label') }}</span>
+                    {{ block('badge') }}
+                    {% if target == '_blank' %}{{ ux_icon('lucide:external-link', {class: (item.getExtra('badge') ? '' : 'ms-auto ') ~ 'size-3.5! opacity-60', 'aria-hidden': 'true'}) }}{% endif %}
                 </a>
             {% endif %}
         </li>
@@ -125,10 +127,19 @@
                 {% if is_current %}aria-current="page"{% endif %}
                 class="flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sm text-sidebar-foreground outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0"
             >
-                <span>{{ block('label') }}</span>
+                <span class="truncate" data-menu-search-label>{{ block('label') }}</span>
+                {{ block('badge') }}
             </a>
         </li>
     {% endif %}
+{% endblock %}
+
+{% block badge %}
+    {%- set badge = item.getExtra('badge') -%}
+    {%- if badge -%}
+        {%- from '@SyliusShadcnAdminUi/shared/helper/palette.html.twig' import tone -%}
+        <span data-slot="badge" class="ms-auto inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-4xl px-1.5 text-xs font-medium tabular-nums {{ tone(item.getExtra('badge_color', 'primary'), 'soft')|trim }}" data-test-menu-badge>{{ badge }}</span>
+    {%- endif -%}
 {% endblock %}
 
 {% block icon %}

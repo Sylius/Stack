@@ -115,6 +115,27 @@ $menu->addChild('docs', ['uri' => 'https://stack.sylius.com', 'linkAttributes' =
 ;
 ```
 
+### Badge
+
+The `badge` extra shows a count or a short text at the end of a link, a collapsible item or a child link. Nothing is
+rendered when it is empty or `0`, so a count can be passed as is.
+
+```php
+$menu->addChild('reviews', ['route' => 'app_admin_review_index'])
+    ->setLabel('app.ui.reviews')
+    ->setLabelAttribute('icon', 'lucide:message-square')
+    ->setExtra('badge', $this->reviewRepository->countPending())
+    ->setExtra('badge_color', 'orange')
+;
+```
+
+The text is displayed as is, without translation. The badge is hidden when the sidebar is collapsed, and ignored by the
+menu search.
+
+{% hint style="warning" %}
+The menu is built on every page: keep the query behind a count cheap.
+{% endhint %}
+
 ## Options reference
 
 | Option                                                   | Level        | Effect                                                         |
@@ -126,6 +147,8 @@ $menu->addChild('docs', ['uri' => 'https://stack.sylius.com', 'linkAttributes' =
 | `extras: {always_open: true}`                            | 1            | Collapsible item always expanded on page load                  |
 | `extras: {translation_domain: '…'}`                      | 1, 2         | Translation domain of the label (`messages` by default, `false` for no translation) |
 | `extras: {translation_params: {…}}`                      | 1, 2         | Parameters of the label translation                            |
+| `extras: {badge: 3}`                                     | 1, 2         | Badge at the end of the item, hidden when empty or `0`         |
+| `extras: {badge_color: 'orange'}`                        | 1, 2         | Color of the badge, any color of the palette (`primary` by default) |
 | `attributes: {class: '…'}`                               | 1, 2         | Classes added to the `<li>`                                    |
 
 The `extras` options can also be set with `setExtra('section', true)`, `linkAttributes` with
