@@ -17,14 +17,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use TestApplication\Sylius\ShowUi\Entity\Author;
 use TestApplication\Sylius\ShowUi\Entity\Book;
 use TestApplication\Sylius\ShowUi\Entity\Edition;
 use TestApplication\Sylius\ShowUi\Enum\BookCategory;
-use TestApplication\Sylius\ShowUi\Kernel;
 
 final class BookController extends AbstractController
 {
+    use ThemeUrlsTrait;
+
     /** Icon of the book in the icon set of each theme: Tabler Icons webfont classes or UX Icons names. */
     private const ICONS = ['bootstrap' => 'ti ti-book', 'shadcn' => 'lucide:book'];
 
@@ -40,7 +40,7 @@ final class BookController extends AbstractController
         $book = (new Book())
             ->setId(1)
             ->setTitle('Dune')
-            ->setAuthor((new Author())->setName('Frank Herbert'))
+            ->setAuthor(AuthorController::createAuthor())
             ->setCategory(BookCategory::SCIENCE_FICTION)
             ->setAvailable(true)
             ->setSummary("Sur la planète désertique Arrakis, Paul Atréides découvre son destin.\nPremier tome du cycle de Dune.")
@@ -65,20 +65,5 @@ final class BookController extends AbstractController
             'book' => $book,
             'themes' => $this->getThemeUrls($request, $theme),
         ]);
-    }
-
-    /**
-     * @return array<string, string> theme => URL of the current page in this theme
-     */
-    private function getThemeUrls(Request $request, string $currentTheme): array
-    {
-        $path = substr($request->getPathInfo(), \strlen(Kernel::getPathPrefix($currentTheme)));
-        $urls = [];
-
-        foreach (Kernel::THEMES as $theme) {
-            $urls[$theme] = $request->getBasePath() . Kernel::getPathPrefix($theme) . $path;
-        }
-
-        return $urls;
     }
 }

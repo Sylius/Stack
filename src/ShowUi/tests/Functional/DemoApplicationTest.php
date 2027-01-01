@@ -14,13 +14,17 @@ declare(strict_types=1);
 namespace Tests\Sylius\ShowUi\Functional;
 
 use Sylius\ShowUi\Factory\ShowFactoryInterface;
+use Sylius\ShowUi\Model\CompositeElementInterface;
 use Sylius\ShowUi\Model\Field\AssociationField;
+use Sylius\ShowUi\Model\Field\BooleanField;
 use Sylius\ShowUi\Model\Field\DateTimeField;
 use Sylius\ShowUi\Model\Field\EnumField;
 use Sylius\ShowUi\Model\Field\NumberField;
+use Sylius\ShowUi\Model\Field\StringField;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\KernelInterface;
+use TestApplication\Sylius\ShowUi\Entity\Author;
 use TestApplication\Sylius\ShowUi\Entity\Book;
 use TestApplication\Sylius\ShowUi\Kernel;
 
@@ -77,6 +81,70 @@ final class DemoApplicationTest extends KernelTestCase
         self::assertStringContainsString('Resource title: Dune', $html);
         self::assertStringContainsString('<a href="/shadcn/" class="font-medium hover:underline">Collector edition</a>', $html);
         self::assertStringContainsString('<a href="/"', $html);
+    }
+
+    public function testTheBookPageLinksToItsAuthor(): void
+    {
+        $kernel = self::bootKernel();
+        $html = (string) $kernel->handle(Request::create('/'))->getContent();
+
+        self::assertStringContainsString('<a href="/authors/1">Frank Herbert</a>', $html);
+    }
+
+    public function testTheAuthorPageIsRenderedByTheDefaultShow(): void
+    {
+        $kernel = self::bootKernel();
+        $response = $kernel->handle(Request::create('/authors/1'));
+        $html = (string) $response->getContent();
+
+        self::assertSame(200, $response->getStatusCode(), $html);
+        self::assertStringContainsString('<h1 class="page-title">Frank Herbert</h1>', $html);
+        self::assertStringContainsString('data-show="default:TestApplication\Sylius\ShowUi\Entity\Author"', $html);
+        self::assertStringContainsString('<div class="card-body p-0 ">', $html);
+        self::assertMatchesRegularExpression('#title="Name">Name</th>\s*<td>Frank Herbert</td>#', $html);
+        self::assertStringContainsString("American science fiction author.<br />\nBest known for the Dune saga.", $html);
+        self::assertStringContainsString('<time datetime="1920-10-08T00:00:00+00:00">1920-10-08</time>', $html);
+        self::assertStringContainsString('title="Favorite category">Favorite category</th>', $html);
+        self::assertStringContainsString('<span class="badge bg-danger-lt">No</span>', $html);
+        // Identifiers and secrets are skipped.
+        self::assertStringNotContainsString('title="Id"', $html);
+        self::assertStringNotContainsString('Api token', $html);
+        self::assertStringNotContainsString('do-not-display-me', $html);
+        self::assertStringNotContainsString('app.ui.', $html);
+        self::assertStringContainsString('<a href="/shadcn/authors/1" class="btn">Shadcn</a>', $html);
+    }
+
+    public function testTheAuthorPageIsRenderedByTheDefaultShowWithTheShadcnTheme(): void
+    {
+        $kernel = self::bootKernel(['theme' => 'shadcn']);
+        $response = $kernel->handle(Request::create('/shadcn/authors/1'));
+        $html = (string) $response->getContent();
+
+        self::assertSame(200, $response->getStatusCode(), $html);
+        self::assertStringContainsString('<h1 class="text-2xl font-semibold tracking-tight">Frank Herbert</h1>', $html);
+        self::assertStringContainsString('data-show="default:TestApplication\Sylius\ShowUi\Entity\Author"', $html);
+        self::assertStringContainsString('data-slot="card"', $html);
+        self::assertStringContainsString('<td class="min-w-0 px-4 py-2.5 break-words">Frank Herbert</td>', $html);
+        self::assertStringContainsString('data-slot="badge"', $html);
+        self::assertStringNotContainsString('do-not-display-me', $html);
+        self::assertStringNotContainsString('app.ui.', $html);
+    }
+
+    public function testTheDefaultShowListsTheGuessedFieldsOfTheEntity(): void
+    {
+        self::bootKernel();
+        $factory = self::getContainer()->get(ShowFactoryInterface::class);
+        \assert($factory instanceof ShowFactoryInterface);
+
+        $properties = $factory->create(new Author())->find('general.properties');
+
+        self::assertInstanceOf(CompositeElementInterface::class, $properties);
+        self::assertSame(['name', 'biography', 'bornOn', 'favoriteCategory', 'active'], array_keys($properties->getAllChildren()));
+        self::assertInstanceOf(StringField::class, $properties->getChild('biography'));
+        self::assertTrue($properties->getChild('biography')?->getOption('multiline'));
+        self::assertInstanceOf(DateTimeField::class, $properties->getChild('bornOn'));
+        self::assertInstanceOf(EnumField::class, $properties->getChild('favoriteCategory'));
+        self::assertInstanceOf(BooleanField::class, $properties->getChild('active'));
     }
 
     public function testDoctrineMappingIsUsedToGuessFields(): void

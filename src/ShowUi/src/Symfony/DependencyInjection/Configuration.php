@@ -116,6 +116,7 @@ final class Configuration implements ConfigurationInterface
 
         $this->addTemplatesSection($rootNode);
         $this->addTwigHooksSection($rootNode);
+        $this->addDefaultShowSection($rootNode);
 
         return $treeBuilder;
     }
@@ -129,6 +130,18 @@ final class Configuration implements ConfigurationInterface
             ->example(['card' => 'show/layout/card.html.twig', 'money' => 'show/field/money.html.twig'])
             ->useAttributeAsKey('type')
             ->scalarPrototype()->cannotBeEmpty()->end()
+            ->end()
+            ->end()
+        ;
+    }
+
+    private function addDefaultShowSection(ArrayNodeDefinition $rootNode): void
+    {
+        $rootNode
+            ->children()
+            ->arrayNode('default_show')
+            ->info('Generated show for Doctrine entities without show definition (#[AsShow]): their mapped properties, with guessed fields. Requires doctrine/doctrine-bundle.')
+            ->canBeEnabled()
             ->end()
             ->end()
         ;

@@ -31,7 +31,7 @@ final class SyliusShowUiExtension extends Extension implements PrependExtensionI
 
     public function load(array $configs, ContainerBuilder $container): void
     {
-        /** @var array{label_prefix: string, theme: ?string, themes: array<string, string>, templates: array<string, string>} $config */
+        /** @var array{label_prefix: string, theme: ?string, themes: array<string, string>, templates: array<string, string>, default_show: array{enabled: bool}} $config */
         $config = $this->processConfiguration(new Configuration(), $configs);
 
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../../../config'));
@@ -39,6 +39,14 @@ final class SyliusShowUiExtension extends Extension implements PrependExtensionI
 
         if (interface_exists(ManagerRegistry::class)) {
             $loader->load('integration/doctrine.php');
+        }
+
+        if ($config['default_show']['enabled']) {
+            if (!interface_exists(ManagerRegistry::class)) {
+                throw new InvalidConfigurationException('"sylius_show_ui.default_show" lists the properties of Doctrine entities: install doctrine/doctrine-bundle (composer require doctrine/doctrine-bundle) or disable it.');
+            }
+
+            $loader->load('integration/default_show.php');
         }
 
         $container->setParameter('sylius_show_ui.templates', array_merge(Configuration::getThemeTemplates($this->getThemeDirectory($config, $container)), $config['templates']));

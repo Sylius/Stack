@@ -15,6 +15,8 @@ namespace Tests\Sylius\ShowUi\Unit\DependencyInjection;
 
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
 use Sylius\ShowUi\Builder\ShowBuilder;
+use Sylius\ShowUi\DefaultShow\DefaultShowProviderInterface;
+use Sylius\ShowUi\DefaultShow\DoctrineDefaultShowProvider;
 use Sylius\ShowUi\Model\ElementInterface;
 use Sylius\ShowUi\Model\Field\TwigField;
 use Sylius\ShowUi\Model\Layout\Template;
@@ -37,6 +39,21 @@ final class SyliusShowUiExtensionTest extends AbstractExtensionTestCase
         $this->assertContainerBuilderHasService('sylius_show_ui.field_guesser.doctrine');
         $this->assertContainerBuilderHasParameter('sylius_show_ui.templates', Configuration::getThemeTemplates('@SyliusShowUi/bootstrap'));
         $this->assertContainerBuilderHasParameter('sylius_show_ui.label_prefix', 'app.ui.');
+    }
+
+    public function testTheDefaultShowIsDisabledByDefault(): void
+    {
+        $this->load();
+
+        $this->assertContainerBuilderNotHasService('sylius_show_ui.default_show_provider');
+    }
+
+    public function testTheDefaultShowCanBeEnabled(): void
+    {
+        $this->load(['default_show' => true]);
+
+        $this->assertContainerBuilderHasService('sylius_show_ui.default_show_provider', DoctrineDefaultShowProvider::class);
+        $this->assertContainerBuilderHasAlias(DefaultShowProviderInterface::class, 'sylius_show_ui.default_show_provider');
     }
 
     public function testTemplatesCanBeOverridden(): void

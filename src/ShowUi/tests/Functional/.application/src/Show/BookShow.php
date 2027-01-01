@@ -179,7 +179,7 @@ final class BookShow
         return Section::create('relations_section')->withChildren(
             Column::create(3)->withChildren(
                 Card::create('author_card')->setLabel('Author (to-one)')->withChildren(
-                    AssociationField::create('author')->setLabelProperty('name'),
+                    AssociationField::create('author')->setLabelProperty('name')->setRoute('app_author_show'),
                 ),
             ),
             Column::create(3)->withChildren(

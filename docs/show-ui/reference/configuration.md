@@ -27,6 +27,10 @@ sylius_show_ui:
         hook: 'sylius_admin.common.show.content'
         hookable: 'page_body'
         priority: -50
+
+    # Generated show for Doctrine entities without show definition (see "Default show"). Requires doctrine/doctrine-bundle.
+    default_show:
+        enabled: false
 ```
 
 ## Service tags
@@ -35,3 +39,9 @@ sylius_show_ui:
 |--------------------------------|-------------------------------------------------|--------------------------------------|
 | `sylius_show_ui.show`          | `resource_class` (required), `name`, `priority` | `#[AsShow]`                          |
 | `sylius_show_ui.field_guesser` | `priority`                                      | implementing `FieldGuesserInterface` |
+
+## Services
+
+| Service                                 | Alias                          | Defined                                     |
+|-----------------------------------------|--------------------------------|---------------------------------------------|
+| `sylius_show_ui.default_show_provider`  | `DefaultShowProviderInterface` | when `default_show` is enabled              |

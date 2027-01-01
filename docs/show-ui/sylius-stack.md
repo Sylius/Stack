@@ -39,6 +39,8 @@ class Book {}
 final class BookShow { /* ... */ }
 ```
 
+With the [default show](default-show.md) enabled, the show definition is optional for Doctrine entities.
+
 ### Choosing the show of a resource page
 
 Hookables can be configured per resource thanks to Twig Hooks prefixes (`sylius_admin.<resource>.show.content`).

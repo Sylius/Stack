@@ -41,6 +41,8 @@ return static function (ContainerConfigurator $configurator): void {
             service('sylius_show_ui.registry'),
             service('sylius_show_ui.auto_field_resolver'),
             service('event_dispatcher')->nullOnInvalid(),
+            // Only defined when "sylius_show_ui.default_show" is enabled.
+            service('sylius_show_ui.default_show_provider')->nullOnInvalid(),
         ])
     ;
     $services->alias(ShowFactoryInterface::class, 'sylius_show_ui.factory');
