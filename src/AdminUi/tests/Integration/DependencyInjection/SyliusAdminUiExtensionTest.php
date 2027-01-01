@@ -15,11 +15,16 @@ namespace Tests\Sylius\AdminUi\Integration\DependencyInjection;
 
 use Matthias\SymfonyConfigTest\PhpUnit\ConfigurationTestCaseTrait;
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Sylius\AdminUi\Knp\Menu\MenuBuilder;
 use Sylius\AdminUi\Knp\Menu\MenuBuilderInterface;
 use Sylius\AdminUi\Symfony\DependencyInjection\Configuration;
 use Sylius\AdminUi\Symfony\DependencyInjection\SyliusAdminUiExtension;
+use Sylius\AdminUi\Twig\Extension\EnvironmentExtension;
 use Sylius\AdminUi\TwigHooks\Hookable\Metadata\RoutingHookableMetadataFactory;
+use Symfony\Component\DependencyInjection\Compiler\MergeExtensionConfigurationPass;
+use Symfony\Component\DependencyInjection\Compiler\ValidateEnvPlaceholdersPass;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
 
 final class SyliusAdminUiExtensionTest extends AbstractExtensionTestCase
@@ -174,6 +179,62 @@ final class SyliusAdminUiExtensionTest extends AbstractExtensionTestCase
             [['environment' => ['environments' => ['dev' => ['label' => 'Dev']]]]],
             'The child config "color" under "sylius_admin_ui.environment.environments.dev" must be configured',
         );
+    }
+
+    #[DataProvider('colorOptions')]
+    public function testItRefusesAnEmptyColor(string $option): void
+    {
+        $this->assertConfigurationIsInvalid(
+            [['environment' => ['environments' => ['dev' => [$option => ''] + ['color' => 'red']]]]],
+            sprintf('The "%s" of an environment cannot be empty.', $option),
+        );
+    }
+
+    #[DataProvider('colorOptions')]
+    public function testAColorFromAnEnvironmentVariableIsCheckedWhenRendered(string $option): void
+    {
+        self::assertSame('#2563eb', $this->renderWithEnvColor($option, '#2563eb')[$option] ?? null);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage(sprintf('Invalid CSS %s for the environment "dev"', $option));
+
+        $this->renderWithEnvColor($option, 'red; background: url(x)');
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function colorOptions(): iterable
+    {
+        yield 'color' => ['color'];
+        yield 'foreground' => ['foreground'];
+    }
+
+    /**
+     * @return array<string, string>|null
+     */
+    private function renderWithEnvColor(string $option, string $value): ?array
+    {
+        $container = new ContainerBuilder();
+        $container->registerExtension(new SyliusAdminUiExtension());
+        $container->loadFromExtension('sylius_admin_ui', ['environment' => [
+            'enabled' => true,
+            'environments' => ['dev' => [$option => '%env(APP_COLOR)%'] + ['color' => 'red']],
+        ]]);
+
+        // The passes of the container compilation that process the configuration, with its %env()% placeholders.
+        (new MergeExtensionConfigurationPass())->process($container);
+        (new ValidateEnvPlaceholdersPass())->process($container);
+
+        $environments = $container->getDefinition('sylius_admin_ui.twig.extension.environment')->getArgument('$environments');
+
+        $_ENV['APP_COLOR'] = $value;
+
+        try {
+            return (new EnvironmentExtension('dev', $container->resolveEnvPlaceholders($environments, true)))->getEnvironment();
+        } finally {
+            unset($_ENV['APP_COLOR']);
+        }
     }
 
     protected function getContainerExtensions(): array

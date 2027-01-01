@@ -63,9 +63,9 @@ sylius_admin_ui:
 * The name is matched case-sensitively. `label` defaults to the upper-cased name, `foreground` to `#fff`.
 * `color` and `foreground` accept a hex color (`#2563eb`), a named color (`white`), a color function without nested
   functions (`rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`) or a custom property
-  (`var(--brand)`). Anything else, such as `url()` or `calc()`, is refused. A `foreground` coming from an `%env()%`
-  placeholder cannot be checked by the configuration, so it is checked when rendered: an `InvalidArgumentException`
-  names the environment.
+  (`var(--brand)`). Anything else, such as `url()` or `calc()`, is refused, and so is an empty value. A `color` or a
+  `foreground` coming from an `%env()%` placeholder cannot be checked by the configuration, so it is checked when
+  rendered: an `InvalidArgumentException` names the environment.
 
 ## Rendering
 

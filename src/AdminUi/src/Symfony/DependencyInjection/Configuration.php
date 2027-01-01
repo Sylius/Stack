@@ -74,7 +74,7 @@ final class Configuration implements ConfigurationInterface
             ->defaultValue('%kernel.environment%')
         ;
 
-        $environments = $options->arrayNode('environments')
+        $prototype = $options->arrayNode('environments')
             ->info('Environments that show the indicator. Any other one (e.g. "prod") shows nothing.')
             ->useAttributeAsKey('name')
             ->performNoDeepMerging()
@@ -85,11 +85,19 @@ final class Configuration implements ConfigurationInterface
                 'preprod' => ['label' => null, 'color' => 'oklch(54.6% 0.245 262.881)', 'foreground' => '#fff'],
             ])
             ->arrayPrototype()
-                ->children()
         ;
 
+        // Not cannotBeEmpty() on the colors: Symfony refuses %env()% placeholders on a validated node that cannot be empty.
+        foreach (['color', 'foreground'] as $option) {
+            $prototype->validate()
+                ->ifTrue(static fn (array $values): bool => \in_array($values[$option], [null, ''], true))
+                ->thenInvalid(sprintf('The "%s" of an environment cannot be empty.', $option))
+            ;
+        }
+
+        $environments = $prototype->children();
         $environments->scalarNode('label')->defaultNull()->info('Defaults to the upper-cased environment name.');
-        $this->addColor($environments, 'color')->isRequired()->cannotBeEmpty()->info('Hex, named color, rgb(), hsl(), oklch()... or var().');
+        $this->addColor($environments, 'color')->isRequired()->info('Hex, named color, rgb(), hsl(), oklch()... or var().');
         $this->addColor($environments, 'foreground')->defaultValue('#fff')->info('Text color on top of "color".');
     }
 

@@ -27,7 +27,7 @@ final class EnvironmentExtension extends AbstractExtension
      * Color syntaxes accepted for "color" and "foreground": a hex color, a named color, a color function
      * (rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), color()) without nested functions, or var().
      */
-    public const COLOR_PATTERN = '~^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([\w\s.,%+/-]*\)|var\(--[\w-]+\))$~i';
+    public const COLOR_PATTERN = '~^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([\w\s.,%+/-]*\)|var\(--[\w-]+\))$~iD';
 
     /**
      * @param array<string, array{label: ?string, color: string, foreground: string}> $environments empty when the indicator is disabled

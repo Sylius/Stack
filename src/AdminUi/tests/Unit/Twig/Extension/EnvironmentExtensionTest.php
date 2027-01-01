@@ -82,6 +82,7 @@ final class EnvironmentExtensionTest extends TestCase
         yield 'color opening a comment' => ['color', 'red /*'];
         yield 'color with a nested function' => ['color', 'rgb(calc(1) 0 0)'];
         yield 'hex color of 5 digits' => ['color', '#12345'];
+        yield 'color with a trailing newline' => ['color', "red\n"];
         yield 'empty foreground' => ['foreground', ''];
     }
 
