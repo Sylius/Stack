@@ -27,6 +27,7 @@ final class StimulusControllersTest extends KernelTestCase
 
         $this->assertArrayHasKey('copy-to-clipboard', $controllersMap);
         $this->assertArrayHasKey('theme-switcher', $controllersMap);
+        $this->assertArrayHasKey('tags', $controllersMap);
         $this->assertSame(
             '@sylius/bootstrap-admin-ui/controllers/copy-to-clipboard-controller.js',
             $controllersMap['copy-to-clipboard']->asset->logicalPath,

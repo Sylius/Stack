@@ -36,6 +36,7 @@ sylius:
         in: 'In'
         index: 'Index'
         info: Info
+        invalid_tag: '"%tag%" is not valid.'
         license: 'License'
         login: Login
         login_to_your_account: 'Login to your account'
@@ -55,6 +56,7 @@ sylius:
             number_of_results: 'Showing %from% to %to% of %total% entry|Showing %from% to %to% of %total% entries'
             results_per_page: 'Results per page'
         previous: 'Previous'
+        remove_tag: 'Remove %tag%'
         report_it: 'Report it'
         reset: Reset
         search: Search
@@ -65,6 +67,7 @@ sylius:
         source_code: 'Source code'
         starts_with: 'Starts with'
         success: Success
+        tags_placeholder: 'Add…'
         theme_auto: 'Auto'
         theme_dark: 'Dark'
         theme_light: 'Light'

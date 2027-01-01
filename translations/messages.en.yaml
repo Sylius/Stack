@@ -25,6 +25,7 @@ app:
         export: Export
         first_name: First name
         hold: Place on waiting list
+        keywords: Keywords
         last_name: Last name
         library: Library
         library_statistics: Library statistics
