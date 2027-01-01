@@ -26,6 +26,7 @@ final class Configuration implements ConfigurationInterface
         $rootNode = $treeBuilder->getRootNode();
 
         $this->addRoutingConfiguration($rootNode);
+        $this->addEntityFilterAutocompleteConfiguration($rootNode);
 
         return $treeBuilder;
     }
@@ -49,6 +50,18 @@ final class Configuration implements ConfigurationInterface
                             })
                         ->end()
                     ->scalarPrototype()->end()
+                ->end()
+            ->end()
+        ;
+    }
+
+    private function addEntityFilterAutocompleteConfiguration(ArrayNodeDefinition $rootNode): void
+    {
+        $rootNode
+            ->children()
+                ->arrayNode('entity_filter_autocomplete')
+                    ->info('Renders the "entity" grid filters as searchable comboboxes. Requires sylius/grid-bundle and symfony/ux-autocomplete.')
+                    ->canBeEnabled()
                 ->end()
             ->end()
         ;

@@ -75,6 +75,23 @@ final class TalkTest extends WebTestCase
         $this->assertSelectorExists('tr.item:last-child [data-bs-title=Delete]');
     }
 
+    public function testTheConferenceFilterIsAnAutocomplete(): void
+    {
+        ConferenceFactory::new()->withName('SyliusCon 2024')->create();
+
+        $crawler = $this->client->request('GET', '/admin/talks');
+
+        $this->assertResponseIsSuccessful();
+
+        // "sylius_admin_ui.entity_filter_autocomplete" is enabled in the demo application.
+        $select = $crawler->filter('select[name="criteria[conference]"]');
+        $this->assertCount(1, $select);
+        $this->assertStringContainsString('symfony--ux-autocomplete--autocomplete', (string) $select->attr('data-controller'));
+        // Options are loaded with the page, not through Ajax.
+        $this->assertNull($select->attr('data-symfony--ux-autocomplete--autocomplete-url-value'));
+        $this->assertSame(['SyliusCon 2024'], $select->filter('option[value]:not([value=""])')->each(static fn ($option): string => trim($option->text())));
+    }
+
     public function testAddingTalk(): void
     {
         $conference = ConferenceFactory::new()

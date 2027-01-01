@@ -19,6 +19,7 @@ use Sylius\AdminUi\Knp\Menu\MenuBuilder;
 use Sylius\AdminUi\Knp\Menu\MenuBuilderInterface;
 use Sylius\AdminUi\Symfony\DependencyInjection\Configuration;
 use Sylius\AdminUi\Symfony\DependencyInjection\SyliusAdminUiExtension;
+use Sylius\AdminUi\Symfony\Form\Extension\EntityFilterTypeExtension;
 use Sylius\AdminUi\TwigHooks\Hookable\Metadata\RoutingHookableMetadataFactory;
 use Symfony\Component\DependencyInjection\Reference;
 
@@ -93,6 +94,32 @@ final class SyliusAdminUiExtensionTest extends AbstractExtensionTestCase
             ],
             'Invalid configuration for path "sylius_admin_ui.routing": Path must be a string. "bool" given.',
         );
+    }
+
+    public function testTheEntityFilterAutocompleteIsDisabledByDefault(): void
+    {
+        $this->load();
+
+        $this->assertContainerBuilderNotHasService('sylius_admin_ui.form.extension.entity_filter_autocomplete');
+    }
+
+    public function testItRegistersTheEntityFilterAutocompleteWhenEnabled(): void
+    {
+        $this->setParameter('kernel.bundles', ['AutocompleteBundle' => 'Symfony\UX\Autocomplete\AutocompleteBundle']);
+        $this->load(['entity_filter_autocomplete' => true]);
+
+        $this->assertContainerBuilderHasService('sylius_admin_ui.form.extension.entity_filter_autocomplete', EntityFilterTypeExtension::class);
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius_admin_ui.form.extension.entity_filter_autocomplete', 'form.type_extension');
+    }
+
+    public function testTheEntityFilterAutocompleteRequiresTheAutocompleteBundle(): void
+    {
+        $this->setParameter('kernel.bundles', []);
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage('requires symfony/ux-autocomplete');
+
+        $this->load(['entity_filter_autocomplete' => ['enabled' => true]]);
     }
 
     protected function getContainerExtensions(): array
