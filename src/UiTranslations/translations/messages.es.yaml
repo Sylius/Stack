@@ -23,6 +23,7 @@ sylius:
         edit: 'Editar'
         empty: 'Vacío'
         ends_with: 'Termina en'
+        environment: 'Entorno: %label%'
         error: 'Error'
         equal: 'Igual'
         filter: 'Filtrar'

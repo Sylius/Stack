@@ -26,6 +26,7 @@ sylius:
         empty: 'Leeg'
         equal: 'Gelijk aan'
         ends_with: 'Eindigt met'
+        environment: 'Omgeving: %label%'
         error: Fout
         filter: Filter
         filters: Filters
