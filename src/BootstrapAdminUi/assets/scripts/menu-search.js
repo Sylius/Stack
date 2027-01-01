@@ -47,10 +47,10 @@
 
         if (query !== '') {
           if (navLink) navLink.classList.add('d-flex');
-          if (dropdownMenu) dropdownMenu.classList.add('d-flex');
+          if (dropdownMenu) dropdownMenu.classList.add('d-block');
         } else {
           if (navLink) navLink.classList.remove('d-flex');
-          if (dropdownMenu) dropdownMenu.classList.remove('d-flex');
+          if (dropdownMenu) dropdownMenu.classList.remove('d-block');
         }
       });
     });
