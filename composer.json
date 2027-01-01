@@ -51,7 +51,7 @@
         "twig/extra-bundle": "^3.24",
         "twig/html-extra": "^3.24",
         "twig/twig": "^2.15 || ^3.0",
-        "webmozart/assert": "^1.9"
+        "webmozart/assert": "^1.9 || ^2.0"
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
