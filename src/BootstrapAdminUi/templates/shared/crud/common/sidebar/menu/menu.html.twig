@@ -53,6 +53,7 @@
                 </span>
 
                 <span class="nav-link-title">{{ block('label') }}</span>
+                {{ block('badge') }}
             </a>
             <div class="dropdown-menu {{ is_active ? 'show' : '' }}">
                 <div class="dropdown-menu-columns">
@@ -71,6 +72,7 @@
                 <span class="nav-link-title">
                     {{ block('label') }} {% if target == '_blank' %}{{ ux_icon('tabler:external-link', {'class': 'icon icon-sm ms-1 mb-2 opacity-75'}) }}{% endif %}
                 </span>
+                {{ block('badge') }}
             </a>
         </li>
     {% endif %}
@@ -94,8 +96,18 @@
     {%- endif %}
 
     <a class="dropdown-item {% if attributes.class is defined %}{{ attributes.class }}{% endif %}" href="{{ item.uri }}" target="{{ target }}">
-        {{ block('label') }}{% if target == '_blank' %}{{ ux_icon('tabler:external-link', {'class': 'icon icon-sm ms-1 mb-2 opacity-75'}) }}{% endif %}
+        <span data-menu-search-label>{{ block('label') }}</span>{% if target == '_blank' %}{{ ux_icon('tabler:external-link', {'class': 'icon icon-sm ms-1 mb-2 opacity-75'}) }}{% endif %}
+        {{ block('badge') }}
     </a>
+{% endblock %}
+
+{# Extra 'badge': a count or a short text, hidden when empty or 0. Extra 'badge_color': a Tabler color. #}
+{% block badge %}
+    {%- set badge = item.getExtra('badge') -%}
+    {%- if badge -%}
+        {%- set badge_color = item.getExtra('badge_color', 'primary') -%}
+        <span class="badge menu-badge bg-{{ badge_color }} text-{{ badge_color }}-fg" data-test-menu-badge>{{ badge }}</span>
+    {%- endif -%}
 {% endblock %}
 
 {% block icon %}

@@ -32,13 +32,19 @@ final class AdminMenuBuilder implements MenuBuilderInterface
         $menu->addChild('dashboard', ['route' => 'sylius_admin_ui_dashboard'])
             ->setLabel('sylius.ui.dashboard')
             ->setLabelAttribute('icon', 'lucide:layout-dashboard')
+            ->setExtra('badge', 0)
         ;
 
         $library = $menu->addChild('library')
             ->setLabel('app.ui.library')
             ->setLabelAttribute('icon', 'lucide:library')
+            ->setExtra('badge', 'New')
         ;
-        $library->addChild('books', ['route' => 'app_admin_book_index'])->setLabel('app.ui.books');
+        $library->addChild('books', ['route' => 'app_admin_book_index'])
+            ->setLabel('app.ui.books')
+            ->setExtra('badge', 3)
+            ->setExtra('badge_color', 'orange')
+        ;
         $library->addChild('new_book', ['route' => 'app_admin_book_create'])->setLabel('app.ui.new_book');
 
         $menu->addChild('section', ['extras' => ['section' => true]])

@@ -30,7 +30,7 @@
         let matchFound = false;
 
         dropdownItems.forEach(item => {
-          const text = item.textContent.toLowerCase();
+          const text = (item.querySelector('[data-menu-search-label]') ?? item).textContent.toLowerCase();
           if (query === '' || text.includes(query)) {
             item.style.display = '';
             matchFound = true;
@@ -47,10 +47,10 @@
 
         if (query !== '') {
           if (navLink) navLink.classList.add('d-flex');
-          if (dropdownMenu) dropdownMenu.classList.add('d-flex');
+          if (dropdownMenu) dropdownMenu.classList.add('d-block');
         } else {
           if (navLink) navLink.classList.remove('d-flex');
-          if (dropdownMenu) dropdownMenu.classList.remove('d-flex');
+          if (dropdownMenu) dropdownMenu.classList.remove('d-block');
         }
       });
     });

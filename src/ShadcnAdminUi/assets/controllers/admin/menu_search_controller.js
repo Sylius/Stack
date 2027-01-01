@@ -19,7 +19,7 @@ export default class extends Controller {
                 return;
             }
 
-            const parentMatches = this.matches(item.querySelector('[data-menu-search-label]'), query);
+            const parentMatches = this.matches(item, query);
             let visibleChildren = 0;
 
             children.forEach((child) => {
@@ -79,7 +79,10 @@ export default class extends Controller {
     }
 
     matches(element, query) {
-        return query === '' || (element?.textContent ?? '').toLowerCase().includes(query);
+        // Only the label is searched: a badge is not part of it.
+        const label = element?.querySelector('[data-menu-search-label]') ?? element;
+
+        return query === '' || (label?.textContent ?? '').toLowerCase().includes(query);
     }
 
     setSectionOpen(item, open) {

@@ -34,6 +34,7 @@ final class AdminMenuBuilder implements MenuBuilderInterface
             ])
             ->setLabel('app.ui.dashboard')
             ->setLabelAttribute('icon', 'tabler:dashboard')
+            ->setExtra('badge', 0)
         ;
 
         $this->addLibrarySubMenu($menu);
@@ -48,11 +49,14 @@ final class AdminMenuBuilder implements MenuBuilderInterface
             ->setLabel('app.menu.library')
             ->setLabelAttribute('icon', 'tabler:books')
             ->setExtra('translation_domain', 'menu')
+            ->setExtra('badge', 'New')
         ;
 
         $library->addChild('books', ['route' => 'app_book_index'])
             ->setLabel('app.ui.books')
             ->setLabelAttribute('icon', 'book')
+            ->setExtra('badge', 3)
+            ->setExtra('badge_color', 'orange')
         ;
     }
 }

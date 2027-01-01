@@ -178,6 +178,17 @@ final class DemoApplicationTest extends WebTestCase
         self::assertSelectorExists('[data-slot="sidebar"] a[href="/admin/books"]');
     }
 
+    public function testTheMenuItemsRenderTheirBadge(): void
+    {
+        $this->logIn();
+        $crawler = $this->client->request('GET', '/admin/');
+
+        self::assertResponseIsSuccessful();
+        self::assertCount(2, $crawler->filter('[data-slot="sidebar"] [data-test-menu-badge]'), 'A badge with the value 0 is not rendered.');
+        self::assertSelectorTextSame('button[data-slot="sidebar-menu-button"] > .text-primary[data-slot="badge"]', 'New');
+        self::assertSelectorTextSame('a[href="/admin/books"] > .text-tone-orange[data-slot="badge"]', '3');
+    }
+
     public function testABookWithAnEmptyTitleCanBeEdited(): void
     {
         $book = new Book();

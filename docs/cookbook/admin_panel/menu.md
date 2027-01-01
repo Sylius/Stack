@@ -88,6 +88,18 @@ $library = $menu
 ;
 ```
 
+## Add a badge
+
+The `badge` extra shows a count or a short text at the end of an item, in both themes. It is hidden when empty or `0`:
+
+```php
+$library->addChild('books', ['route' => 'app_admin_book_index'])
+    ->setLabel('app.ui.books')
+    ->setExtra('badge', 3)
+    ->setExtra('badge_color', 'orange') // "primary" by default
+;
+```
+
 ## Theme specifics
 
 Each theme renders the items its own way:

@@ -23,6 +23,18 @@
             }
         }
 
+        // Tabler pins the badges of a navbar link to its corner.
+        .menu-badge {
+            position: static;
+            flex-shrink: 0;
+            margin-left: auto;
+            transform: none;
+        }
+
+        .dropdown-toggle:has(.menu-badge)::after {
+            margin-left: 0.75rem;
+        }
+
         .dropdown-menu-column {
             padding-bottom: 1.3rem;
 
@@ -190,6 +202,7 @@
 
         .menu-search,
         .nav-link-title,
+        .menu-badge,
         .navbar-collapse .dropdown-menu {
             display: none;
         }

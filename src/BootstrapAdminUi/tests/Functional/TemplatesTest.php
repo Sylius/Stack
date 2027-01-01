@@ -41,4 +41,15 @@ final class TemplatesTest extends WebTestCase
 
         $this->assertSelectorExists('#sidebar-menu [data-menu-search]');
     }
+
+    public function testTheMenuItemsRenderTheirBadge(): void
+    {
+        $crawler = $this->client->request('GET', '/books');
+
+        $this->assertResponseIsSuccessful();
+        self::assertCount(2, $crawler->filter('.sidebar [data-test-menu-badge]'), 'A badge with the value 0 is not rendered.');
+        $this->assertSelectorTextSame('.nav-link.dropdown-toggle > .badge.bg-primary.text-primary-fg', 'New');
+        $this->assertSelectorTextSame('.dropdown-item > .badge.bg-orange.text-orange-fg', '3');
+        $this->assertSelectorTextSame('.dropdown-item > [data-menu-search-label]', 'app.ui.books');
+    }
 }

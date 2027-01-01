@@ -36,6 +36,8 @@ Only two levels are rendered.
 | `setLabelAttribute('icon', 'tabler:…')`   | 1     | Icon in front of the label (any Symfony UX Icons name); without icon, the first letter of the label is shown when the sidebar is collapsed |
 | `linkAttributes: {target: '_blank'}`      | 1, 2  | Opens the link in a new tab, with an external link icon   |
 | `extras: {always_open: true}`             | 1     | Dropdown expanded on page load                            |
+| `extras: {badge: 3}`                      | 1, 2  | Badge at the end of the item: see [Badge](#badge)         |
+| `extras: {badge_color: 'orange'}`         | 1, 2  | Color of the badge, any Tabler color (`primary` by default) |
 | `attributes: {class: '…'}`                | 1, 2  | Classes added to the `<li>`                               |
 
 {% hint style="success" %}
@@ -51,6 +53,26 @@ $library = $menu
     ->setExtra('always_open', true)
 ;
 ```
+{% endhint %}
+
+## Badge
+
+The `badge` extra shows a count or a short text at the end of an item. Nothing is rendered when it is empty or `0`, so a count can be passed as is:
+
+```php
+$menu
+    ->addChild('reviews', ['route' => 'app_admin_review_index'])
+    ->setLabel('app.ui.reviews')
+    ->setLabelAttribute('icon', 'tabler:message')
+    ->setExtra('badge', $this->reviewRepository->countPending())
+    ->setExtra('badge_color', 'orange')
+;
+```
+
+The text is displayed as is, without translation. The badge is hidden when the sidebar is collapsed, and ignored by the menu search.
+
+{% hint style="warning" %}
+The menu is built on every page: keep the query behind a count cheap.
 {% endhint %}
 
 ## Sidebar menu hook
