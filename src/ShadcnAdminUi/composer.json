@@ -4,7 +4,7 @@
     "type": "symfony-bundle",
     "license": "MIT",
     "require": {
-        "php": "^8.1",
+        "php": "^8.3",
         "knplabs/knp-menu-bundle": "^3.0",
         "pagerfanta/twig": "^4.6",
         "sylius/admin-ui": "^0.16",

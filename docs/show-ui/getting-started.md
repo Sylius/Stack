@@ -30,7 +30,7 @@ of your admin panel theme: `shadcn` for [Shadcn Admin UI](../shadcn-admin-ui/get
 
 ## Requirements
 
-* PHP 8.1+
+* PHP 8.3+
 * Symfony 6.4, 7.4 or 8.x
 * Optional: [AdminUi](../admin-ui/getting-started.md) with [Shadcn Admin UI](../shadcn-admin-ui/getting-started.md) or [Bootstrap Admin UI](../bootstrap-admin-ui/getting-started.md), and [Twig Hooks](../twig-hooks/getting-started.md)
 * Optional: `doctrine/doctrine-bundle` for Doctrine-based field guessing

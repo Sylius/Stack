@@ -3,7 +3,7 @@
     "description": "Minimalist generic templates and routes for your admin panels",
     "type": "library",
     "require": {
-        "php": "^8.1",
+        "php": "^8.3",
         "knplabs/knp-menu-bundle": "^3.0",
         "sylius/twig-hooks": "^0.16",
         "symfony/http-kernel": "^6.4 || ^7.4 || ^8.0",
