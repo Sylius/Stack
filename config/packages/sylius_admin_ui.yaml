@@ -1,3 +1,6 @@
 sylius_admin_ui:
     routing:
       #dashboard_path: '/admin'
+
+    # The criteria that filter a grid are listed above it, each removable.
+    active_filters: true

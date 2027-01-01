@@ -95,6 +95,22 @@ final class SyliusAdminUiExtensionTest extends AbstractExtensionTestCase
         );
     }
 
+    public function testTheActiveFiltersAreDisabledByDefault(): void
+    {
+        $this->load();
+
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius_admin_ui.twig.extension.active_filters', 'twig.extension');
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.active_filters', 3, false);
+    }
+
+    public function testTheActiveFiltersCanBeEnabled(): void
+    {
+        $this->load(['active_filters' => true]);
+
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.active_filters', 2, new Reference('sylius_admin_ui.grid.page'));
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.active_filters', 3, true);
+    }
+
     protected function getContainerExtensions(): array
     {
         return [

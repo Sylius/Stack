@@ -26,6 +26,7 @@ final class Configuration implements ConfigurationInterface
         $rootNode = $treeBuilder->getRootNode();
 
         $this->addRoutingConfiguration($rootNode);
+        $this->addActiveFiltersConfiguration($rootNode);
 
         return $treeBuilder;
     }
@@ -49,6 +50,18 @@ final class Configuration implements ConfigurationInterface
                             })
                         ->end()
                     ->scalarPrototype()->end()
+                ->end()
+            ->end()
+        ;
+    }
+
+    private function addActiveFiltersConfiguration(ArrayNodeDefinition $rootNode): void
+    {
+        $rootNode
+            ->children()
+                ->arrayNode('active_filters')
+                    ->info('Lists the criteria that filter a grid, each removable on its own, even when the filters panel is collapsed. Requires sylius/grid-bundle.')
+                    ->canBeEnabled()
                 ->end()
             ->end()
         ;
