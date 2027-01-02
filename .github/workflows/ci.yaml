@@ -20,7 +20,13 @@ jobs:
                 include:
                     - php: '8.4'
                       postgres: "14.6"
-                      symfony: "^8.1"
+                      symfony: "~8.1.0"
+                    - php: '8.5'
+                      postgres: "16"
+                      symfony: "^8.2"
+                    - php: '8.6'
+                      postgres: "16"
+                      symfony: "^8.2"
         name: "PHP ${{ matrix.php }} / Symfony ${{ matrix.symfony }}"
         env:
             APP_ENV: test
@@ -116,7 +122,9 @@ jobs:
                 versions:
                     - { php: "8.3", symfony: "^6.4" }
                     - { php: "8.3", symfony: "^7.4" }
-                    - { php: "8.4", symfony: "^8.1" }
+                    - { php: "8.4", symfony: "~8.1.0" }
+                    - { php: "8.5", symfony: "^8.2" }
+                    - { php: "8.6", symfony: "^8.2" }
         name: "${{ matrix.package }} / PHP ${{ matrix.versions.php }} / Symfony ${{ matrix.versions.symfony }}"
         env:
             APP_ENV: test
